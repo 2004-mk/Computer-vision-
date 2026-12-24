@@ -1,348 +1,103 @@
-
 import csv
 from datetime import datetime
 from pathlib import Path
 
 import cv2
 
-from video_source import VideoSource
+if __package__:
+    from .video_source import VideoSource
+    from .live_loop import draw_lines
+else:
+    from video_source import VideoSource
+    from live_loop import draw_lines
 
 
 TEST_SCENARIOS = [
-    {
-        "key": "1",
-        "id": "T01",
-        "name": "baseline_front",
-        "rotation": "approximately 0 degrees",
-        "distance": "normal",
-        "lighting": "uniform"
-    },
-    {
-        "key": "2",
-        "id": "T02",
-        "name": "clockwise_10",
-        "rotation": "approximately 10 degrees clockwise",
-        "distance": "normal",
-        "lighting": "uniform"
-    },
-    {
-        "key": "3",
-        "id": "T03",
-        "name": "counterclockwise_10",
-        "rotation": "approximately 10 degrees counterclockwise",
-        "distance": "normal",
-        "lighting": "uniform"
-    },
-    {
-        "key": "4",
-        "id": "T04",
-        "name": "clockwise_20",
-        "rotation": "approximately 20 degrees clockwise",
-        "distance": "normal",
-        "lighting": "uniform"
-    },
-    {
-        "key": "5",
-        "id": "T05",
-        "name": "counterclockwise_20",
-        "rotation": "approximately 20 degrees counterclockwise",
-        "distance": "normal",
-        "lighting": "uniform"
-    },
-    {
-        "key": "6",
-        "id": "T06",
-        "name": "far_distance",
-        "rotation": "approximately 0 degrees",
-        "distance": "farther than baseline",
-        "lighting": "uniform"
-    },
-    {
-        "key": "7",
-        "id": "T07",
-        "name": "near_distance",
-        "rotation": "approximately 0 degrees",
-        "distance": "closer than baseline",
-        "lighting": "uniform"
-    },
-    {
-        "key": "8",
-        "id": "T08",
-        "name": "left_shadow",
-        "rotation": "approximately 0 degrees",
-        "distance": "normal",
-        "lighting": "slight shadow from left"
-    },
-    {
-        "key": "9",
-        "id": "T09",
-        "name": "right_shadow",
-        "rotation": "approximately 0 degrees",
-        "distance": "normal",
-        "lighting": "slight shadow from right"
-    },
-    {
-        "key": "0",
-        "id": "T10",
-        "name": "low_light",
-        "rotation": "approximately 0 degrees",
-        "distance": "normal",
-        "lighting": "reduced ambient light"
-    }
+    ('1', 'T01', 'baseline_front', 'approximately 0 degrees', 'normal', 'uniform'),
+    ('2', 'T02', 'clockwise_10', 'approximately 10 degrees clockwise', 'normal', 'uniform'),
+    ('3', 'T03', 'counterclockwise_10', 'approximately 10 degrees counterclockwise', 'normal', 'uniform'),
+    ('4', 'T04', 'clockwise_20', 'approximately 20 degrees clockwise', 'normal', 'uniform'),
+    ('5', 'T05', 'counterclockwise_20', 'approximately 20 degrees counterclockwise', 'normal', 'uniform'),
+    ('6', 'T06', 'far_distance', 'approximately 0 degrees', 'farther than baseline', 'uniform'),
+    ('7', 'T07', 'near_distance', 'approximately 0 degrees', 'closer than baseline', 'uniform'),
+    ('8', 'T08', 'left_shadow', 'approximately 0 degrees', 'normal', 'slight shadow from left'),
+    ('9', 'T09', 'right_shadow', 'approximately 0 degrees', 'normal', 'slight shadow from right'),
+    ('0', 'T10', 'low_light', 'approximately 0 degrees', 'normal', 'reduced ambient light'),
+]
+TEST_SCENARIOS = [
+    dict(zip(("key", "id", "name", "rotation", "distance", "lighting"), row))
+    for row in TEST_SCENARIOS
 ]
 
 
-def run_live_testing_capture(
-    project_root,
-    camera_index=1,
-    target_size=(1280, 720)
-):
-    """
-    Capture a structured set of 10 live testing snapshots.
-
-    Keys 1-9 and 0 capture scenarios T01-T10.
-    Q or ESC exits.
-
-    Original camera frames are saved without display overlays.
-    """
-
+def run_live_testing_capture(project_root, camera_index=1, target_size=(1280, 720)):
     project_root = Path(project_root)
+    run_id = datetime.now().strftime("%Y%m%d_%H%M%S")
+    snapshot_dir = project_root / "data" / "snapshots" / "live_testing" / f"run_{run_id}"
+    report_path = project_root / "reports" / f"live_testing_{run_id}.csv"
+    snapshot_dir.mkdir(parents=True, exist_ok=True)
+    report_path.parent.mkdir(parents=True, exist_ok=True)
 
-    run_id = datetime.now().strftime(
-        "%Y%m%d_%H%M%S"
-    )
-
-    snapshot_dir = (
-        project_root
-        / "data"
-        / "snapshots"
-        / "live_testing"
-        / f"run_{run_id}"
-    )
-
-    snapshot_dir.mkdir(
-        parents=True,
-        exist_ok=True
-    )
-
-    report_dir = project_root / "reports"
-    report_dir.mkdir(
-        parents=True,
-        exist_ok=True
-    )
-
-    report_path = (
-        report_dir
-        / f"live_testing_{run_id}.csv"
-    )
-
-    camera = VideoSource(
-        source=camera_index,
-        source_type="camera",
-        camera_backend=cv2.CAP_MSMF,
-        camera_size=target_size
-    )
-
-    captured = {}
-    metadata = []
-
+    scenarios = {item["key"]: item for item in TEST_SCENARIOS}
+    captured, metadata = {}, []
     window_name = "T1 - Live Testing Capture"
-
-    print("Live Testing Capture Started")
-    print("-" * 45)
-    print("Press 1-9 or 0 to capture a scenario.")
-    print("Press Q or ESC to exit.")
-    print("Each scenario can be captured once per run.")
-
+    white, green, yellow = (255, 255, 255), (0, 255, 0), (0, 255, 255)
+    camera = VideoSource(camera_index, camera_size=target_size)
     try:
-
-        cv2.namedWindow(
-            window_name,
-            cv2.WINDOW_NORMAL
-        )
-
-        while len(captured) < len(TEST_SCENARIOS):
-
-            ret, frame = camera.read()
-
-            if not ret or frame is None:
-                print("Frame acquisition failed.")
+        cv2.namedWindow(window_name, cv2.WINDOW_NORMAL)
+        while len(captured) < len(scenarios):
+            ok, frame = camera.read()
+            if not ok or frame is None:
                 break
-
-            # Find the next uncaptured scenario.
-            next_scenario = next(
-                (
-                    item
-                    for item in TEST_SCENARIOS
-                    if item["id"] not in captured
-                ),
-                None
-            )
-
-            display = frame.copy()
-
             height, width = frame.shape[:2]
-
-            cv2.putText(
-                display,
-                f"Resolution: {width}x{height}",
-                (20, 35),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.7,
-                (0, 255, 0),
-                2
-            )
-
-            cv2.putText(
-                display,
-                f"Captured: {len(captured)}/10",
-                (20, 70),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.7,
-                (0, 255, 255),
-                2
-            )
-
-            if next_scenario:
-
-                cv2.putText(
-                    display,
-                    f"Next: {next_scenario['id']} - "
-                    f"{next_scenario['name']}",
-                    (20, 110),
-                    cv2.FONT_HERSHEY_SIMPLEX,
-                    0.6,
-                    (255, 255, 255),
-                    2
-                )
-
-            cv2.putText(
-                display,
-                "Press 1-9 or 0 to capture | Q to exit",
-                (20, height - 25),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.6,
-                (255, 255, 255),
-                2
-            )
-
-            cv2.imshow(
-                window_name,
-                display
-            )
-
-            key = cv2.waitKey(1) & 0xFF
-
+            upcoming = next(s for s in TEST_SCENARIOS if s["id"] not in captured)
+            display = draw_lines(frame, [
+                (f"Resolution: {width}x{height}", green),
+                (f"Captured: {len(captured)}/{len(scenarios)}", yellow),
+                (f"Next: {upcoming['id']} - {upcoming['name']}", white),
+                ("Press 1-9 or 0 to capture | Q to exit", white),
+            ])
+            cv2.imshow(window_name, display)
+            key = cv2.waitKey(1) & 255
             if key in (ord("q"), ord("Q"), 27):
-                print("Capture session stopped.")
                 break
-
-            pressed_key = chr(key) if 0 <= key <= 127 else None
-
-            if pressed_key is None:
+            scenario = scenarios.get(chr(key))
+            if scenario is None or scenario["id"] in captured:
                 continue
-
-            scenario = next(
-                (
-                    item
-                    for item in TEST_SCENARIOS
-                    if item["key"] == pressed_key
-                ),
-                None
-            )
-
-            if scenario is None:
-                continue
-
             scenario_id = scenario["id"]
-
-            if scenario_id in captured:
-                print(f"{scenario_id} already captured.")
-                continue
-
-            # Save original frame without overlay.
-            filename = (
-                f"{scenario_id}_"
-                f"{scenario['name']}.jpg"
-            )
-
-            image_path = snapshot_dir / filename
-
-            saved = cv2.imwrite(
-                str(image_path),
-                frame
-            )
-
-            if not saved:
+            filename = f"{scenario_id}_{scenario['name']}.jpg"
+            path = snapshot_dir / filename
+            if not cv2.imwrite(str(path), frame):
                 print(f"Failed to save {scenario_id}.")
                 continue
-
-            captured[scenario_id] = image_path
-
+            captured[scenario_id] = path
             metadata.append({
-
                 "snapshot_id": scenario_id,
                 "filename": filename,
-                "captured_at": datetime.now().isoformat(
-                    timespec="seconds"
-                ),
+                "captured_at": datetime.now().isoformat(timespec="seconds"),
                 "rotation": scenario["rotation"],
                 "distance": scenario["distance"],
                 "lighting": scenario["lighting"],
                 "width": width,
                 "height": height,
                 "camera_index": camera_index,
-                "backend": "MSMF",
-                "image_path": str(image_path)
+                "backend": camera.backend_name,
+                "image_path": str(path),
             })
-
-            print(
-                f"Saved {scenario_id}: {filename}"
-            )
-
+            print(f"Saved {scenario_id}: {filename}")
     finally:
-
         camera.release()
         cv2.destroyAllWindows()
-
-    # Save metadata even if the session was incomplete.
-    if metadata:
-
-        with open(
-            report_path,
-            "w",
-            newline="",
-            encoding="utf-8-sig"
-        ) as file:
-
-            fieldnames = list(metadata[0].keys())
-
-            writer = csv.DictWriter(
-                file,
-                fieldnames=fieldnames
-            )
-
-            writer.writeheader()
-            writer.writerows(metadata)
-
-    missing = [
-        item["id"]
-        for item in TEST_SCENARIOS
-        if item["id"] not in captured
-    ]
-
-    print("\n========== LIVE TESTING SUMMARY ==========")
-    print("Snapshots Saved:", len(captured))
-    print("Snapshots Missing:", missing)
-    print("Snapshot Directory:", snapshot_dir)
-    print("Metadata Report:", report_path)
-    print("Camera Released:", not camera.isOpened())
-    print("==========================================")
+        if metadata:
+            with report_path.open("w", newline="", encoding="utf-8-sig") as file:
+                writer = csv.DictWriter(file, fieldnames=list(metadata[0]))
+                writer.writeheader()
+                writer.writerows(metadata)
 
     return {
         "captured": len(captured),
-        "missing": missing,
+        "missing": [s["id"] for s in TEST_SCENARIOS if s["id"] not in captured],
         "snapshot_dir": snapshot_dir,
         "report_path": report_path,
-        "metadata": metadata
+        "metadata": metadata,
     }

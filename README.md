@@ -36,11 +36,12 @@ Use a camera index, video file or image directory as the source. Press Q or Esca
 | `data/` | Input images, templates, word lists and recorded test fixtures |
 | `outputs/`, `reports/` | Captured evidence, metrics and reports |
 
-The current production pipeline still uses `src/T4/runtime.py` and `src/T4/t2_original.py`. T1's existing laboratory helpers remain available at their original paths until the T1 rewrite. Do not execute historical update or patch scripts against the current runtime.
+The current production pipeline still uses `src/T4/runtime.py` and `src/T4/t2_original.py`. T1 video input and preprocessing retain their original module paths for the existing course notebooks. The camera backend defaults to OpenCV's automatic selection; an explicit backend can still be supplied. Do not execute historical update or patch scripts against the current runtime.
 
 ## Run tests
 
 ```bash
+python -m unittest discover -s tests/T1 -v
 python -m unittest discover -s tests/T3 -v
 python -m unittest discover -s tests/T4 -v
 python -m unittest discover -s tests/T5 -v

@@ -16,3 +16,9 @@ No detection, recognition, tracking or rendering algorithm was rewritten in this
 Verification used a local copy of the active source, tests and required fixtures before and after the structural changes: 90 T5 tests and 9 T3 fixture/exact-search tests passed in both runs. Twelve T5 tests were skipped because OpenCV was not installed in the verification environment. Python compilation and the application, notebook-restore and live-validation help commands passed. Full OpenCV and live-camera verification remains outstanding.
 
 The team is responsible for understanding and reviewing all submitted changes.
+
+## Refactor phase 2 — T1 video and preprocessing
+
+AI rewrote the T1 source reader, laboratory live loop, ten-scenario capture utility, image filters, noise models, thresholding and PSNR calculation. Accepted: reuse a common image validator, use direct OpenCV calls, preserve public function names and notebook import paths, omit code comments and docstrings, select an automatic camera backend by default while supporting explicit backend selection, report the actual capture backend and exclude pause gaps from instantaneous FPS samples. Existing experiment data and the T2–T5 production algorithms were not changed.
+
+Verification: 11 T1 tests passed (including mock video, image-folder, capture and pause controls, and real NumPy calculations); 5 OpenCV-dependent T1 tests were skipped. The previous regression subset passed unchanged (90 T5 tests, 9 T3 tests; 12 T5 tests skipped). Python compilation and the application help command passed. Camera performance and all OpenCV-dependent behavior require testing in the team's actual environment.
