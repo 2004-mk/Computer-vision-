@@ -1,0 +1,886 @@
+{
+    "project": "Real-Time AR Word Search Solver",
+    "task": "T4 - Tracking and Robustness",
+    "stage": "4.6.2 - H Integrated Validation",
+    "status": "COMPLETED",
+    "configuration": {
+        "required_fps": 15.0,
+        "frame_budget_ms": 66.66666666666667,
+        "maximum_occlusion": 0.25,
+        "minimum_cell_visibility": 0.9,
+        "voting_window": 5,
+        "stable_matrix_frames": 3,
+        "minimum_read_interval": 2,
+        "maximum_pending_jobs": 1,
+        "offline_frames": 120,
+        "benchmark_frames": 150
+    },
+    "end_to_end": {
+        "statistics": {
+            "total_frames": 120,
+            "valid_geometry_frames": 120,
+            "stable_frames": 119,
+            "recognition_submissions": 35,
+            "accepted_readings": 34,
+            "consensus_results": 30,
+            "stable_matrices": 28,
+            "new_puzzles": 0,
+            "session_starts": 1,
+            "session_losses": 0,
+            "search_requests": 1,
+            "successful_searches": 1,
+            "failed_searches": 0,
+            "occlusion_protected_readings": 0,
+            "illumination_submissions": 0,
+            "actual_word_searches": 1,
+            "cached_solutions": 0,
+            "skipped_searches": 27,
+            "full_detection_count": 1,
+            "full_detection_rate": 0.008333333333333333,
+            "median_processing_ms": 28.006399996229447,
+            "asynchronous": {
+                "submission_attempts": 119,
+                "submitted_jobs": 35,
+                "busy_skips": 84,
+                "interval_skips": 0,
+                "gate_rejections": 0,
+                "inactive_rejections": 0,
+                "completed_jobs": 34,
+                "accepted_results": 34,
+                "stale_results": 0,
+                "expired_results": 0,
+                "failed_results": 0,
+                "unstable_result_rejections": 0,
+                "cancelled_jobs": 0,
+                "maximum_pending_jobs": 1,
+                "median_worker_ms": 87.01029999792809,
+                "median_result_age_ms": 98.28515000117477,
+                "median_submission_ms": 1.4150000060908496
+            }
+        },
+        "first_solution_frame": 36,
+        "first_solution_ms": 1335.6722000025911,
+        "character_accuracy": 1.0,
+        "duration_seconds": 4.211730900002294,
+        "solution": {
+            "rows": 10,
+            "cols": 10,
+            "matrix": [
+                [
+                    "E",
+                    "L",
+                    "S",
+                    "B",
+                    "K",
+                    "Q",
+                    "G",
+                    "B",
+                    "C",
+                    "N"
+                ],
+                [
+                    "N",
+                    "G",
+                    "C",
+                    "H",
+                    "C",
+                    "E",
+                    "R",
+                    "N",
+                    "B",
+                    "S"
+                ],
+                [
+                    "D",
+                    "H",
+                    "D",
+                    "U",
+                    "U",
+                    "S",
+                    "R",
+                    "B",
+                    "S",
+                    "S"
+                ],
+                [
+                    "M",
+                    "B",
+                    "H",
+                    "E",
+                    "B",
+                    "R",
+                    "M",
+                    "N",
+                    "E",
+                    "J"
+                ],
+                [
+                    "C",
+                    "A",
+                    "M",
+                    "E",
+                    "R",
+                    "A",
+                    "R",
+                    "O",
+                    "E",
+                    "N"
+                ],
+                [
+                    "P",
+                    "E",
+                    "R",
+                    "D",
+                    "T",
+                    "E",
+                    "S",
+                    "I",
+                    "J",
+                    "L"
+                ],
+                [
+                    "I",
+                    "R",
+                    "V",
+                    "R",
+                    "T",
+                    "F",
+                    "D",
+                    "S",
+                    "S",
+                    "S"
+                ],
+                [
+                    "X",
+                    "U",
+                    "I",
+                    "L",
+                    "G",
+                    "L",
+                    "D",
+                    "I",
+                    "R",
+                    "W"
+                ],
+                [
+                    "E",
+                    "X",
+                    "I",
+                    "C",
+                    "S",
+                    "B",
+                    "T",
+                    "V",
+                    "G",
+                    "P"
+                ],
+                [
+                    "L",
+                    "F",
+                    "V",
+                    "R",
+                    "R",
+                    "E",
+                    "N",
+                    "R",
+                    "O",
+                    "C"
+                ]
+            ],
+            "total_words": 9,
+            "found_words": 8,
+            "missing_words": 1,
+            "results": [
+                {
+                    "word": "CAMERA",
+                    "found": true,
+                    "status": "exact",
+                    "matches": [
+                        {
+                            "cells": [
+                                [
+                                    4,
+                                    0
+                                ],
+                                [
+                                    4,
+                                    1
+                                ],
+                                [
+                                    4,
+                                    2
+                                ],
+                                [
+                                    4,
+                                    3
+                                ],
+                                [
+                                    4,
+                                    4
+                                ],
+                                [
+                                    4,
+                                    5
+                                ]
+                            ],
+                            "start": [
+                                4,
+                                0
+                            ],
+                            "end": [
+                                4,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "word": "PIXEL",
+                    "found": true,
+                    "status": "exact",
+                    "matches": [
+                        {
+                            "cells": [
+                                [
+                                    5,
+                                    0
+                                ],
+                                [
+                                    6,
+                                    0
+                                ],
+                                [
+                                    7,
+                                    0
+                                ],
+                                [
+                                    8,
+                                    0
+                                ],
+                                [
+                                    9,
+                                    0
+                                ]
+                            ],
+                            "start": [
+                                5,
+                                0
+                            ],
+                            "end": [
+                                9,
+                                0
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "word": "KERNEL",
+                    "found": true,
+                    "status": "exact",
+                    "matches": [
+                        {
+                            "cells": [
+                                [
+                                    0,
+                                    4
+                                ],
+                                [
+                                    1,
+                                    5
+                                ],
+                                [
+                                    2,
+                                    6
+                                ],
+                                [
+                                    3,
+                                    7
+                                ],
+                                [
+                                    4,
+                                    8
+                                ],
+                                [
+                                    5,
+                                    9
+                                ]
+                            ],
+                            "start": [
+                                0,
+                                4
+                            ],
+                            "end": [
+                                5,
+                                9
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "word": "FILTER",
+                    "found": true,
+                    "status": "exact",
+                    "matches": [
+                        {
+                            "cells": [
+                                [
+                                    9,
+                                    1
+                                ],
+                                [
+                                    8,
+                                    2
+                                ],
+                                [
+                                    7,
+                                    3
+                                ],
+                                [
+                                    6,
+                                    4
+                                ],
+                                [
+                                    5,
+                                    5
+                                ],
+                                [
+                                    4,
+                                    6
+                                ]
+                            ],
+                            "start": [
+                                9,
+                                1
+                            ],
+                            "end": [
+                                4,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "word": "CORNER",
+                    "found": true,
+                    "status": "exact",
+                    "matches": [
+                        {
+                            "cells": [
+                                [
+                                    9,
+                                    9
+                                ],
+                                [
+                                    9,
+                                    8
+                                ],
+                                [
+                                    9,
+                                    7
+                                ],
+                                [
+                                    9,
+                                    6
+                                ],
+                                [
+                                    9,
+                                    5
+                                ],
+                                [
+                                    9,
+                                    4
+                                ]
+                            ],
+                            "start": [
+                                9,
+                                9
+                            ],
+                            "end": [
+                                9,
+                                4
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "word": "VISION",
+                    "found": true,
+                    "status": "exact",
+                    "matches": [
+                        {
+                            "cells": [
+                                [
+                                    8,
+                                    7
+                                ],
+                                [
+                                    7,
+                                    7
+                                ],
+                                [
+                                    6,
+                                    7
+                                ],
+                                [
+                                    5,
+                                    7
+                                ],
+                                [
+                                    4,
+                                    7
+                                ],
+                                [
+                                    3,
+                                    7
+                                ]
+                            ],
+                            "start": [
+                                8,
+                                7
+                            ],
+                            "end": [
+                                3,
+                                7
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "word": "MATRIX",
+                    "found": true,
+                    "status": "exact",
+                    "matches": [
+                        {
+                            "cells": [
+                                [
+                                    3,
+                                    6
+                                ],
+                                [
+                                    4,
+                                    5
+                                ],
+                                [
+                                    5,
+                                    4
+                                ],
+                                [
+                                    6,
+                                    3
+                                ],
+                                [
+                                    7,
+                                    2
+                                ],
+                                [
+                                    8,
+                                    1
+                                ]
+                            ],
+                            "start": [
+                                3,
+                                6
+                            ],
+                            "end": [
+                                8,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "word": "EDGE",
+                    "found": true,
+                    "status": "exact",
+                    "matches": [
+                        {
+                            "cells": [
+                                [
+                                    3,
+                                    3
+                                ],
+                                [
+                                    2,
+                                    2
+                                ],
+                                [
+                                    1,
+                                    1
+                                ],
+                                [
+                                    0,
+                                    0
+                                ]
+                            ],
+                            "start": [
+                                3,
+                                3
+                            ],
+                            "end": [
+                                0,
+                                0
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "word": "ROBOT",
+                    "found": false,
+                    "status": "not_found",
+                    "matches": []
+                }
+            ],
+            "processing_ms": 0.5788999987998977
+        }
+    },
+    "occlusion_results": [
+        {
+            "target_occlusion": 0.0,
+            "measured_occlusion": 0.0,
+            "unknown_cells": 0,
+            "visible_characters_preserved": true,
+            "passed": true
+        },
+        {
+            "target_occlusion": 0.1,
+            "measured_occlusion": 0.10000000149011612,
+            "unknown_cells": 10,
+            "visible_characters_preserved": true,
+            "passed": true
+        },
+        {
+            "target_occlusion": 0.2,
+            "measured_occlusion": 0.20000000298023224,
+            "unknown_cells": 20,
+            "visible_characters_preserved": true,
+            "passed": true
+        },
+        {
+            "target_occlusion": 0.25,
+            "measured_occlusion": 0.25,
+            "unknown_cells": 25,
+            "visible_characters_preserved": true,
+            "passed": true
+        }
+    ],
+    "illumination_results": [
+        {
+            "condition": "normal",
+            "normalization": false,
+            "accuracy": 0.99,
+            "unknown_cells": 0,
+            "processing_ms": 369.4115999969654
+        },
+        {
+            "condition": "normal",
+            "normalization": true,
+            "accuracy": 0.99,
+            "unknown_cells": 0,
+            "processing_ms": 76.83920000272337
+        },
+        {
+            "condition": "low_light",
+            "normalization": false,
+            "accuracy": 0.99,
+            "unknown_cells": 0,
+            "processing_ms": 72.8296000015689
+        },
+        {
+            "condition": "low_light",
+            "normalization": true,
+            "accuracy": 0.99,
+            "unknown_cells": 0,
+            "processing_ms": 84.4436999905156
+        },
+        {
+            "condition": "uneven_light",
+            "normalization": false,
+            "accuracy": 0.99,
+            "unknown_cells": 0,
+            "processing_ms": 77.95910000277217
+        },
+        {
+            "condition": "uneven_light",
+            "normalization": true,
+            "accuracy": 0.99,
+            "unknown_cells": 0,
+            "processing_ms": 76.70630000939127
+        }
+    ],
+    "conditional_search_results": [
+        {
+            "scenario": "Initial Puzzle",
+            "frame_id": 1,
+            "status": "SEARCH_COMPLETED",
+            "reason": "First Stable Matrix",
+            "actual_searches": 1
+        },
+        {
+            "scenario": "Unchanged 1",
+            "frame_id": 2,
+            "status": "SEARCH_SKIPPED",
+            "reason": "Matrix Unchanged",
+            "actual_searches": 1
+        },
+        {
+            "scenario": "Unchanged 2",
+            "frame_id": 3,
+            "status": "SEARCH_SKIPPED",
+            "reason": "Matrix Unchanged",
+            "actual_searches": 1
+        },
+        {
+            "scenario": "Unchanged 3",
+            "frame_id": 4,
+            "status": "SEARCH_SKIPPED",
+            "reason": "Matrix Unchanged",
+            "actual_searches": 1
+        },
+        {
+            "scenario": "Unchanged 4",
+            "frame_id": 5,
+            "status": "SEARCH_SKIPPED",
+            "reason": "Matrix Unchanged",
+            "actual_searches": 1
+        },
+        {
+            "scenario": "Unchanged 5",
+            "frame_id": 6,
+            "status": "SEARCH_SKIPPED",
+            "reason": "Matrix Unchanged",
+            "actual_searches": 1
+        },
+        {
+            "scenario": "Changed Matrix",
+            "frame_id": 7,
+            "status": "SEARCH_COMPLETED",
+            "reason": "Matrix Changed",
+            "actual_searches": 2
+        },
+        {
+            "scenario": "Changed Matrix Repeated",
+            "frame_id": 8,
+            "status": "SEARCH_SKIPPED",
+            "reason": "Matrix Unchanged",
+            "actual_searches": 2
+        }
+    ],
+    "recovery": {
+        "recovery_ms": 1231.8132000073092,
+        "statistics": {
+            "total_frames": 86,
+            "valid_geometry_frames": 68,
+            "stable_frames": 66,
+            "recognition_submissions": 16,
+            "accepted_readings": 14,
+            "consensus_results": 6,
+            "stable_matrices": 2,
+            "new_puzzles": 0,
+            "session_starts": 2,
+            "session_losses": 1,
+            "search_requests": 2,
+            "successful_searches": 2,
+            "failed_searches": 0,
+            "occlusion_protected_readings": 0,
+            "illumination_submissions": 0,
+            "actual_word_searches": 1,
+            "cached_solutions": 1,
+            "skipped_searches": 0,
+            "full_detection_count": 5,
+            "full_detection_rate": 0.05813953488372093,
+            "median_processing_ms": 22.492300005978905,
+            "asynchronous": {
+                "submission_attempts": 66,
+                "submitted_jobs": 16,
+                "busy_skips": 50,
+                "interval_skips": 0,
+                "gate_rejections": 0,
+                "inactive_rejections": 0,
+                "completed_jobs": 15,
+                "accepted_results": 14,
+                "stale_results": 1,
+                "expired_results": 0,
+                "failed_results": 0,
+                "unstable_result_rejections": 0,
+                "cancelled_jobs": 0,
+                "maximum_pending_jobs": 1,
+                "median_worker_ms": 95.64995000255294,
+                "median_result_age_ms": 101.33250000217231,
+                "median_submission_ms": 1.6068999902927317
+            }
+        }
+    },
+    "puzzle_replacement": [
+        {
+            "confirmation": 1,
+            "new_puzzle": false,
+            "session_id": 1,
+            "status": "CONFIRMING_NEW_PUZZLE"
+        },
+        {
+            "confirmation": 2,
+            "new_puzzle": false,
+            "session_id": 1,
+            "status": "CONFIRMING_NEW_PUZZLE"
+        },
+        {
+            "confirmation": 3,
+            "new_puzzle": true,
+            "session_id": 2,
+            "status": "NEW_PUZZLE"
+        }
+    ],
+    "performance": {
+        "total_frames": 150,
+        "warmup_solution_available": true,
+        "duration_seconds": 3.6371051000023726,
+        "processing_fps": 41.241590736517935,
+        "median_frame_fps": 41.34661168431614,
+        "median_processing_ms": 24.185800000850577,
+        "mean_processing_ms": 24.21244733336304,
+        "p95_processing_ms": 27.509514999837844,
+        "full_detection_count": 0,
+        "recognition_submissions": 36,
+        "accepted_readings": 36,
+        "actual_word_searches": 0,
+        "solution_availability": 1.0,
+        "geometry_availability": 1.0,
+        "full_detection_rate": 0.0,
+        "fps_target_met": true,
+        "detection_target_met": true
+    },
+    "validation": {
+        "structures": {
+            "Frame Identifier Available": true,
+            "Session Identifier Available": true,
+            "Geometry Initially Unavailable": true,
+            "Solution Initially Unavailable": true,
+            "Solution Initially Invalid": true,
+            "Recognition Initially Inactive": true
+        },
+        "sessions": {
+            "Runtime Initially Inactive": true,
+            "Initial Session Active": true,
+            "Async Session Synchronized": true,
+            "Search Session Synchronized": true,
+            "Tracking Loss Deactivates Runtime": true,
+            "Old Solution Cleared": true,
+            "Old Matrix Cleared": true,
+            "Async Session Invalidated": true,
+            "Search Session Invalidated": true,
+            "Temporal History Cleared": true,
+            "Recovery Creates New Session": true,
+            "Old Session Result Rejected": true,
+            "Recovered Session Synchronized": true,
+            "Worker Resources Released": true
+        },
+        "occlusion": {
+            "Occlusion 0%": true,
+            "Occlusion 10%": true,
+            "Occlusion 20%": true,
+            "Occlusion 25%": true
+        },
+        "illumination": {
+            "normal_False": true,
+            "normal_True": true,
+            "low_light_False": true,
+            "low_light_True": true,
+            "uneven_light_False": true,
+            "uneven_light_True": true
+        },
+        "conditional_search": {
+            "Initial Search Executed": true,
+            "Unchanged Searches Skipped": true,
+            "Changed Matrix Searched": true,
+            "Repeated Change Skipped": true,
+            "Exactly Two Searches": true,
+            "E Search Requests Correct": true,
+            "E Search Completion Correct": true,
+            "No Pending Search": true,
+            "Solved Matrix Updated": true,
+            "Final Solution Valid": true
+        },
+        "end_to_end": {
+            "All Frames Processed": true,
+            "Grid Successfully Detected": true,
+            "Stable Frames Available": true,
+            "Asynchronous Recognition Executed": true,
+            "Recognition Results Accepted": true,
+            "Consensus Available": true,
+            "Stable Matrix Available": true,
+            "Final Solution Available": true,
+            "Correct Word Count": true,
+            "Valid Word Paths": true,
+            "No Redundant Actual Search": true,
+            "No Unexpected Puzzle Replacement": true,
+            "Single Pending Job Preserved": true,
+            "No Solution With Invalid Geometry": true,
+            "No Solution Published During Instability": true
+        },
+        "recovery": {
+            "Initial Solution Available": true,
+            "Tracking Loss Detected": true,
+            "Old Solution Suppressed": true,
+            "Solution Recovered": true,
+            "Fresh Session Created": true,
+            "Correct Solution Recovered": true,
+            "Cached Solution Reused": true,
+            "Old Session Rejected": true
+        },
+        "puzzle_replacement": {
+            "Initial Puzzle Solved": true,
+            "No Premature Replacement": true,
+            "New Puzzle Confirmed": true,
+            "New Session Created": true,
+            "Previous Solution Cleared": true,
+            "Temporal Voting Reset": true,
+            "Orientation Invalidated": true,
+            "Async Session Updated": true,
+            "Search Session Updated": true,
+            "Old Session Rejected": true,
+            "Fresh Stable Puzzle Searched": true,
+            "Replacement Solution Correct": true
+        },
+        "performance": {
+            "All Benchmark Frames Processed": true,
+            "Valid Processing Measurements": true,
+            "Valid Throughput": true,
+            "Warmup Solution Available": true,
+            "Offline Median FPS Target Met": true,
+            "Static Detection Target Met": true,
+            "No Redundant Actual Searches": true,
+            "Recognition Continues During Tracking": true,
+            "Geometry Remains Available": true,
+            "Solution Remains Available": true
+        },
+        "final_validation": {
+            "Runtime Structures Validated": true,
+            "Session Management Validated": true,
+            "Occlusion Geometry Validated": true,
+            "Illumination Integration Executed": true,
+            "Matrix Change and Search Integrated": true,
+            "End-to-End Validation Passed": true,
+            "Tracking Recovery Validated": true,
+            "Puzzle Replacement Validated": true,
+            "Performance Validation Passed": true,
+            "Performance Chart Saved": true,
+            "Original T3 Search Preserved": true,
+            "Single Pending Recognition Job": true
+        }
+    },
+    "total_checks": 97,
+    "passed_checks": 97,
+    "limitations": [
+        "All Section H experiments are offline.",
+        "The end-to-end experiment uses variations of a single reference frame.",
+        "Occlusion masks are supplied externally and are not automatically estimated by this integrated controller.",
+        "Illumination normalization is controlled through an explicit runtime parameter.",
+        "Puzzle replacement validation uses controlled stable character matrices.",
+        "Persistent recognition errors may not be corrected by temporal voting.",
+        "The full SEARCH, LOCK, READ, TRACK, LOST state machine requires final runtime integration.",
+        "Live camera FPS remains to be measured.",
+        "Correct-reading distance and tilt limits remain to be measured.",
+        "T5 visualization is outside T4 scope."
+    ],
+    "next_stage": "I - Results and Metrics Export"
+}

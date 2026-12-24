@@ -1,0 +1,151 @@
+"""Run: python -m ar_wordsearch --source 0 --words words.txt"""
+import argparse
+import csv
+from collections import deque
+from datetime import datetime
+from pathlib import Path
+from statistics import median
+from time import perf_counter
+
+from src.T3.word_search import load_words
+
+
+def parser():
+    p = argparse.ArgumentParser(description="Live AR Word Search (T1–T5)")
+    p.add_argument("--source", default="0", help="Camera index, video file, or image folder")
+    p.add_argument("--words", required=True, help="Text file with one requested word per line")
+    p.add_argument("--mirror", action="store_true", help="Mirror camera display only")
+    p.add_argument("--debug", action="store_true")
+    p.add_argument("--normalize-lighting", action="store_true")
+    p.add_argument("--metrics", type=Path, help="CSV output path; default timestamped under outputs/t5")
+    p.add_argument("--max-frames", type=int, default=0, help="Optional test limit")
+    p.add_argument("--no-display", action="store_true", help="Headless diagnostic only")
+    return p
+
+
+def run(args):
+    import cv2 as cv
+    from src.video_source import VideoSource
+    from src.T5.integration import ARPipeline
+    from src.T5.status_bar import draw_status
+
+    words = load_words(args.words)
+    if not words:
+        raise ValueError("Words file is empty")
+    source = int(args.source) if args.source.isdigit() else args.source
+    stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    output_dir = Path("outputs/t5")
+    metrics = args.metrics or output_dir/f"live_{stamp}.csv"
+    metrics.parent.mkdir(parents=True,exist_ok=True)
+    fps_window = deque(maxlen=30)
+    all_fps = []
+    mirror, debug = args.mirror,args.debug
+    paused = False
+    frame = result = None
+    loop_count = 0
+    source_obj = VideoSource(source,camera_backend=cv.CAP_ANY,camera_size=(1280,720))
+    pipeline = None
+    try:
+        pipeline = ARPipeline(words,normalize_lighting=args.normalize_lighting)
+        print("Q/ESC: exit | R: reset | D: debug | M: mirror | SPACE: pause | S: snapshot")
+        print("Metrics:", metrics)
+        fields = ["frame","width","height","session","state","ar_status","fps",
+                  "processing_ms","t4_ms","full_detection","tracking_good","tracked_count",
+                  "inlier_ratio","lk_reprojection_px","ncc_agreement","occlusion_ratio",
+                  "smoothing_corner_delta_px","overlay_builds","redetection",
+                  "tracking_reason","blur_score","motion_score","frame_stable","recognition_status",
+                  "recognition_submitted","recognition_accepted","search_status","known_cells",
+                  "worker_median_ms","periodic_anchor_check","drift_check","drift_corner_error_px"]
+        with metrics.open("w",newline="",encoding="utf-8") as file:
+            writer=csv.DictWriter(file,fieldnames=fields)
+            writer.writeheader()
+            if not args.no_display:
+                cv.namedWindow("AR Word Search",cv.WINDOW_NORMAL)
+            while True:
+                begin=perf_counter()
+                if not paused:
+                    ok,frame=source_obj.read()
+                    if not ok or frame is None:
+                        break
+                    result=pipeline.update(frame)
+                    loop_count+=1
+                if result is None:
+                    break
+                fps=median(fps_window) if fps_window else 0.
+                if not args.no_display:
+                    view=draw_status(result,words,fps,mirror=mirror,debug=debug,paused=paused)
+                    cv.imshow("AR Word Search",view)
+                    key=cv.waitKey(1 if source_obj.source_type!="images" else 150)&255
+                else:
+                    key=255
+                elapsed=perf_counter()-begin
+                if not paused:
+                    measured=1/max(elapsed,1e-6)
+                    fps_window.append(measured)
+                    all_fps.append(measured)
+                    out=result.output
+                    tracking=pipeline.runtime.tracker.last_result or {}
+                    reading=getattr(out,"reading_matrix",None)
+                    worker_times=pipeline.runtime.async_reader.worker_times
+                    writer.writerow(dict(frame=loop_count,width=frame.shape[1],height=frame.shape[0],
+                        session=out.session_id,state=out.state,ar_status=result.status,
+                        fps=round(measured,3),processing_ms=round(result.processing_ms,3),
+                        t4_ms=round(out.processing_ms,3),full_detection=int(out.full_detection),
+                        tracking_good=int(out.tracking_good),tracked_count=tracking.get("tracked_count"),
+                        inlier_ratio=tracking.get("inlier_ratio"),
+                        lk_reprojection_px=tracking.get("reprojection_error"),
+                        ncc_agreement=result.identity,occlusion_ratio=result.occlusion,
+                        smoothing_corner_delta_px=result.pose_delta_px,
+                        overlay_builds=result.overlay_builds,redetection=int(result.redetected),
+                        tracking_reason=tracking.get("reason"),blur_score=tracking.get("blur_score"),
+                        motion_score=tracking.get("motion_score"),frame_stable=int(out.frame_stable),
+                        recognition_status=out.recognition_status,
+                        recognition_submitted=int(out.recognition_submitted),
+                        recognition_accepted=int(out.recognition_accepted),search_status=out.search_status,
+                        known_cells=None if reading is None else int((reading!="?").sum()),
+                        worker_median_ms=round(median(worker_times[-30:]),3) if worker_times else None,
+                        periodic_anchor_check=int(out.periodic_anchor_check),
+                        drift_check=tracking.get("drift_check"),drift_corner_error_px=tracking.get("drift_corner_error_px")))
+                if key in (ord("q"),27): break
+                if key==ord("r"):
+                    pipeline.reset()
+                    result=None
+                    paused=False
+                    fps_window.clear()
+                if key==ord("d"): debug=not debug
+                if key==ord("m"): mirror=not mirror
+                if key==32:
+                    paused=not paused
+                    if not paused:
+                        # Time gap invalidation: never reuse a pose across pause.
+                        pipeline.reset()
+                        fps_window.clear()
+                if key==ord("s"):
+                    output_dir.mkdir(parents=True,exist_ok=True)
+                    snapshot=output_dir/f"snapshot_{datetime.now().strftime('%Y%m%d_%H%M%S_%f')}.jpg"
+                    cv.imwrite(str(snapshot),frame)
+                    print("Saved original frame:",snapshot)
+                if args.max_frames and loop_count>=args.max_frames: break
+        if all_fps:
+            stats=pipeline.runtime.get_statistics()
+            print(f"Median loop FPS: {median(all_fps):.2f}; frames: {loop_count}")
+            print(f"T4 full detection rate: {stats['full_detection_rate']:.1%}; AR overlay builds: {pipeline.builder.build_count}")
+            print("AR quality redetections / resets:",pipeline.redetection_count)
+    finally:
+        source_obj.release()
+        if pipeline is not None: pipeline.close()
+        if not args.no_display: cv.destroyAllWindows()
+
+
+def main():
+    args=parser().parse_args()
+    if args.max_frames<0:
+        raise SystemExit("--max-frames must be nonnegative")
+    try:
+        run(args)
+    except (ValueError,RuntimeError,FileNotFoundError) as error:
+        raise SystemExit(str(error)) from error
+
+
+if __name__=="__main__":
+    main()

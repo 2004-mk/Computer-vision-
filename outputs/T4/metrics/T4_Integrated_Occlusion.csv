@@ -1,0 +1,5 @@
+﻿target_occlusion,measured_occlusion,unknown_cells,visible_characters_preserved,passed
+0.0,0.0,0,True,True
+0.1,0.10000000149011612,10,True,True
+0.2,0.20000000298023224,20,True,True
+0.25,0.25,25,True,True

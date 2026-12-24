@@ -1,0 +1,19 @@
+﻿scenario,frame_id,session_id,should_search,new_puzzle,reason
+Initial Puzzle,1,1,True,False,First Stable Matrix
+Search Pending,2,1,False,False,Search Already Pending
+Unchanged Matrix 1,3,1,False,False,Matrix Unchanged
+Unchanged Matrix 2,4,1,False,False,Matrix Unchanged
+Unchanged Matrix 3,5,1,False,False,Matrix Unchanged
+Unchanged Matrix 4,6,1,False,False,Matrix Unchanged
+Unchanged Matrix 5,7,1,False,False,Matrix Unchanged
+Unstable Change,8,1,False,False,Unstable Matrix
+Incomplete Matrix,9,1,False,False,Incomplete Matrix
+Stable Character Change,10,1,True,False,Matrix Changed
+Retry Failed Search,11,1,True,False,Matrix Changed
+Replacement Confirmation 1,12,1,False,False,Confirming New Puzzle
+Replacement Confirmation 2,13,1,False,False,Confirming New Puzzle
+Replacement Confirmation 3,14,2,False,True,New Puzzle - Fresh Readings Required
+Old Session Recognition,15,2,False,False,Stale or Duplicate Result
+Fresh Stable Puzzle,16,2,True,False,First Stable Matrix
+Tracking Lost,17,2,False,False,Stale or Duplicate Result
+Recovered Stable Puzzle,18,3,True,False,First Stable Matrix

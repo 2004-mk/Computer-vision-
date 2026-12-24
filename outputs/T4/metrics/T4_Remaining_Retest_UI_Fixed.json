@@ -1,0 +1,52 @@
+{
+    "section": "4.6.6 C.3",
+    "completed": 3,
+    "total": 3,
+    "passed": 1,
+    "results": {
+        "TILT": {
+            "status": "PARTIAL",
+            "median_fps": 22.229928592312728,
+            "tracking_rate": 0.9596273291925466,
+            "geometry_rate": 0.9658385093167702,
+            "correct_readings": 41,
+            "stale_outputs": 0,
+            "frames": 322,
+            "fps_requirement_met": true,
+            "physical_tilt_degrees": null
+        },
+        "OCCLUSION": {
+            "status": "PASS",
+            "median_fps": 23.76982254807552,
+            "tracking_rate": 1.0,
+            "geometry_rate": 1.0,
+            "correct_readings": 0,
+            "stale_outputs": 0,
+            "frames": 378,
+            "fps_requirement_met": true,
+            "operator_declared_occlusion_ratio": 0.25,
+            "automatic_mask_verified": false
+        },
+        "REPLACEMENT": {
+            "status": "PARTIAL",
+            "median_fps": 25.89157643631613,
+            "tracking_rate": 0.9907621247113164,
+            "geometry_rate": 0.9930715935334873,
+            "correct_readings": 0,
+            "stale_outputs": 0,
+            "frames": 433,
+            "fps_requirement_met": true,
+            "changed_readings": 18,
+            "session_changed": true,
+            "ground_truth_available": false
+        }
+    },
+    "error": null,
+    "limitations": [
+        "Physical tilt requires independent measurement",
+        "Occlusion coverage is operator declared",
+        "Automatic occlusion masking is not verified",
+        "Replacement correctness requires ground truth",
+        "Recognition source-frame geometry is not verified"
+    ]
+}

@@ -1,0 +1,81 @@
+REAL-TIME AR WORD SEARCH SOLVER
+T4 - TRACKING AND ROBUSTNESS
+4.6.2 - INTEGRATION WITH T3
+===========================================================================
+
+1. INTEGRATION STATUS
+Status: COMPLETED
+Overall T4 status: IN_PROGRESS
+Section I checks: 72/72
+Section H checks: 110/110
+
+2. CHARACTER RECOGNITION
+Reference accuracy: 99.00%
+Integrated offline accuracy: 100.00%
+Reference correct cells: 99
+Reference incorrect cells: 1
+
+3. TEMPORAL VOTING
+Voting window: 5
+Minimum confidence: 0.8
+Stable matrix frames: 3
+
+4. WORD SEARCH
+Reference found words: 8
+Reference missing words: 1
+
+5. ASYNCHRONOUS PROCESSING
+Synchronous offline FPS: 23.43
+Asynchronous offline FPS: 96.95
+The two benchmarks complete different numbers of recognition jobs.
+
+6. INTEGRATED RUNTIME
+Median offline FPS: 41.35
+First solution time: 1335.6722000025911 ms
+Recovery time: 1231.8132000073092 ms
+
+7. ROI CORRECTION
+Clear ROI score: 225.8638
+Blurred ROI score: 1.4260
+ROI validation: 7/7
+
+8. EVIDENCE INVENTORY
+Evidence files: 51
+Exact duplicate groups: 0
+Unreadable files: 0
+
+9. REQUIREMENTS TRACEABILITY
+T4-R01 | VALIDATED | Optical flow and homography tracking
+T4-R02 | VALIDATED_OFFLINE | Tracking loss and automatic recovery
+T4-R03 | VALIDATED_OFFLINE | Blur and motion stability gating
+T4-R04 | VALIDATED_OFFLINE | Temporal character voting
+T4-R05 | VALIDATED_OFFLINE | Search only when stable matrix changes
+T4-R06 | VALIDATED_CONTROLLED | Detect replacement puzzle
+T4-R07 | PRELIMINARY_VALIDATED | Rotation robustness
+T4-R08 | PENDING | Minimum cell size with correct reading
+T4-R09 | PRELIMINARY_VALIDATED | Maximum supported tilt
+T4-R10 | PARTIALLY_VALIDATED | Robustness to approximately 25 percent occlusion
+T4-R11 | PARTIALLY_VALIDATED | Uneven illumination and shadow robustness
+T4-R12 | PENDING_INTEGRATION | SEARCH LOCK READ TRACK LOST state machine
+T4-R13 | PENDING_LIVE_VALIDATION | Median live FPS at least 15
+T4-R14 | PRELIMINARY_VALIDATED | Static full detection rate at most 20 percent
+T4-R15 | IN_PROGRESS | Documentation and delivery
+T4-R16 | OUTSIDE_T4_SCOPE | AR visualization and overlay rendering
+
+10. LIMITATIONS
+- Integrated T3 runtime validation is offline.
+- Recognition accuracy is based on a limited reference puzzle.
+- Temporal voting cannot guarantee correction of systematic recognition errors.
+- Asynchronous benchmarks complete different numbers of recognition jobs.
+- Automatic occlusion estimation requires final runtime integration.
+- Illumination normalization requires integrated live verification.
+- Physical puzzle replacement requires live validation.
+- Correct-reading distance and tilt limits remain to be measured.
+- Final five-state runtime integration remains pending.
+- Final live camera FPS remains pending.
+- T5 AR rendering is outside the T4 scope.
+
+11. NEXT STAGE
+4.6.3 - Integrated State Machine
+
+END OF REPORT

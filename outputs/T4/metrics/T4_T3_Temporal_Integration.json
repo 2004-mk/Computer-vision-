@@ -1,0 +1,135 @@
+{
+    "project": "Real-Time AR Word Search Solver",
+    "task": "T4 - Tracking and Robustness",
+    "stage": "4.6.2 - D Temporal Voting Integration",
+    "configuration": {
+        "voting_window": 5,
+        "minimum_vote_confidence": 0.8,
+        "matrix_stable_frames": 3,
+        "minimum_known_ratio": 1.0,
+        "unknown_character": "?",
+        "minimum_blur_score": 100.0,
+        "maximum_stable_motion": 2.0
+    },
+    "accuracy": {
+        "total_frames": 30,
+        "accepted_readings": 30,
+        "rejected_readings": 0,
+        "mean_single_accuracy": 0.9899999999999997,
+        "minimum_single_accuracy": 0.99,
+        "maximum_single_accuracy": 0.99,
+        "single_accuracy_std": 3.3306690738754696e-16,
+        "mean_consensus_accuracy": 0.9899999999999998,
+        "minimum_consensus_accuracy": 0.99,
+        "maximum_consensus_accuracy": 0.99,
+        "consensus_accuracy_std": 2.220446049250313e-16,
+        "paired_frame_count": 26,
+        "paired_single_accuracy": 0.9899999999999998,
+        "paired_consensus_accuracy": 0.9899999999999998,
+        "accuracy_improvement_pp": 0.0,
+        "stable_matrix_count": 24,
+        "mean_stable_accuracy": 0.9899999999999999
+    },
+    "persistent_character_error": {
+        "row": 1,
+        "column": 6,
+        "expected_letter": "Q",
+        "single_letter_distribution": {
+            "O": 30
+        },
+        "consensus_letter_distribution": {
+            "O": 26
+        },
+        "single_accuracy": 0.0,
+        "consensus_accuracy": 0.0
+    },
+    "occlusion_protection": [
+        {
+            "target_percent": 0,
+            "unknown_cells": 0,
+            "visible_cells": 100,
+            "recognition_coverage": 1.0,
+            "passed": true
+        },
+        {
+            "target_percent": 10,
+            "unknown_cells": 10,
+            "visible_cells": 90,
+            "recognition_coverage": 0.9,
+            "passed": true
+        },
+        {
+            "target_percent": 20,
+            "unknown_cells": 20,
+            "visible_cells": 80,
+            "recognition_coverage": 0.8,
+            "passed": true
+        },
+        {
+            "target_percent": 25,
+            "unknown_cells": 25,
+            "visible_cells": 75,
+            "recognition_coverage": 0.75,
+            "passed": true
+        }
+    ],
+    "occlusion_voting": [
+        {
+            "occluded_readings": 1,
+            "unknown_cells": 0,
+            "known_cells": 100
+        },
+        {
+            "occluded_readings": 2,
+            "unknown_cells": 25,
+            "known_cells": 75
+        },
+        {
+            "occluded_readings": 3,
+            "unknown_cells": 25,
+            "known_cells": 75
+        },
+        {
+            "occluded_readings": 4,
+            "unknown_cells": 25,
+            "known_cells": 75
+        },
+        {
+            "occluded_readings": 5,
+            "unknown_cells": 25,
+            "known_cells": 75
+        }
+    ],
+    "performance": {
+        "grid_size": 10,
+        "iterations": 100,
+        "mean_ms": 0.8239730006607715,
+        "median_ms": 0.9115499997278675,
+        "p95_ms": 1.2755799958540592,
+        "maximum_ms": 1.585200006957166,
+        "processing_throughput": 1097.032527341932
+    },
+    "validation_tests": {
+        "Stability Gate Validated": true,
+        "Initial Integration Validated": true,
+        "All Test Frames Processed": true,
+        "Reading Counts Consistent": true,
+        "Consensus Available": true,
+        "Stable Matrix Available": true,
+        "Accuracy Evaluation Valid": true,
+        "Persistent Error Documented": true,
+        "Occlusion Protection Validated": true,
+        "Occlusion Voting Validated": true,
+        "Performance Measurements Valid": true,
+        "Visual Evidence Saved": true
+    },
+    "limitations": [
+        "Offline frames derived from one reference image.",
+        "Tracking metadata simulated for fixed geometry.",
+        "Temporal voting did not improve reference accuracy.",
+        "Persistent Q-to-O recognition error remains.",
+        "Occlusion masks were synthetically generated.",
+        "Live integrated performance requires validation."
+    ],
+    "all_passed": true
+}

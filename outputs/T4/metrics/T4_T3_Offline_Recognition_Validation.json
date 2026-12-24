@@ -1,0 +1,753 @@
+{
+    "project": "Real-Time AR Word Search Solver",
+    "task": "T4 - Tracking and Robustness",
+    "stage": "4.6.2 - C.7 Offline Recognition Validation",
+    "ground_truth_source": "Manual transcription of reference puzzle image",
+    "ground_truth_matrix": [
+        [
+            "E",
+            "L",
+            "S",
+            "B",
+            "K",
+            "Q",
+            "G",
+            "B",
+            "C",
+            "N"
+        ],
+        [
+            "N",
+            "G",
+            "C",
+            "H",
+            "C",
+            "E",
+            "R",
+            "N",
+            "B",
+            "S"
+        ],
+        [
+            "D",
+            "H",
+            "D",
+            "U",
+            "U",
+            "S",
+            "R",
+            "B",
+            "S",
+            "S"
+        ],
+        [
+            "M",
+            "B",
+            "H",
+            "E",
+            "B",
+            "R",
+            "M",
+            "N",
+            "E",
+            "J"
+        ],
+        [
+            "C",
+            "A",
+            "M",
+            "E",
+            "R",
+            "A",
+            "R",
+            "O",
+            "E",
+            "N"
+        ],
+        [
+            "P",
+            "E",
+            "R",
+            "D",
+            "T",
+            "E",
+            "S",
+            "I",
+            "J",
+            "L"
+        ],
+        [
+            "I",
+            "R",
+            "V",
+            "R",
+            "T",
+            "F",
+            "D",
+            "S",
+            "S",
+            "S"
+        ],
+        [
+            "X",
+            "U",
+            "I",
+            "L",
+            "G",
+            "L",
+            "D",
+            "I",
+            "R",
+            "W"
+        ],
+        [
+            "E",
+            "X",
+            "I",
+            "C",
+            "S",
+            "B",
+            "T",
+            "V",
+            "G",
+            "P"
+        ],
+        [
+            "L",
+            "F",
+            "V",
+            "R",
+            "R",
+            "E",
+            "N",
+            "R",
+            "O",
+            "C"
+        ]
+    ],
+    "recognized_matrix": [
+        [
+            "E",
+            "L",
+            "S",
+            "B",
+            "K",
+            "O",
+            "G",
+            "B",
+            "C",
+            "N"
+        ],
+        [
+            "N",
+            "G",
+            "C",
+            "H",
+            "C",
+            "E",
+            "R",
+            "N",
+            "B",
+            "S"
+        ],
+        [
+            "D",
+            "H",
+            "D",
+            "U",
+            "U",
+            "S",
+            "R",
+            "B",
+            "S",
+            "S"
+        ],
+        [
+            "M",
+            "B",
+            "H",
+            "E",
+            "B",
+            "R",
+            "M",
+            "N",
+            "E",
+            "J"
+        ],
+        [
+            "C",
+            "A",
+            "M",
+            "E",
+            "R",
+            "A",
+            "R",
+            "O",
+            "E",
+            "N"
+        ],
+        [
+            "P",
+            "E",
+            "R",
+            "D",
+            "T",
+            "E",
+            "S",
+            "I",
+            "J",
+            "L"
+        ],
+        [
+            "I",
+            "R",
+            "V",
+            "R",
+            "T",
+            "F",
+            "D",
+            "S",
+            "S",
+            "S"
+        ],
+        [
+            "X",
+            "U",
+            "I",
+            "L",
+            "G",
+            "L",
+            "D",
+            "I",
+            "R",
+            "W"
+        ],
+        [
+            "E",
+            "X",
+            "I",
+            "C",
+            "S",
+            "B",
+            "T",
+            "V",
+            "G",
+            "P"
+        ],
+        [
+            "L",
+            "F",
+            "V",
+            "R",
+            "R",
+            "E",
+            "N",
+            "R",
+            "O",
+            "C"
+        ]
+    ],
+    "accuracy": {
+        "total_cells": 100,
+        "correct_cells": 99,
+        "incorrect_cells": 1,
+        "unknown_cells": 0,
+        "character_accuracy": 0.99,
+        "character_error_rate": 0.01,
+        "recognition_coverage": 1.0
+    },
+    "topk_accuracy": {
+        "top1_accuracy": 0.99,
+        "top3_accuracy": 0.99,
+        "top3_correct_cells": 99,
+        "total_cells": 100
+    },
+    "incorrect_cells": [
+        {
+            "row": 1,
+            "column": 6,
+            "expected": "Q",
+            "predicted": "O",
+            "candidates": [
+                {
+                    "letter": "O",
+                    "score": 0.8364471282425234
+                },
+                {
+                    "letter": "G",
+                    "score": 0.7548398954543528
+                },
+                {
+                    "letter": "D",
+                    "score": 0.73673784485917
+                }
+            ],
+            "expected_rank": null,
+            "score_margin": 0.08160723278817061
+        }
+    ],
+    "word_availability": [
+        {
+            "word": "CAMERA",
+            "ground_truth_found": true,
+            "recognized_found": true,
+            "status": "CORRECTLY FOUND",
+            "ground_truth_path": [
+                [
+                    4,
+                    0
+                ],
+                [
+                    4,
+                    1
+                ],
+                [
+                    4,
+                    2
+                ],
+                [
+                    4,
+                    3
+                ],
+                [
+                    4,
+                    4
+                ],
+                [
+                    4,
+                    5
+                ]
+            ],
+            "recognized_path": [
+                [
+                    4,
+                    0
+                ],
+                [
+                    4,
+                    1
+                ],
+                [
+                    4,
+                    2
+                ],
+                [
+                    4,
+                    3
+                ],
+                [
+                    4,
+                    4
+                ],
+                [
+                    4,
+                    5
+                ]
+            ]
+        },
+        {
+            "word": "PIXEL",
+            "ground_truth_found": true,
+            "recognized_found": true,
+            "status": "CORRECTLY FOUND",
+            "ground_truth_path": [
+                [
+                    5,
+                    0
+                ],
+                [
+                    6,
+                    0
+                ],
+                [
+                    7,
+                    0
+                ],
+                [
+                    8,
+                    0
+                ],
+                [
+                    9,
+                    0
+                ]
+            ],
+            "recognized_path": [
+                [
+                    5,
+                    0
+                ],
+                [
+                    6,
+                    0
+                ],
+                [
+                    7,
+                    0
+                ],
+                [
+                    8,
+                    0
+                ],
+                [
+                    9,
+                    0
+                ]
+            ]
+        },
+        {
+            "word": "KERNEL",
+            "ground_truth_found": true,
+            "recognized_found": true,
+            "status": "CORRECTLY FOUND",
+            "ground_truth_path": [
+                [
+                    0,
+                    4
+                ],
+                [
+                    1,
+                    5
+                ],
+                [
+                    2,
+                    6
+                ],
+                [
+                    3,
+                    7
+                ],
+                [
+                    4,
+                    8
+                ],
+                [
+                    5,
+                    9
+                ]
+            ],
+            "recognized_path": [
+                [
+                    0,
+                    4
+                ],
+                [
+                    1,
+                    5
+                ],
+                [
+                    2,
+                    6
+                ],
+                [
+                    3,
+                    7
+                ],
+                [
+                    4,
+                    8
+                ],
+                [
+                    5,
+                    9
+                ]
+            ]
+        },
+        {
+            "word": "FILTER",
+            "ground_truth_found": true,
+            "recognized_found": true,
+            "status": "CORRECTLY FOUND",
+            "ground_truth_path": [
+                [
+                    9,
+                    1
+                ],
+                [
+                    8,
+                    2
+                ],
+                [
+                    7,
+                    3
+                ],
+                [
+                    6,
+                    4
+                ],
+                [
+                    5,
+                    5
+                ],
+                [
+                    4,
+                    6
+                ]
+            ],
+            "recognized_path": [
+                [
+                    9,
+                    1
+                ],
+                [
+                    8,
+                    2
+                ],
+                [
+                    7,
+                    3
+                ],
+                [
+                    6,
+                    4
+                ],
+                [
+                    5,
+                    5
+                ],
+                [
+                    4,
+                    6
+                ]
+            ]
+        },
+        {
+            "word": "CORNER",
+            "ground_truth_found": true,
+            "recognized_found": true,
+            "status": "CORRECTLY FOUND",
+            "ground_truth_path": [
+                [
+                    9,
+                    9
+                ],
+                [
+                    9,
+                    8
+                ],
+                [
+                    9,
+                    7
+                ],
+                [
+                    9,
+                    6
+                ],
+                [
+                    9,
+                    5
+                ],
+                [
+                    9,
+                    4
+                ]
+            ],
+            "recognized_path": [
+                [
+                    9,
+                    9
+                ],
+                [
+                    9,
+                    8
+                ],
+                [
+                    9,
+                    7
+                ],
+                [
+                    9,
+                    6
+                ],
+                [
+                    9,
+                    5
+                ],
+                [
+                    9,
+                    4
+                ]
+            ]
+        },
+        {
+            "word": "VISION",
+            "ground_truth_found": true,
+            "recognized_found": true,
+            "status": "CORRECTLY FOUND",
+            "ground_truth_path": [
+                [
+                    8,
+                    7
+                ],
+                [
+                    7,
+                    7
+                ],
+                [
+                    6,
+                    7
+                ],
+                [
+                    5,
+                    7
+                ],
+                [
+                    4,
+                    7
+                ],
+                [
+                    3,
+                    7
+                ]
+            ],
+            "recognized_path": [
+                [
+                    8,
+                    7
+                ],
+                [
+                    7,
+                    7
+                ],
+                [
+                    6,
+                    7
+                ],
+                [
+                    5,
+                    7
+                ],
+                [
+                    4,
+                    7
+                ],
+                [
+                    3,
+                    7
+                ]
+            ]
+        },
+        {
+            "word": "MATRIX",
+            "ground_truth_found": true,
+            "recognized_found": true,
+            "status": "CORRECTLY FOUND",
+            "ground_truth_path": [
+                [
+                    3,
+                    6
+                ],
+                [
+                    4,
+                    5
+                ],
+                [
+                    5,
+                    4
+                ],
+                [
+                    6,
+                    3
+                ],
+                [
+                    7,
+                    2
+                ],
+                [
+                    8,
+                    1
+                ]
+            ],
+            "recognized_path": [
+                [
+                    3,
+                    6
+                ],
+                [
+                    4,
+                    5
+                ],
+                [
+                    5,
+                    4
+                ],
+                [
+                    6,
+                    3
+                ],
+                [
+                    7,
+                    2
+                ],
+                [
+                    8,
+                    1
+                ]
+            ]
+        },
+        {
+            "word": "EDGE",
+            "ground_truth_found": true,
+            "recognized_found": true,
+            "status": "CORRECTLY FOUND",
+            "ground_truth_path": [
+                [
+                    3,
+                    3
+                ],
+                [
+                    2,
+                    2
+                ],
+                [
+                    1,
+                    1
+                ],
+                [
+                    0,
+                    0
+                ]
+            ],
+            "recognized_path": [
+                [
+                    3,
+                    3
+                ],
+                [
+                    2,
+                    2
+                ],
+                [
+                    1,
+                    1
+                ],
+                [
+                    0,
+                    0
+                ]
+            ]
+        },
+        {
+            "word": "ROBOT",
+            "ground_truth_found": false,
+            "recognized_found": false,
+            "status": "ABSENT FROM PUZZLE",
+            "ground_truth_path": null,
+            "recognized_path": null
+        }
+    ],
+    "validation_tests": {
+        "Ground Truth Shape Matches": true,
+        "Ground Truth Contains Valid Letters": true,
+        "Total Cell Counts Consistent": true,
+        "Accuracy In Valid Range": true,
+        "Top-3 Accuracy In Valid Range": true,
+        "Top-3 Not Lower Than Top-1": true,
+        "Accuracy and Error Rate Consistent": true,
+        "Incorrect Cells Fully Documented": true,
+        "All Reference Words Evaluated": true,
+        "Original Recognition Preserved": true
+    },
+    "recognition_time_ms": 72.73300000815652,
+    "all_tests_passed": true
+}

@@ -1,0 +1,26 @@
+test_blank_frame (test_t4_final_delivery.TestT4.test_blank_frame) ... ok
+test_interface (test_t4_final_delivery.TestT4.test_interface) ... ok
+test_reverse_word (test_t4_final_delivery.TestT4.test_reverse_word) ... ERROR
+test_states (test_t4_final_delivery.TestT4.test_states) ... ok
+test_word_search (test_t4_final_delivery.TestT4.test_word_search) ... ERROR
+
+======================================================================
+ERROR: test_reverse_word (test_t4_final_delivery.TestT4.test_reverse_word)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\mohamad\OneDrive\Desktop\AR_Word_Search\tests\T4\test_t4_final_delivery.py", line 24, in test_reverse_word
+    result = T4WordSearchAdapter.search(matrix, ("CAT",), stable=True)
+TypeError: T4WordSearchAdapter.search() missing 1 required positional argument: 'words'
+
+======================================================================
+ERROR: test_word_search (test_t4_final_delivery.TestT4.test_word_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\mohamad\OneDrive\Desktop\AR_Word_Search\tests\T4\test_t4_final_delivery.py", line 19, in test_word_search
+    result = T4WordSearchAdapter.search(matrix, ("CAT","DOG","ZZZ"), stable=True)
+TypeError: T4WordSearchAdapter.search() missing 1 required positional argument: 'words'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.031s
+
+FAILED (errors=2)

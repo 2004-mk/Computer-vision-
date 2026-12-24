@@ -1,0 +1,9 @@
+﻿frame_id,from_state,to_state,reason
+1,SEARCH,LOCK,Puzzle Detected
+6,LOCK,READ,Stable Tracking Confirmed
+40,READ,TRACK,Valid Solution Available
+43,TRACK,LOST,Tracking Lost
+44,LOST,SEARCH,Recovery Started
+59,SEARCH,LOCK,Puzzle Detected
+64,LOCK,READ,Stable Tracking Confirmed
+95,READ,TRACK,Valid Solution Available

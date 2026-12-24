@@ -1,0 +1,10 @@
+﻿condition,total_frames,full_detection_count,full_detection_rate,non_detection_rate,geometry_availability,tracking_success_rate
+STATIC,225,0,0.0,1.0,1.0,1.0
+ROTATION,300,0,0.0,1.0,1.0,1.0
+DISTANCE,301,0,0.0,1.0,1.0,1.0
+TILT,301,0,0.0,1.0,1.0,1.0
+MOTION,300,0,0.0,1.0,1.0,1.0
+LOW_LIGHT,301,0,0.0,1.0,1.0,1.0
+SHADOW,300,0,0.0,1.0,1.0,1.0
+RECOVERY,299,0,0.0,1.0,1.0,1.0
+REPLACEMENT,265,0,0.0,1.0,1.0,1.0

@@ -1,0 +1,18 @@
+﻿scenario,session_id,frame_id,stable,should_search,expected_status,actual_status,passed
+Initial Puzzle,1,1,True,True,SEARCH_COMPLETED,SEARCH_COMPLETED,True
+Unchanged Matrix 1,1,2,True,False,SEARCH_SKIPPED,SEARCH_SKIPPED,True
+Unchanged Matrix 2,1,3,True,False,SEARCH_SKIPPED,SEARCH_SKIPPED,True
+Unchanged Matrix 3,1,4,True,False,SEARCH_SKIPPED,SEARCH_SKIPPED,True
+Unchanged Matrix 4,1,5,True,False,SEARCH_SKIPPED,SEARCH_SKIPPED,True
+Unchanged Matrix 5,1,6,True,False,SEARCH_SKIPPED,SEARCH_SKIPPED,True
+Unstable Matrix,1,7,False,True,UNSTABLE_MATRIX,UNSTABLE_MATRIX,True
+Incomplete Matrix,1,8,True,True,INCOMPLETE_MATRIX,INCOMPLETE_MATRIX,True
+Duplicate Frame,1,8,True,True,DUPLICATE_FRAME,DUPLICATE_FRAME,True
+Changed Matrix,1,9,True,True,SEARCH_COMPLETED,SEARCH_COMPLETED,True
+Changed Matrix Repeated,1,10,True,False,SEARCH_SKIPPED,SEARCH_SKIPPED,True
+Result After Tracking Loss,1,11,True,True,STALE_SESSION,STALE_SESSION,True
+Old Session Result,1,12,True,True,STALE_SESSION,STALE_SESSION,True
+Same Puzzle Recovered,2,1,True,True,CACHE_REUSED,CACHE_REUSED,True
+New Puzzle,3,1,True,True,SEARCH_COMPLETED,SEARCH_COMPLETED,True
+New Puzzle Unchanged,3,2,True,False,SEARCH_SKIPPED,SEARCH_SKIPPED,True
+Different Grid Size,4,1,True,True,SEARCH_COMPLETED,SEARCH_COMPLETED,True

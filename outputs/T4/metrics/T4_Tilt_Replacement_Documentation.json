@@ -1,0 +1,301 @@
+{
+    "section": "4.6.6 C.4",
+    "title": "Final Tilt and Replacement Documentation",
+    "documentation_status": "COMPLETED",
+    "requirements_documented": 2,
+    "tilt": {
+        "requirement": "Tilt Robustness",
+        "implementation_status": "IMPLEMENTED",
+        "implemented_mechanisms": [
+            "Lucas-Kanade optical flow",
+            "Homography estimation",
+            "RANSAC-based outlier rejection",
+            "Perspective geometry updates",
+            "Tracking quality validation",
+            "Automatic re-detection",
+            "Stable-frame recognition gating"
+        ],
+        "evidence_available": true,
+        "physical_validation_status": "PARTIAL",
+        "maximum_verified_physical_tilt_degrees": null,
+        "limitation": "The maximum physical tilt angle was not independently measured.",
+        "evidence": {
+            "T4_Final_Acceptance_Validation.json": [
+                {
+                    "location": "results/19",
+                    "result": {
+                        "test": "Simulated tilt 0 degrees",
+                        "passed": true,
+                        "direct_accuracy": 1.0,
+                        "aligned_accuracy": 1.0,
+                        "alignment_degrees": 0,
+                        "cell_size": 52.83354568481445,
+                        "accepted_readings": 7
+                    }
+                },
+                {
+                    "location": "results/20",
+                    "result": {
+                        "test": "Simulated tilt 15 degrees",
+                        "passed": true,
+                        "direct_accuracy": 0.99,
+                        "aligned_accuracy": 0.99,
+                        "alignment_degrees": 0,
+                        "cell_size": 51.0278205871582,
+                        "accepted_readings": 7
+                    }
+                },
+                {
+                    "location": "results/21",
+                    "result": {
+                        "test": "Simulated tilt 30 degrees",
+                        "passed": true,
+                        "direct_accuracy": 0.99,
+                        "aligned_accuracy": 0.99,
+                        "alignment_degrees": 0,
+                        "cell_size": 45.734310150146484,
+                        "accepted_readings": 7
+                    }
+                },
+                {
+                    "location": "results/22",
+                    "result": {
+                        "test": "Simulated tilt 45 degrees",
+                        "passed": true,
+                        "direct_accuracy": 0.99,
+                        "aligned_accuracy": 0.99,
+                        "alignment_degrees": 0,
+                        "cell_size": 37.30128860473633,
+                        "accepted_readings": 7
+                    }
+                },
+                {
+                    "location": "results/23",
+                    "result": {
+                        "test": "Simulated tilt 60 degrees",
+                        "passed": true,
+                        "direct_accuracy": 0.99,
+                        "aligned_accuracy": 0.99,
+                        "alignment_degrees": 0,
+                        "cell_size": 26.333736419677734,
+                        "accepted_readings": 7
+                    }
+                },
+                {
+                    "location": "results/24",
+                    "result": {
+                        "test": "Simulated tilt 75 degrees",
+                        "passed": false,
+                        "aligned_accuracy": 0.91,
+                        "accepted_readings": 63,
+                        "submitted_readings": 64,
+                        "geometry_rate": 1.0,
+                        "last_state": "TRACK"
+                    }
+                }
+            ],
+            "T4_Targeted_Live_Acceptance.json": [
+                {
+                    "location": "results/TILT",
+                    "result": {
+                        "phase": "TILT",
+                        "frames": 240,
+                        "median_fps": 26.624245372500642,
+                        "geometry_rate": 1.0,
+                        "tracking_rate": 1.0,
+                        "solution_availability": 0.7291666666666666,
+                        "full_detection_rate": 0.0,
+                        "fresh_readings": 30,
+                        "correct_fresh_readings": 16,
+                        "mean_direct_accuracy": 0.9909999999999997,
+                        "mean_aligned_accuracy": 0.9909999999999997,
+                        "minimum_correct_cell_pixels": 22.150253295898438,
+                        "states": [
+                            "READ",
+                            "TRACK"
+                        ],
+                        "stale_outputs": 0,
+                        "normalization": false,
+                        "physical_tilt_degrees": null,
+                        "status": "PARTIAL",
+                        "reason": "Physical angle not measured"
+                    }
+                },
+                {
+                    "location": "results/TILT",
+                    "result": {
+                        "phase": "TILT",
+                        "frames": 240,
+                        "median_fps": 26.624245372500642,
+                        "geometry_rate": 1.0,
+                        "tracking_rate": 1.0,
+                        "solution_availability": 0.7291666666666666,
+                        "full_detection_rate": 0.0,
+                        "fresh_readings": 30,
+                        "correct_fresh_readings": 16,
+                        "mean_direct_accuracy": 0.9909999999999997,
+                        "mean_aligned_accuracy": 0.9909999999999997,
+                        "minimum_correct_cell_pixels": 22.150253295898438,
+                        "states": [
+                            "READ",
+                            "TRACK"
+                        ],
+                        "stale_outputs": 0,
+                        "normalization": false,
+                        "physical_tilt_degrees": null,
+                        "status": "PARTIAL",
+                        "reason": "Physical angle not measured"
+                    }
+                }
+            ],
+            "T4_Remaining_Retest_UI_Fixed.json": [
+                {
+                    "location": "results/TILT",
+                    "result": {
+                        "status": "PARTIAL",
+                        "median_fps": 22.229928592312728,
+                        "tracking_rate": 0.9596273291925466,
+                        "geometry_rate": 0.9658385093167702,
+                        "correct_readings": 41,
+                        "stale_outputs": 0,
+                        "frames": 322,
+                        "fps_requirement_met": true,
+                        "physical_tilt_degrees": null
+                    }
+                }
+            ]
+        }
+    },
+    "replacement": {
+        "requirement": "Puzzle Replacement",
+        "implementation_status": "IMPLEMENTED",
+        "implemented_mechanisms": [
+            "Stable matrix comparison",
+            "Puzzle replacement detection",
+            "Session management",
+            "Temporal voting reset",
+            "Previous solution invalidation",
+            "Fresh recognition",
+            "Conditional word search"
+        ],
+        "evidence_available": true,
+        "physical_validation_status": "PENDING",
+        "physical_replacement_correctness_verified": false,
+        "limitation": "A second physical puzzle with independently verified ground truth was not available for complete final validation.",
+        "evidence": {
+            "T4_Final_Acceptance_Validation.json": [
+                {
+                    "location": "results/25",
+                    "result": {
+                        "test": "Independent replacement reading",
+                        "passed": false,
+                        "aligned_accuracy": 0.0,
+                        "accepted_readings": 0,
+                        "submitted_readings": 0,
+                        "geometry_rate": 0.0,
+                        "last_state": "SEARCH"
+                    }
+                },
+                {
+                    "location": "results/26",
+                    "result": {
+                        "test": "Puzzle replacement and session change",
+                        "passed": false,
+                        "matrix_difference": 0.97,
+                        "session_changed": true,
+                        "direct_accuracy": 1.0,
+                        "aligned_accuracy": 1.0,
+                        "alignment_degrees": 0,
+                        "cell_size": 53.200191497802734,
+                        "accepted_readings": 16
+                    }
+                }
+            ],
+            "T4_Targeted_Live_Acceptance.json": [
+                {
+                    "location": "results/REPLACEMENT",
+                    "result": {
+                        "phase": "REPLACEMENT",
+                        "frames": 196,
+                        "median_fps": 20.512378709764693,
+                        "geometry_rate": 0.9948979591836735,
+                        "tracking_rate": 0.9948979591836735,
+                        "solution_availability": 0.9897959183673469,
+                        "full_detection_rate": 0.0,
+                        "fresh_readings": 61,
+                        "correct_fresh_readings": 0,
+                        "mean_direct_accuracy": null,
+                        "mean_aligned_accuracy": null,
+                        "minimum_correct_cell_pixels": null,
+                        "states": [
+                            "READ",
+                            "TRACK"
+                        ],
+                        "stale_outputs": 0,
+                        "normalization": false,
+                        "changed_fresh_readings": 61,
+                        "status": "PARTIAL",
+                        "reason": "Replacement ground truth not supplied"
+                    }
+                },
+                {
+                    "location": "results/REPLACEMENT",
+                    "result": {
+                        "phase": "REPLACEMENT",
+                        "frames": 196,
+                        "median_fps": 20.512378709764693,
+                        "geometry_rate": 0.9948979591836735,
+                        "tracking_rate": 0.9948979591836735,
+                        "solution_availability": 0.9897959183673469,
+                        "full_detection_rate": 0.0,
+                        "fresh_readings": 61,
+                        "correct_fresh_readings": 0,
+                        "mean_direct_accuracy": null,
+                        "mean_aligned_accuracy": null,
+                        "minimum_correct_cell_pixels": null,
+                        "states": [
+                            "READ",
+                            "TRACK"
+                        ],
+                        "stale_outputs": 0,
+                        "normalization": false,
+                        "changed_fresh_readings": 61,
+                        "status": "PARTIAL",
+                        "reason": "Replacement ground truth not supplied"
+                    }
+                }
+            ],
+            "T4_Remaining_Retest_UI_Fixed.json": [
+                {
+                    "location": "results/REPLACEMENT",
+                    "result": {
+                        "status": "PARTIAL",
+                        "median_fps": 25.89157643631613,
+                        "tracking_rate": 0.9907621247113164,
+                        "geometry_rate": 0.9930715935334873,
+                        "correct_readings": 0,
+                        "stale_outputs": 0,
+                        "frames": 433,
+                        "fps_requirement_met": true,
+                        "changed_readings": 18,
+                        "session_changed": true,
+                        "ground_truth_available": false
+                    }
+                }
+            ]
+        }
+    },
+    "loaded_evidence_files": [
+        "T4_Final_Acceptance_Validation.json",
+        "T4_Targeted_Live_Acceptance.json",
+        "T4_Remaining_Retest_UI_Fixed.json"
+    ],
+    "missing_evidence_files": [],
+    "evidence_read_errors": [],
+    "camera_opened": false,
+    "live_tests_repeated": false,
+    "source_files_modified": false,
+    "previous_results_modified": false,
+    "final_acceptance_verified": false,
+    "next_stage": "4.6.6 D.1 - Final Project Inventory and Validation"
+}

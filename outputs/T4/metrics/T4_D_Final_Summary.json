@@ -1,0 +1,109 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "checks": [
+    {
+      "check": "runtime.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "t2_original.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "__init__.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Evidence T4_Standalone_Package_Validation.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Evidence T4_Final_Acceptance_Validation.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Evidence T4_Targeted_Live_Acceptance.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Evidence T4_Tilt_Replacement_Retest.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Offline unit tests",
+      "passed": false,
+      "detail": "1"
+    },
+    {
+      "check": "README generated or identical",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "NumPy installed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "OpenCV distribution installed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Root requirements available",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "check": "External imports require no review",
+      "passed": false,
+      "detail": "{'src\\\\T3\\\\evaluate_recognition.py': ['PIL', 'matplotlib'], 'src\\\\T3\\\\templates.py': ['PIL']}"
+    },
+    {
+      "check": "AI log contribution",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Validation report",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Handover supplement",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Existing handover T4_T5_Handover.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Existing handover T4_T5_Interface.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Inventory populated",
+      "passed": true,
+      "detail": "96"
+    }
+  ],
+  "files": 96,
+  "camera_opened": false,
+  "live_tests_repeated": false,
+  "final_physical_acceptance_verified": false,
+  "team_deliverables_pending": [
+    "Merge AI log and report contribution",
+    "Final integrated 3–5 page PDF and 2–4 minute recording",
+    "Resolve dependency review and any failed tests"
+  ]
+}

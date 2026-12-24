@@ -1,0 +1,3644 @@
+[
+    {
+        "frame_id": 1,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 6,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 33,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 60,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 61,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 83,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 86,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 104,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 111,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 128,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 135,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 144,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 244,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 288,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 295,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 301,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 330,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 336,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 369,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 404,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 429,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 438,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 458,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 474,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 475,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 509,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 510,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 631,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 641,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 704,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 751,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 752,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 829,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 849,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 850,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 1000,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 1001,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 1021,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 1022,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 1168,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 1255,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 1289,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 1315,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 1346,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 1372,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 1374,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 1538,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 1559,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 1574,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 1591,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 1595,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 1612,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 1613,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 1786,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 1793,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 1794,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 2119,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 2147,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 2460,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 2461,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 2581,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 2599,
+        "from_state": "LOCK",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 2600,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 2605,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 2612,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 2851,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 2852,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 3117,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 3136,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 3569,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 3598,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 3608,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 3672,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 3762,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 3785,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 3795,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 3825,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 3855,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 3875,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 3876,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 3899,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 3996,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 4002,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 4088,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 4097,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 4173,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 4188,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 4224,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 4239,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 4260,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 4287,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 4329,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 4346,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 4350,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 4379,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 4389,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 4411,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 4424,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 4436,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 4469,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 4488,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 5161,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 5162,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 5167,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 5201,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 5226,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 5227,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 5447,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 5452,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 5507,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 5539,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 5540,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 5565,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 5597,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 5965,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 5972,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 6080,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 6092,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 6150,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 6155,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 6452,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 6510,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 6513,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 6528,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 6529,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 7154,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 7168,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 7179,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 7180,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 7180,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 7188,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 7453,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 7454,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 7654,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 7680,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 7961,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 8059,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 8069,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 8092,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 8120,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 8149,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 8210,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 8225,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 8226,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 8240,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 8241,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 8273,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 8297,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 8363,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 8364,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 8384,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 8385,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 8454,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 8465,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 8466,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 8546,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 8551,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 8593,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 8655,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 8671,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 8697,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 8701,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 8733,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 8746,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 8778,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 8815,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 8884,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 8885,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 8953,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 8954,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 8979,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 8980,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 9025,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 9026,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 9117,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 9127,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 9159,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 9160,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 9165,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 9240,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 9241,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 9511,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 9516,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 9562,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 9575,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 9594,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 9595,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 9625,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 9635,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 9647,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 9648,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 9898,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 9908,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 10314,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 10340,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 10341,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 10353,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 10380,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 10401,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 10434,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 10440,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 10464,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 10465,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 10750,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 10760,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 10836,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 10867,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 10875,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 10892,
+        "from_state": "TRACK",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 10893,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 11743,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 11748,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 11804,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 11833,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 11845,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 11868,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 11869,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 11885,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 11979,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 11995,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 12014,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 12037,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 12040,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 12068,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 12082,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 12116,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 12117,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 12175,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 12187,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 12211,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 12328,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 12346,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 12347,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 12362,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 12423,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 12449,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 12471,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 12488,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 12492,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 12516,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 12517,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 12548,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 12558,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 12614,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 12615,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 12655,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 12675,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 12676,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 12796,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 12803,
+        "from_state": "LOCK",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 12804,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 12804,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 12823,
+        "from_state": "LOCK",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 12824,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 12829,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 12846,
+        "from_state": "LOCK",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 12847,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 12852,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 12856,
+        "from_state": "LOCK",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 12857,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 12862,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 13013,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 13196,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 13197,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 13232,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 13241,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 13390,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 13402,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 13441,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 13467,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 13535,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 13570,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 13571,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 13611,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 13626,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 13645,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 13653,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 13696,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 13704,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 13732,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 13740,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 13781,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 13828,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 13869,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 13870,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 13918,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 13919,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 13941,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 13957,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 14022,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 14023,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 14037,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 14038,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 14077,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 14097,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 14113,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 14142,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 14165,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 14184,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 14222,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 14223,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 14249,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 14250,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 14288,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 14304,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 14324,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 14325,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 14340,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 14341,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 14417,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 14438,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 14503,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 14537,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 14555,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 14615,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 14635,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 14636,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 14774,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 14804,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 14831,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 14834,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 14924,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 14925,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 14962,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 14975,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 14998,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 14999,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 15025,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 15040,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 15057,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 15073,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 15102,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 15103,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 15165,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 15169,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 15189,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 16953,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 16954,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 17014,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 17034,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 17115,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 17116,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 17131,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 17168,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 17250,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 17251,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 17251,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 17256,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 17374,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 17488,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 20380,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 20381,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 20621,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 20644,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 20674,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 20675,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 20675,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 20689,
+        "from_state": "LOCK",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 20690,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 20690,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 20695,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 20721,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 20722,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 20762,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 20777,
+        "from_state": "LOCK",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 20778,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 20778,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 20792,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 20861,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 20883,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 20885,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 20908,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 20909,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 20929,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 20939,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 20953,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 20954,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 20957,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 21049,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 21050,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 21220,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 21227,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 21325,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 21340,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 21364,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 21365,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 21365,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 21373,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 21377,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 21378,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 21438,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 21468,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 21514,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 21515,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 21650,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 21655,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 21681,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 21682,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 21682,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 21688,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 21898,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 21899,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 22079,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 22092,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 22567,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 22568,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 22658,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 22663,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 22757,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 22765,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 22919,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 22920,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 23060,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 23069,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 23166,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 23167,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 23347,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 23377,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 23423,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 23424,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 23659,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 23684,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 23735,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 23736,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 23736,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 23744,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 23798,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 23799,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 23809,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 23814,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 23887,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 23913,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 23959,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 23960,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 24030,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 24035,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 24164,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 24165,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 24265,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 24270,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 24327,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 24328,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 24333,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 24338,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 24420,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 24421,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 24421,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 24426,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 24683,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 24684,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 24684,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 24687,
+        "from_state": "LOCK",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 24688,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 24738,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 24743,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 24759,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 24760,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 24770,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 24784,
+        "from_state": "LOCK",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 24785,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 27965,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 27984,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 28007,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 28008,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 28163,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 28180,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 28289,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 28315,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 28321,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 28379,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 28385,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 28419,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 28476,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 28477,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 28657,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 28662,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 29074,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 29075,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 30345,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 30359,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 30419,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 30420,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 30435,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 30440,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 30504,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 30505,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 30695,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 30700,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 30882,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 30883,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 30888,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 30910,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 30929,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 30930,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 30935,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 30949,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 31146,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 31147,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 31147,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 31153,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 31631,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 31632,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 31667,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 31672,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 31677,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 31678,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 32553,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 32583,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 32732,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 32733,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 33023,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 33058,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 33115,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 33116,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 33216,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 33261,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 33310,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 33311,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 33401,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 33415,
+        "from_state": "LOCK",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 33416,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 33426,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 33431,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 33524,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 33614,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 33632,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 33647,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 33653,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 33682,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 33683,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 33701,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 33716,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 33737,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 33749,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 33764,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 33791,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 33812,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 33818,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 33847,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 33854,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 33921,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 33947,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 33950,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 34102,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 34105,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 34132,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 34153,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 34162,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 34180,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 34339,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 34357,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 34378,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 34392,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 34453,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 34468,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 34469,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 34491,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 34531,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 34569,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 34573,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 34582,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 34603,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 34641,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 34702,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 34714,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 34717,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 34768,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 34786,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 34792,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 34804,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 34822,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 34823,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 34831,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 34888,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 34902,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 34915,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 34932,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 34982,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 34983,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 35039,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 35040,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 35085,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 35090,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 35171,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 35172,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 35187,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 35211,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 35393,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 35394,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 35554,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 35559,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 35563,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 35564,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 35679,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 35704,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 35764,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 35765,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 35765,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 35775,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 35792,
+        "from_state": "READ",
+        "to_state": "LOST",
+        "reason": "Tracking Lost"
+    },
+    {
+        "frame_id": 35793,
+        "from_state": "LOST",
+        "to_state": "SEARCH",
+        "reason": "Recovery Started"
+    },
+    {
+        "frame_id": 35893,
+        "from_state": "SEARCH",
+        "to_state": "LOCK",
+        "reason": "Puzzle Detected"
+    },
+    {
+        "frame_id": 35898,
+        "from_state": "LOCK",
+        "to_state": "READ",
+        "reason": "Stable Tracking Confirmed"
+    },
+    {
+        "frame_id": 35957,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 35977,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    },
+    {
+        "frame_id": 35978,
+        "from_state": "READ",
+        "to_state": "TRACK",
+        "reason": "Valid Solution Available"
+    },
+    {
+        "frame_id": 36323,
+        "from_state": "TRACK",
+        "to_state": "READ",
+        "reason": "Fresh Stable Reading Required"
+    }
+]

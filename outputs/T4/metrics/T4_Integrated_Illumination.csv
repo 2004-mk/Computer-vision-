@@ -1,0 +1,7 @@
+﻿condition,normalization,accuracy,unknown_cells,processing_ms
+normal,False,0.99,0,369.4115999969654
+normal,True,0.99,0,76.83920000272337
+low_light,False,0.99,0,72.8296000015689
+low_light,True,0.99,0,84.4436999905156
+uneven_light,False,0.99,0,77.95910000277217
+uneven_light,True,0.99,0,76.70630000939127

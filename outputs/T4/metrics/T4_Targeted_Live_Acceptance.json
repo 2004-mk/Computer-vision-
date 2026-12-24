@@ -1,0 +1,198 @@
+{
+    "section": "4.6.6 C.1",
+    "camera_resolution": [
+        1280,
+        720
+    ],
+    "required_fps": 15,
+    "required_accuracy": 0.95,
+    "completed_phases": 8,
+    "passed_phases": 4,
+    "results": {
+        "STATIC": {
+            "phase": "STATIC",
+            "frames": 215,
+            "median_fps": 25.897678262851432,
+            "geometry_rate": 1.0,
+            "tracking_rate": 1.0,
+            "solution_availability": 0.986046511627907,
+            "full_detection_rate": 0.0,
+            "fresh_readings": 55,
+            "correct_fresh_readings": 2,
+            "mean_direct_accuracy": 0.980363636363636,
+            "mean_aligned_accuracy": 0.980363636363636,
+            "minimum_correct_cell_pixels": 21.994274139404297,
+            "states": [
+                "READ",
+                "TRACK"
+            ],
+            "stale_outputs": 0,
+            "normalization": false,
+            "status": "PASS"
+        },
+        "ROTATION": {
+            "phase": "ROTATION",
+            "frames": 244,
+            "median_fps": 26.83929702315404,
+            "geometry_rate": 1.0,
+            "tracking_rate": 1.0,
+            "solution_availability": 0.45081967213114754,
+            "full_detection_rate": 0.0,
+            "fresh_readings": 25,
+            "correct_fresh_readings": 23,
+            "mean_direct_accuracy": 0.9795999999999999,
+            "mean_aligned_accuracy": 0.9795999999999999,
+            "minimum_correct_cell_pixels": 27.99315643310547,
+            "states": [
+                "READ",
+                "TRACK"
+            ],
+            "stale_outputs": 0,
+            "normalization": false,
+            "status": "PASS"
+        },
+        "DISTANCE": {
+            "phase": "DISTANCE",
+            "frames": 254,
+            "median_fps": 27.092928738395507,
+            "geometry_rate": 1.0,
+            "tracking_rate": 1.0,
+            "solution_availability": 0.468503937007874,
+            "full_detection_rate": 0.0,
+            "fresh_readings": 17,
+            "correct_fresh_readings": 9,
+            "mean_direct_accuracy": 0.9823529411764705,
+            "mean_aligned_accuracy": 0.9823529411764705,
+            "minimum_correct_cell_pixels": 18.5732364654541,
+            "states": [
+                "READ",
+                "TRACK"
+            ],
+            "stale_outputs": 0,
+            "normalization": false,
+            "status": "PASS"
+        },
+        "TILT": {
+            "phase": "TILT",
+            "frames": 240,
+            "median_fps": 26.624245372500642,
+            "geometry_rate": 1.0,
+            "tracking_rate": 1.0,
+            "solution_availability": 0.7291666666666666,
+            "full_detection_rate": 0.0,
+            "fresh_readings": 30,
+            "correct_fresh_readings": 16,
+            "mean_direct_accuracy": 0.9909999999999997,
+            "mean_aligned_accuracy": 0.9909999999999997,
+            "minimum_correct_cell_pixels": 22.150253295898438,
+            "states": [
+                "READ",
+                "TRACK"
+            ],
+            "stale_outputs": 0,
+            "normalization": false,
+            "physical_tilt_degrees": null,
+            "status": "PARTIAL",
+            "reason": "Physical angle not measured"
+        },
+        "OCCLUSION": {
+            "phase": "OCCLUSION",
+            "frames": 264,
+            "median_fps": 26.319460343177283,
+            "geometry_rate": 1.0,
+            "tracking_rate": 1.0,
+            "solution_availability": 0.0,
+            "full_detection_rate": 0.0,
+            "fresh_readings": 0,
+            "correct_fresh_readings": 0,
+            "mean_direct_accuracy": null,
+            "mean_aligned_accuracy": null,
+            "minimum_correct_cell_pixels": null,
+            "states": [
+                "READ"
+            ],
+            "stale_outputs": 0,
+            "normalization": false,
+            "occlusion_ratio_estimated_by_operator": 0.25,
+            "status": "PARTIAL",
+            "reason": "Physical tracking verified; exact occlusion ratio and automatic masking not verified"
+        },
+        "LOSS": {
+            "phase": "LOSS",
+            "frames": 262,
+            "median_fps": 26.115388235174656,
+            "geometry_rate": 1.0,
+            "tracking_rate": 1.0,
+            "solution_availability": 0.0,
+            "full_detection_rate": 0.0,
+            "fresh_readings": 0,
+            "correct_fresh_readings": 0,
+            "mean_direct_accuracy": null,
+            "mean_aligned_accuracy": null,
+            "minimum_correct_cell_pixels": null,
+            "states": [
+                "READ"
+            ],
+            "stale_outputs": 0,
+            "normalization": false,
+            "status": "FAIL"
+        },
+        "RECOVERY": {
+            "phase": "RECOVERY",
+            "frames": 219,
+            "median_fps": 21.9680277230028,
+            "geometry_rate": 0.6940639269406392,
+            "tracking_rate": 0.684931506849315,
+            "solution_availability": 0.0684931506849315,
+            "full_detection_rate": 0.0684931506849315,
+            "fresh_readings": 2,
+            "correct_fresh_readings": 2,
+            "mean_direct_accuracy": 0.95,
+            "mean_aligned_accuracy": 0.95,
+            "minimum_correct_cell_pixels": 18.87775421142578,
+            "states": [
+                "LOCK",
+                "LOST",
+                "READ",
+                "SEARCH",
+                "TRACK"
+            ],
+            "stale_outputs": 0,
+            "normalization": false,
+            "session_changed": true,
+            "status": "PASS"
+        },
+        "REPLACEMENT": {
+            "phase": "REPLACEMENT",
+            "frames": 196,
+            "median_fps": 20.512378709764693,
+            "geometry_rate": 0.9948979591836735,
+            "tracking_rate": 0.9948979591836735,
+            "solution_availability": 0.9897959183673469,
+            "full_detection_rate": 0.0,
+            "fresh_readings": 61,
+            "correct_fresh_readings": 0,
+            "mean_direct_accuracy": null,
+            "mean_aligned_accuracy": null,
+            "minimum_correct_cell_pixels": null,
+            "states": [
+                "READ",
+                "TRACK"
+            ],
+            "stale_outputs": 0,
+            "normalization": false,
+            "changed_fresh_readings": 61,
+            "status": "PARTIAL",
+            "reason": "Replacement ground truth not supplied"
+        }
+    },
+    "error": null,
+    "final_acceptance_verified": false,
+    "limitations": [
+        "Physical occlusion ratio is operator-estimated",
+        "Tilt requires independent physical measurement",
+        "Replacement requires independent ground truth",
+        "Live cell geometry is measured at result publication, not the asynchronous source frame",
+        "Only tested distances and angles are verified"
+    ]
+}

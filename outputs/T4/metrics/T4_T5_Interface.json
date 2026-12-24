@@ -1,0 +1,59 @@
+{
+    "runtime": "T4StatefulRuntime",
+    "initialization": "T4StatefulRuntime(H_WORDS)",
+    "update": "runtime.update(frame)",
+    "cleanup": "runtime.close()",
+    "input_resolution": [
+        1280,
+        720
+    ],
+    "input_format": "OpenCV BGR frame",
+    "states": [
+        "SEARCH",
+        "LOCK",
+        "READ",
+        "TRACK",
+        "LOST"
+    ],
+    "output_fields": [
+        "frame_id",
+        "session_id",
+        "state",
+        "tracking_good",
+        "geometry_valid",
+        "frame_stable",
+        "geometry",
+        "matrix",
+        "confidence",
+        "solution",
+        "solution_valid",
+        "new_puzzle",
+        "full_detection",
+        "occlusion_ratio",
+        "processing_ms"
+    ],
+    "rendering_conditions": [
+        "state == TRACK",
+        "geometry_valid == True",
+        "tracking_good == True",
+        "frame_stable == True",
+        "solution_valid == True"
+    ],
+    "geometry_fields": [
+        "corners",
+        "homography_matrix",
+        "inverse_homography_matrix",
+        "grid_rows",
+        "grid_columns",
+        "row_boundaries",
+        "column_boundaries"
+    ],
+    "t5_responsibilities": [
+        "AR visualization",
+        "Inverse perspective projection",
+        "Overlay smoothing",
+        "Status display",
+        "Occlusion-aware rendering",
+        "Final application integration"
+    ]
+}

@@ -1,0 +1,115 @@
+{
+    "stage": "4.6.5 - Full Detection Validation",
+    "status": "COMPLETED",
+    "maximum_static_detection_rate": 0.2,
+    "static_frames": 225,
+    "static_full_detections": 0,
+    "static_detection_rate": 0.0,
+    "overall_frames": 2592,
+    "overall_full_detections": 0,
+    "overall_detection_rate": 0.0,
+    "static_states": {
+        "TRACK": 223,
+        "READ": 2
+    },
+    "conditions": [
+        {
+            "condition": "STATIC",
+            "total_frames": 225,
+            "full_detection_count": 0,
+            "full_detection_rate": 0.0,
+            "non_detection_rate": 1.0,
+            "geometry_availability": 1.0,
+            "tracking_success_rate": 1.0
+        },
+        {
+            "condition": "ROTATION",
+            "total_frames": 300,
+            "full_detection_count": 0,
+            "full_detection_rate": 0.0,
+            "non_detection_rate": 1.0,
+            "geometry_availability": 1.0,
+            "tracking_success_rate": 1.0
+        },
+        {
+            "condition": "DISTANCE",
+            "total_frames": 301,
+            "full_detection_count": 0,
+            "full_detection_rate": 0.0,
+            "non_detection_rate": 1.0,
+            "geometry_availability": 1.0,
+            "tracking_success_rate": 1.0
+        },
+        {
+            "condition": "TILT",
+            "total_frames": 301,
+            "full_detection_count": 0,
+            "full_detection_rate": 0.0,
+            "non_detection_rate": 1.0,
+            "geometry_availability": 1.0,
+            "tracking_success_rate": 1.0
+        },
+        {
+            "condition": "MOTION",
+            "total_frames": 300,
+            "full_detection_count": 0,
+            "full_detection_rate": 0.0,
+            "non_detection_rate": 1.0,
+            "geometry_availability": 1.0,
+            "tracking_success_rate": 1.0
+        },
+        {
+            "condition": "LOW_LIGHT",
+            "total_frames": 301,
+            "full_detection_count": 0,
+            "full_detection_rate": 0.0,
+            "non_detection_rate": 1.0,
+            "geometry_availability": 1.0,
+            "tracking_success_rate": 1.0
+        },
+        {
+            "condition": "SHADOW",
+            "total_frames": 300,
+            "full_detection_count": 0,
+            "full_detection_rate": 0.0,
+            "non_detection_rate": 1.0,
+            "geometry_availability": 1.0,
+            "tracking_success_rate": 1.0
+        },
+        {
+            "condition": "RECOVERY",
+            "total_frames": 299,
+            "full_detection_count": 0,
+            "full_detection_rate": 0.0,
+            "non_detection_rate": 1.0,
+            "geometry_availability": 1.0,
+            "tracking_success_rate": 1.0
+        },
+        {
+            "condition": "REPLACEMENT",
+            "total_frames": 265,
+            "full_detection_count": 0,
+            "full_detection_rate": 0.0,
+            "non_detection_rate": 1.0,
+            "geometry_availability": 1.0,
+            "tracking_success_rate": 1.0
+        }
+    ],
+    "validation": {
+        "Previous Stage Completed": true,
+        "Static Records Available": true,
+        "All Conditions Available": true,
+        "Static Resolution Valid": true,
+        "Static FPS Requirement": true,
+        "Static Detection Rate <= 20%": true,
+        "Static Solution Availability >= 95%": true,
+        "Detection Counts Consistent": true
+    },
+    "passed_checks": 8,
+    "total_checks": 8,
+    "limitations": [
+        "The detection limit applies to static operation.",
+        "Measurements are based on recorded live frames.",
+        "Initial acquisition is outside the static recording."
+    ]
+}

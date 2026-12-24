@@ -1,0 +1,376 @@
+{
+    "project": "Real-Time AR Word Search Solver",
+    "task": "T4 - Tracking and Robustness",
+    "stage": "4.6.3 - Integrated State Machine",
+    "status": "COMPLETED",
+    "configuration": {
+        "required_fps": 15.0,
+        "lock_stable_frames": 5,
+        "max_tracking_failures": 3,
+        "minimum_blur_score": 100.0,
+        "maximum_stable_motion": 2.0,
+        "voting_window": 5,
+        "matrix_stable_frames": 3,
+        "maximum_pending_jobs": 1,
+        "maximum_occlusion": 0.25
+    },
+    "states": [
+        "SEARCH",
+        "LOCK",
+        "READ",
+        "TRACK",
+        "LOST"
+    ],
+    "valid_transitions": [
+        [
+            "LOCK",
+            "LOST"
+        ],
+        [
+            "LOCK",
+            "READ"
+        ],
+        [
+            "LOST",
+            "SEARCH"
+        ],
+        [
+            "READ",
+            "LOST"
+        ],
+        [
+            "READ",
+            "TRACK"
+        ],
+        [
+            "SEARCH",
+            "LOCK"
+        ],
+        [
+            "TRACK",
+            "LOST"
+        ],
+        [
+            "TRACK",
+            "READ"
+        ]
+    ],
+    "offline_results": {
+        "total_frames": 120,
+        "duration_seconds": 5.503935899992939,
+        "first_track_frame": 43,
+        "first_track_ms": 1546.3047999946866,
+        "median_processing_ms": 45.43684999225661,
+        "median_processing_fps": 22.00856793924801,
+        "character_accuracy": 1.0,
+        "statistics": {
+            "total_frames": 120,
+            "valid_geometry_frames": 120,
+            "stable_frames": 115,
+            "recognition_submissions": 27,
+            "accepted_readings": 26,
+            "consensus_results": 22,
+            "stable_matrices": 20,
+            "new_puzzles": 0,
+            "session_starts": 1,
+            "session_losses": 0,
+            "search_requests": 1,
+            "successful_searches": 1,
+            "failed_searches": 0,
+            "occlusion_protected_readings": 0,
+            "illumination_submissions": 0,
+            "actual_word_searches": 1,
+            "cached_solutions": 0,
+            "skipped_searches": 19,
+            "full_detection_count": 1,
+            "full_detection_rate": 0.008333333333333333,
+            "median_processing_ms": 45.43684999225661,
+            "asynchronous": {
+                "submission_attempts": 115,
+                "submitted_jobs": 27,
+                "busy_skips": 88,
+                "interval_skips": 0,
+                "gate_rejections": 0,
+                "inactive_rejections": 0,
+                "completed_jobs": 26,
+                "accepted_results": 26,
+                "stale_results": 0,
+                "expired_results": 0,
+                "failed_results": 0,
+                "unstable_result_rejections": 0,
+                "cancelled_jobs": 0,
+                "maximum_pending_jobs": 1,
+                "median_worker_ms": 165.69694998906925,
+                "median_result_age_ms": 189.06930000230204,
+                "median_submission_ms": 3.0230999982450157
+            },
+            "current_state": "TRACK",
+            "state_frame_counts": {
+                "SEARCH": 0,
+                "LOCK": 5,
+                "READ": 37,
+                "TRACK": 78,
+                "LOST": 0
+            },
+            "state_gate_rejections": 5,
+            "state_transitions": 3
+        },
+        "evaluation_scope": "Offline paced reference sequence"
+    },
+    "offline_transitions": [
+        {
+            "frame_id": 1,
+            "from_state": "SEARCH",
+            "to_state": "LOCK",
+            "reason": "Puzzle Detected"
+        },
+        {
+            "frame_id": 6,
+            "from_state": "LOCK",
+            "to_state": "READ",
+            "reason": "Stable Tracking Confirmed"
+        },
+        {
+            "frame_id": 43,
+            "from_state": "READ",
+            "to_state": "TRACK",
+            "reason": "Valid Solution Available"
+        }
+    ],
+    "recovery": {
+        "recovery_ms": 1366.9770999986213,
+        "statistics": {
+            "total_frames": 95,
+            "valid_geometry_frames": 77,
+            "stable_frames": 67,
+            "recognition_submissions": 16,
+            "accepted_readings": 14,
+            "consensus_results": 6,
+            "stable_matrices": 2,
+            "new_puzzles": 0,
+            "session_starts": 2,
+            "session_losses": 1,
+            "search_requests": 2,
+            "successful_searches": 2,
+            "failed_searches": 0,
+            "occlusion_protected_readings": 0,
+            "illumination_submissions": 0,
+            "actual_word_searches": 1,
+            "cached_solutions": 1,
+            "skipped_searches": 0,
+            "full_detection_count": 5,
+            "full_detection_rate": 0.05263157894736842,
+            "median_processing_ms": 23.334899975452572,
+            "asynchronous": {
+                "submission_attempts": 67,
+                "submitted_jobs": 16,
+                "busy_skips": 51,
+                "interval_skips": 0,
+                "gate_rejections": 0,
+                "inactive_rejections": 0,
+                "completed_jobs": 15,
+                "accepted_results": 14,
+                "stale_results": 1,
+                "expired_results": 0,
+                "failed_results": 0,
+                "unstable_result_rejections": 0,
+                "cancelled_jobs": 0,
+                "maximum_pending_jobs": 1,
+                "median_worker_ms": 90.32215000479482,
+                "median_result_age_ms": 99.89885000686627,
+                "median_submission_ms": 1.1642499885056168
+            },
+            "current_state": "TRACK",
+            "state_frame_counts": {
+                "SEARCH": 15,
+                "LOCK": 10,
+                "READ": 65,
+                "TRACK": 4,
+                "LOST": 1
+            },
+            "state_gate_rejections": 10,
+            "state_transitions": 8
+        },
+        "transitions": [
+            {
+                "frame_id": 1,
+                "from_state": "SEARCH",
+                "to_state": "LOCK",
+                "reason": "Puzzle Detected"
+            },
+            {
+                "frame_id": 6,
+                "from_state": "LOCK",
+                "to_state": "READ",
+                "reason": "Stable Tracking Confirmed"
+            },
+            {
+                "frame_id": 40,
+                "from_state": "READ",
+                "to_state": "TRACK",
+                "reason": "Valid Solution Available"
+            },
+            {
+                "frame_id": 43,
+                "from_state": "TRACK",
+                "to_state": "LOST",
+                "reason": "Tracking Lost"
+            },
+            {
+                "frame_id": 44,
+                "from_state": "LOST",
+                "to_state": "SEARCH",
+                "reason": "Recovery Started"
+            },
+            {
+                "frame_id": 59,
+                "from_state": "SEARCH",
+                "to_state": "LOCK",
+                "reason": "Puzzle Detected"
+            },
+            {
+                "frame_id": 64,
+                "from_state": "LOCK",
+                "to_state": "READ",
+                "reason": "Stable Tracking Confirmed"
+            },
+            {
+                "frame_id": 95,
+                "from_state": "READ",
+                "to_state": "TRACK",
+                "reason": "Valid Solution Available"
+            }
+        ]
+    },
+    "validation": {
+        "configuration": {
+            "TrackingState": true,
+            "StateMachine": true,
+            "AutomaticStateController": true,
+            "IntegratedT2T4Tracker": true,
+            "T4IntegratedRuntime": true,
+            "T4IntegratedOutput": true,
+            "T4TemporalRecognitionController": true,
+            "T4MatrixChangeController": true,
+            "T4ConditionalWordSearch": true,
+            "T4AsyncRecognitionController": true,
+            "evaluate_recognition_gate": true,
+            "draw_state": true,
+            "Five Required States Available": true,
+            "FPS Requirement Preserved": true,
+            "Blur Threshold Preserved": true,
+            "Motion Threshold Preserved": true,
+            "Voting Configuration Preserved": true,
+            "Stable Matrix Configuration Preserved": true,
+            "Single Pending Recognition Job": true,
+            "Correct Output Directory": true
+        },
+        "controlled_transitions": {
+            "Initial SEARCH": true,
+            "SEARCH Without Detection": true,
+            "SEARCH to LOCK": true,
+            "LOCK Recognition Blocked": true,
+            "No Premature READ": true,
+            "Unstable Frame Resets LOCK": true,
+            "LOCK to READ": true,
+            "READ Recognition Allowed": true,
+            "READ Waits for Solution": true,
+            "READ to TRACK": true,
+            "TRACK Recognition Allowed": true,
+            "TRACK Maintained": true,
+            "TRACK to READ on Change": true,
+            "Temporary Failure Tolerance": true,
+            "TRACK to LOST": true,
+            "LOST Recognition Blocked": true,
+            "LOST to SEARCH": true,
+            "Recovery SEARCH to LOCK": true
+        },
+        "runtime_structure": {
+            "Runtime Inheritance": true,
+            "Initial SEARCH State": true,
+            "Existing Tracker Preserved": true,
+            "Temporal Controller Preserved": true,
+            "Matrix Controller Preserved": true,
+            "Word Search Preserved": true,
+            "Async Controller Preserved": true,
+            "No Initial Solution": true,
+            "Empty State Records": true,
+            "Five State Counters": true,
+            "Runtime Closed": true,
+            "Async Worker Closed": true
+        },
+        "recovery": {
+            "Initial TRACK Reached": true,
+            "LOST State Observed": true,
+            "SEARCH State Observed After Loss": true,
+            "No Invalid Solution During Loss": true,
+            "No Recognition During Loss": true,
+            "Recovery TRACK Reached": true,
+            "New Session Created": true,
+            "Recovery Time Valid": true,
+            "Recovered Solution Available": true,
+            "Same Puzzle Search Cache Reused": true,
+            "No Redundant Word Search": true,
+            "All Five States Observed": true
+        },
+        "transition_history": {
+            "Transition History Available": true,
+            "All Transitions Legal": true,
+            "Transition Reasons Available": true,
+            "Frame IDs Ordered": true
+        },
+        "visualization": {
+            "SEARCH Display Valid": true,
+            "LOCK Display Valid": true,
+            "READ Display Valid": true,
+            "TRACK Display Valid": true,
+            "LOST Display Valid": true
+        },
+        "end_to_end": {
+            "All Offline Frames Processed": true,
+            "LOCK Observed": true,
+            "READ Observed": true,
+            "TRACK Observed": true,
+            "No Recognition in Forbidden States": true,
+            "Recognition Requires Stable Frame": true,
+            "Solution Only Published in TRACK": true,
+            "Solution Requires Valid Geometry": true,
+            "Solution Requires Stability": true,
+            "Final Solution Available": true,
+            "Expected Words Found": true,
+            "Expected Missing Word": true,
+            "Character Accuracy Available": true,
+            "Single Actual Word Search": true,
+            "No False Puzzle Replacement": true,
+            "Processing FPS Target": true,
+            "Full Detection Rate Target": true,
+            "Legal State Transitions": true
+        },
+        "final_validation": {
+            "Configuration Valid": true,
+            "Controlled Transitions Valid": true,
+            "Runtime Structure Valid": true,
+            "Recovery Valid": true,
+            "Transition History Valid": true,
+            "State Visualization Valid": true,
+            "End-to-End Validation Passed": true,
+            "State Visualization Saved": true,
+            "State Distribution Saved": true,
+            "Frame State Counts Consistent": true,
+            "Previous Integration Completed": true,
+            "No T5 Rendering Added": true
+        }
+    },
+    "passed_checks": 101,
+    "total_checks": 101,
+    "limitations": [
+        "Validation uses an offline reference sequence.",
+        "Recovery is tested using simulated puzzle removal.",
+        "State visualization is diagnostic only.",
+        "Final live camera FPS remains pending.",
+        "Automatic occlusion estimation requires final integration.",
+        "Physical replacement and correct-reading geometric limits require live validation.",
+        "T5 AR rendering is outside the current scope."
+    ],
+    "next_stage": "4.6.4 - Final FPS Validation"
+}

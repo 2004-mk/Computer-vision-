@@ -1,0 +1,11 @@
+
+test_blank_frame (test_t4_final_delivery.TestT4.test_blank_frame) ... ok
+test_interface (test_t4_final_delivery.TestT4.test_interface) ... ok
+test_reverse_word (test_t4_final_delivery.TestT4.test_reverse_word) ... ok
+test_states (test_t4_final_delivery.TestT4.test_states) ... ok
+test_word_search (test_t4_final_delivery.TestT4.test_word_search) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.032s
+
+OK

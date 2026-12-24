@@ -1,0 +1,532 @@
+﻿frame_id,from_state,to_state,reason
+1,SEARCH,LOCK,Puzzle Detected
+6,LOCK,READ,Stable Tracking Confirmed
+27,READ,TRACK,Valid Solution Available
+134,TRACK,READ,Fresh Stable Reading Required
+135,READ,TRACK,Valid Solution Available
+274,TRACK,READ,Fresh Stable Reading Required
+275,READ,TRACK,Valid Solution Available
+337,TRACK,READ,Fresh Stable Reading Required
+346,READ,TRACK,Valid Solution Available
+414,TRACK,READ,Fresh Stable Reading Required
+421,READ,TRACK,Valid Solution Available
+444,TRACK,READ,Fresh Stable Reading Required
+452,READ,TRACK,Valid Solution Available
+472,TRACK,READ,Fresh Stable Reading Required
+498,READ,LOST,Tracking Lost
+499,LOST,SEARCH,Recovery Started
+789,SEARCH,LOCK,Puzzle Detected
+795,LOCK,READ,Stable Tracking Confirmed
+875,READ,TRACK,Valid Solution Available
+1019,TRACK,READ,Fresh Stable Reading Required
+1026,READ,TRACK,Valid Solution Available
+1367,TRACK,READ,Fresh Stable Reading Required
+1376,READ,LOST,Tracking Lost
+1377,LOST,SEARCH,Recovery Started
+1402,SEARCH,LOCK,Puzzle Detected
+1407,LOCK,READ,Stable Tracking Confirmed
+1463,READ,TRACK,Valid Solution Available
+1469,TRACK,READ,Fresh Stable Reading Required
+1552,READ,TRACK,Valid Solution Available
+1573,TRACK,READ,Fresh Stable Reading Required
+1574,READ,TRACK,Valid Solution Available
+1605,TRACK,READ,Fresh Stable Reading Required
+1606,READ,TRACK,Valid Solution Available
+1632,TRACK,READ,Fresh Stable Reading Required
+1652,READ,TRACK,Valid Solution Available
+1674,TRACK,READ,Fresh Stable Reading Required
+1686,READ,TRACK,Valid Solution Available
+1695,TRACK,READ,Fresh Stable Reading Required
+1806,READ,TRACK,Valid Solution Available
+1824,TRACK,READ,Fresh Stable Reading Required
+1825,READ,TRACK,Valid Solution Available
+1895,TRACK,READ,Fresh Stable Reading Required
+1908,READ,TRACK,Valid Solution Available
+1960,TRACK,READ,Fresh Stable Reading Required
+1991,READ,TRACK,Valid Solution Available
+2021,TRACK,READ,Fresh Stable Reading Required
+2124,READ,TRACK,Valid Solution Available
+2142,TRACK,READ,Fresh Stable Reading Required
+2219,READ,LOST,Tracking Lost
+2220,LOST,SEARCH,Recovery Started
+2310,SEARCH,LOCK,Puzzle Detected
+2315,LOCK,READ,Stable Tracking Confirmed
+2348,READ,TRACK,Valid Solution Available
+2384,TRACK,READ,Fresh Stable Reading Required
+2401,READ,TRACK,Valid Solution Available
+2422,TRACK,READ,Fresh Stable Reading Required
+2442,READ,TRACK,Valid Solution Available
+2594,TRACK,READ,Fresh Stable Reading Required
+2611,READ,TRACK,Valid Solution Available
+2755,TRACK,READ,Fresh Stable Reading Required
+2761,READ,TRACK,Valid Solution Available
+2908,TRACK,READ,Fresh Stable Reading Required
+2909,READ,TRACK,Valid Solution Available
+2949,TRACK,READ,Fresh Stable Reading Required
+2974,READ,TRACK,Valid Solution Available
+3016,TRACK,READ,Fresh Stable Reading Required
+3020,READ,TRACK,Valid Solution Available
+3122,TRACK,LOST,Tracking Lost
+3123,LOST,SEARCH,Recovery Started
+3173,SEARCH,LOCK,Puzzle Detected
+3181,LOCK,LOST,Tracking Lost
+3182,LOST,SEARCH,Recovery Started
+3352,SEARCH,LOCK,Puzzle Detected
+3357,LOCK,READ,Stable Tracking Confirmed
+3434,READ,TRACK,Valid Solution Available
+3481,TRACK,READ,Fresh Stable Reading Required
+3513,READ,TRACK,Valid Solution Available
+3525,TRACK,READ,Fresh Stable Reading Required
+3536,READ,TRACK,Valid Solution Available
+3569,TRACK,READ,Fresh Stable Reading Required
+3709,READ,TRACK,Valid Solution Available
+3728,TRACK,READ,Fresh Stable Reading Required
+3740,READ,TRACK,Valid Solution Available
+3747,TRACK,READ,Fresh Stable Reading Required
+3793,READ,TRACK,Valid Solution Available
+3812,TRACK,READ,Fresh Stable Reading Required
+3816,READ,TRACK,Valid Solution Available
+3834,TRACK,READ,Fresh Stable Reading Required
+3870,READ,TRACK,Valid Solution Available
+3943,TRACK,READ,Fresh Stable Reading Required
+3989,READ,TRACK,Valid Solution Available
+4033,TRACK,READ,Fresh Stable Reading Required
+4038,READ,TRACK,Valid Solution Available
+4051,TRACK,READ,Fresh Stable Reading Required
+4066,READ,TRACK,Valid Solution Available
+4097,TRACK,READ,Fresh Stable Reading Required
+4098,READ,TRACK,Valid Solution Available
+4124,TRACK,READ,Fresh Stable Reading Required
+4157,READ,TRACK,Valid Solution Available
+4186,TRACK,READ,Fresh Stable Reading Required
+4215,READ,TRACK,Valid Solution Available
+4230,TRACK,READ,Fresh Stable Reading Required
+4284,READ,TRACK,Valid Solution Available
+4308,TRACK,READ,Fresh Stable Reading Required
+4449,READ,TRACK,Valid Solution Available
+4468,TRACK,READ,Fresh Stable Reading Required
+4528,READ,TRACK,Valid Solution Available
+4579,TRACK,READ,Fresh Stable Reading Required
+4648,READ,TRACK,Valid Solution Available
+4663,TRACK,READ,Fresh Stable Reading Required
+4690,READ,TRACK,Valid Solution Available
+4717,TRACK,READ,Fresh Stable Reading Required
+4828,READ,TRACK,Valid Solution Available
+4846,TRACK,READ,Fresh Stable Reading Required
+4933,READ,TRACK,Valid Solution Available
+4961,TRACK,READ,Fresh Stable Reading Required
+4980,READ,TRACK,Valid Solution Available
+5025,TRACK,READ,Fresh Stable Reading Required
+5043,READ,TRACK,Valid Solution Available
+5062,TRACK,READ,Fresh Stable Reading Required
+5170,READ,TRACK,Valid Solution Available
+5201,TRACK,READ,Fresh Stable Reading Required
+5237,READ,TRACK,Valid Solution Available
+5255,TRACK,READ,Fresh Stable Reading Required
+5288,READ,TRACK,Valid Solution Available
+5313,TRACK,READ,Fresh Stable Reading Required
+5346,READ,TRACK,Valid Solution Available
+5358,TRACK,READ,Fresh Stable Reading Required
+5448,READ,TRACK,Valid Solution Available
+5469,TRACK,READ,Fresh Stable Reading Required
+5530,READ,TRACK,Valid Solution Available
+5548,TRACK,READ,Fresh Stable Reading Required
+5620,READ,TRACK,Valid Solution Available
+5638,TRACK,READ,Fresh Stable Reading Required
+5772,READ,TRACK,Valid Solution Available
+5787,TRACK,READ,Fresh Stable Reading Required
+5851,READ,TRACK,Valid Solution Available
+5882,TRACK,READ,Fresh Stable Reading Required
+5888,READ,TRACK,Valid Solution Available
+5936,TRACK,READ,Fresh Stable Reading Required
+5945,READ,TRACK,Valid Solution Available
+5978,TRACK,READ,Fresh Stable Reading Required
+6168,READ,TRACK,Valid Solution Available
+6190,TRACK,READ,Fresh Stable Reading Required
+6269,READ,TRACK,Valid Solution Available
+6295,TRACK,READ,Fresh Stable Reading Required
+6317,READ,TRACK,Valid Solution Available
+6359,TRACK,READ,Fresh Stable Reading Required
+6448,READ,TRACK,Valid Solution Available
+6476,TRACK,READ,Fresh Stable Reading Required
+6497,READ,TRACK,Valid Solution Available
+6524,TRACK,READ,Fresh Stable Reading Required
+6547,READ,TRACK,Valid Solution Available
+6565,TRACK,READ,Fresh Stable Reading Required
+6580,READ,TRACK,Valid Solution Available
+6601,TRACK,READ,Fresh Stable Reading Required
+6693,READ,TRACK,Valid Solution Available
+6708,TRACK,READ,Fresh Stable Reading Required
+7046,READ,LOST,Tracking Lost
+7047,LOST,SEARCH,Recovery Started
+7297,SEARCH,LOCK,Puzzle Detected
+7307,LOCK,READ,Stable Tracking Confirmed
+7380,READ,TRACK,Valid Solution Available
+7400,TRACK,READ,Fresh Stable Reading Required
+7466,READ,TRACK,Valid Solution Available
+7494,TRACK,READ,Fresh Stable Reading Required
+7617,READ,TRACK,Valid Solution Available
+7642,TRACK,READ,Fresh Stable Reading Required
+7643,READ,TRACK,Valid Solution Available
+7660,TRACK,READ,Fresh Stable Reading Required
+7669,READ,TRACK,Valid Solution Available
+7685,TRACK,READ,Fresh Stable Reading Required
+7731,READ,TRACK,Valid Solution Available
+7734,TRACK,READ,Fresh Stable Reading Required
+7820,READ,TRACK,Valid Solution Available
+7841,TRACK,READ,Fresh Stable Reading Required
+7853,READ,TRACK,Valid Solution Available
+7866,TRACK,READ,Fresh Stable Reading Required
+8161,READ,TRACK,Valid Solution Available
+8176,TRACK,READ,Fresh Stable Reading Required
+8422,READ,TRACK,Valid Solution Available
+8443,TRACK,READ,Fresh Stable Reading Required
+8482,READ,TRACK,Valid Solution Available
+8509,TRACK,READ,Fresh Stable Reading Required
+8510,READ,TRACK,Valid Solution Available
+8536,TRACK,READ,Fresh Stable Reading Required
+8537,READ,TRACK,Valid Solution Available
+8554,TRACK,READ,Fresh Stable Reading Required
+8590,READ,TRACK,Valid Solution Available
+8605,TRACK,READ,Fresh Stable Reading Required
+8633,READ,TRACK,Valid Solution Available
+8645,TRACK,READ,Fresh Stable Reading Required
+8787,READ,TRACK,Valid Solution Available
+8816,TRACK,READ,Fresh Stable Reading Required
+8862,READ,TRACK,Valid Solution Available
+8866,TRACK,READ,Fresh Stable Reading Required
+8915,READ,TRACK,Valid Solution Available
+8975,TRACK,READ,Fresh Stable Reading Required
+9000,READ,TRACK,Valid Solution Available
+9022,TRACK,READ,Fresh Stable Reading Required
+9083,READ,TRACK,Valid Solution Available
+9102,TRACK,READ,Fresh Stable Reading Required
+9111,READ,TRACK,Valid Solution Available
+9132,TRACK,READ,Fresh Stable Reading Required
+9186,READ,TRACK,Valid Solution Available
+9205,TRACK,READ,Fresh Stable Reading Required
+9264,READ,TRACK,Valid Solution Available
+9297,TRACK,READ,Fresh Stable Reading Required
+9299,READ,TRACK,Valid Solution Available
+9355,TRACK,READ,Fresh Stable Reading Required
+9376,READ,TRACK,Valid Solution Available
+9443,TRACK,READ,Fresh Stable Reading Required
+9444,READ,TRACK,Valid Solution Available
+9472,TRACK,READ,Fresh Stable Reading Required
+9490,READ,TRACK,Valid Solution Available
+9517,TRACK,READ,Fresh Stable Reading Required
+9547,READ,TRACK,Valid Solution Available
+9565,TRACK,READ,Fresh Stable Reading Required
+9566,READ,TRACK,Valid Solution Available
+9590,TRACK,READ,Fresh Stable Reading Required
+9623,READ,TRACK,Valid Solution Available
+9630,TRACK,READ,Fresh Stable Reading Required
+9636,READ,LOST,Tracking Lost
+9637,LOST,SEARCH,Recovery Started
+9762,SEARCH,LOCK,Puzzle Detected
+9767,LOCK,READ,Stable Tracking Confirmed
+9811,READ,TRACK,Valid Solution Available
+9881,TRACK,READ,Fresh Stable Reading Required
+9905,READ,TRACK,Valid Solution Available
+9925,TRACK,READ,Fresh Stable Reading Required
+9951,READ,TRACK,Valid Solution Available
+9966,TRACK,READ,Fresh Stable Reading Required
+9967,READ,TRACK,Valid Solution Available
+9984,TRACK,READ,Fresh Stable Reading Required
+9989,READ,TRACK,Valid Solution Available
+10011,TRACK,READ,Fresh Stable Reading Required
+10071,READ,TRACK,Valid Solution Available
+10102,TRACK,READ,Fresh Stable Reading Required
+10138,READ,TRACK,Valid Solution Available
+10160,TRACK,READ,Fresh Stable Reading Required
+10337,READ,TRACK,Valid Solution Available
+10364,TRACK,READ,Fresh Stable Reading Required
+10382,READ,LOST,Tracking Lost
+10383,LOST,SEARCH,Recovery Started
+10758,SEARCH,LOCK,Puzzle Detected
+10763,LOCK,READ,Stable Tracking Confirmed
+10967,READ,TRACK,Valid Solution Available
+10988,TRACK,READ,Fresh Stable Reading Required
+11024,READ,TRACK,Valid Solution Available
+11039,TRACK,READ,Fresh Stable Reading Required
+11083,READ,TRACK,Valid Solution Available
+11091,TRACK,READ,Fresh Stable Reading Required
+11117,READ,TRACK,Valid Solution Available
+11154,TRACK,READ,Fresh Stable Reading Required
+11188,READ,TRACK,Valid Solution Available
+11206,TRACK,READ,Fresh Stable Reading Required
+11252,READ,TRACK,Valid Solution Available
+11271,TRACK,READ,Fresh Stable Reading Required
+11285,READ,TRACK,Valid Solution Available
+11306,TRACK,READ,Fresh Stable Reading Required
+11315,READ,TRACK,Valid Solution Available
+11334,TRACK,READ,Fresh Stable Reading Required
+11356,READ,TRACK,Valid Solution Available
+11377,TRACK,READ,Fresh Stable Reading Required
+11400,READ,TRACK,Valid Solution Available
+11437,TRACK,READ,Fresh Stable Reading Required
+11453,READ,TRACK,Valid Solution Available
+11471,TRACK,READ,Fresh Stable Reading Required
+11472,READ,TRACK,Valid Solution Available
+11502,TRACK,READ,Fresh Stable Reading Required
+11529,READ,TRACK,Valid Solution Available
+11562,TRACK,READ,Fresh Stable Reading Required
+11591,READ,TRACK,Valid Solution Available
+11617,TRACK,READ,Fresh Stable Reading Required
+11650,READ,TRACK,Valid Solution Available
+11670,TRACK,READ,Fresh Stable Reading Required
+11752,READ,TRACK,Valid Solution Available
+11773,TRACK,READ,Fresh Stable Reading Required
+11789,READ,TRACK,Valid Solution Available
+11807,TRACK,READ,Fresh Stable Reading Required
+11835,READ,TRACK,Valid Solution Available
+11861,TRACK,READ,Fresh Stable Reading Required
+11864,READ,TRACK,Valid Solution Available
+11935,TRACK,READ,Fresh Stable Reading Required
+11964,READ,TRACK,Valid Solution Available
+11984,TRACK,READ,Fresh Stable Reading Required
+12039,READ,TRACK,Valid Solution Available
+12062,TRACK,READ,Fresh Stable Reading Required
+12091,READ,LOST,Tracking Lost
+12092,LOST,SEARCH,Recovery Started
+14142,SEARCH,LOCK,Puzzle Detected
+14147,LOCK,READ,Stable Tracking Confirmed
+14171,READ,LOST,Tracking Lost
+14172,LOST,SEARCH,Recovery Started
+14697,SEARCH,LOCK,Puzzle Detected
+14714,LOCK,LOST,Tracking Lost
+14715,LOST,SEARCH,Recovery Started
+14735,SEARCH,LOCK,Puzzle Detected
+14794,LOCK,READ,Stable Tracking Confirmed
+15059,READ,TRACK,Valid Solution Available
+15083,TRACK,READ,Fresh Stable Reading Required
+15089,READ,TRACK,Valid Solution Available
+15106,TRACK,READ,Fresh Stable Reading Required
+15107,READ,TRACK,Valid Solution Available
+15121,TRACK,READ,Fresh Stable Reading Required
+15145,READ,TRACK,Valid Solution Available
+15152,TRACK,READ,Fresh Stable Reading Required
+15260,READ,TRACK,Valid Solution Available
+15266,TRACK,READ,Fresh Stable Reading Required
+15288,READ,TRACK,Valid Solution Available
+15312,TRACK,READ,Fresh Stable Reading Required
+15503,READ,TRACK,Valid Solution Available
+15507,TRACK,READ,Fresh Stable Reading Required
+15538,READ,TRACK,Valid Solution Available
+15548,TRACK,READ,Fresh Stable Reading Required
+15570,READ,TRACK,Valid Solution Available
+15582,TRACK,READ,Fresh Stable Reading Required
+15652,READ,TRACK,Valid Solution Available
+15667,TRACK,READ,Fresh Stable Reading Required
+15764,READ,TRACK,Valid Solution Available
+15774,TRACK,READ,Fresh Stable Reading Required
+15823,READ,TRACK,Valid Solution Available
+15839,TRACK,READ,Fresh Stable Reading Required
+15840,READ,TRACK,Valid Solution Available
+15864,TRACK,READ,Fresh Stable Reading Required
+15886,READ,TRACK,Valid Solution Available
+15907,TRACK,READ,Fresh Stable Reading Required
+15970,READ,TRACK,Valid Solution Available
+15991,TRACK,READ,Fresh Stable Reading Required
+15992,READ,TRACK,Valid Solution Available
+16015,TRACK,READ,Fresh Stable Reading Required
+16016,READ,TRACK,Valid Solution Available
+16048,TRACK,READ,Fresh Stable Reading Required
+16341,READ,TRACK,Valid Solution Available
+16350,TRACK,READ,Fresh Stable Reading Required
+16386,READ,TRACK,Valid Solution Available
+16398,TRACK,READ,Fresh Stable Reading Required
+16564,READ,TRACK,Valid Solution Available
+16576,TRACK,READ,Fresh Stable Reading Required
+16692,READ,TRACK,Valid Solution Available
+16710,TRACK,READ,Fresh Stable Reading Required
+16740,READ,TRACK,Valid Solution Available
+16743,TRACK,READ,Fresh Stable Reading Required
+16767,READ,LOST,Tracking Lost
+16768,LOST,SEARCH,Recovery Started
+19203,SEARCH,LOCK,Puzzle Detected
+19214,LOCK,READ,Stable Tracking Confirmed
+19256,READ,TRACK,Valid Solution Available
+19286,TRACK,READ,Fresh Stable Reading Required
+19287,READ,TRACK,Valid Solution Available
+19298,TRACK,READ,Fresh Stable Reading Required
+19318,READ,LOST,Tracking Lost
+19319,LOST,SEARCH,Recovery Started
+20409,SEARCH,LOCK,Puzzle Detected
+20414,LOCK,READ,Stable Tracking Confirmed
+20434,READ,LOST,Tracking Lost
+20435,LOST,SEARCH,Recovery Started
+20555,SEARCH,LOCK,Puzzle Detected
+20574,LOCK,READ,Stable Tracking Confirmed
+20782,READ,TRACK,Valid Solution Available
+20800,TRACK,READ,Fresh Stable Reading Required
+20825,READ,TRACK,Valid Solution Available
+20866,TRACK,READ,Fresh Stable Reading Required
+20885,READ,LOST,Tracking Lost
+20886,LOST,SEARCH,Recovery Started
+21091,SEARCH,LOCK,Puzzle Detected
+21096,LOCK,READ,Stable Tracking Confirmed
+21128,READ,TRACK,Valid Solution Available
+21473,TRACK,READ,Fresh Stable Reading Required
+21483,READ,LOST,Tracking Lost
+21484,LOST,SEARCH,Recovery Started
+21599,SEARCH,LOCK,Puzzle Detected
+21618,LOCK,READ,Stable Tracking Confirmed
+21670,READ,TRACK,Valid Solution Available
+21755,TRACK,READ,Fresh Stable Reading Required
+21809,READ,TRACK,Valid Solution Available
+21833,TRACK,READ,Fresh Stable Reading Required
+21834,READ,TRACK,Valid Solution Available
+21842,TRACK,READ,Fresh Stable Reading Required
+21897,READ,TRACK,Valid Solution Available
+21933,TRACK,READ,Fresh Stable Reading Required
+21974,READ,TRACK,Valid Solution Available
+21988,TRACK,READ,Fresh Stable Reading Required
+22036,READ,TRACK,Valid Solution Available
+22058,TRACK,READ,Fresh Stable Reading Required
+22104,READ,TRACK,Valid Solution Available
+22168,TRACK,READ,Fresh Stable Reading Required
+22288,READ,TRACK,Valid Solution Available
+22292,TRACK,READ,Fresh Stable Reading Required
+22368,READ,TRACK,Valid Solution Available
+22416,TRACK,READ,Fresh Stable Reading Required
+22429,READ,TRACK,Valid Solution Available
+22473,TRACK,READ,Fresh Stable Reading Required
+22489,READ,TRACK,Valid Solution Available
+22545,TRACK,READ,Fresh Stable Reading Required
+22608,READ,TRACK,Valid Solution Available
+22672,TRACK,READ,Fresh Stable Reading Required
+22744,READ,TRACK,Valid Solution Available
+22762,TRACK,READ,Fresh Stable Reading Required
+22772,READ,TRACK,Valid Solution Available
+22794,TRACK,READ,Fresh Stable Reading Required
+22832,READ,TRACK,Valid Solution Available
+22846,TRACK,READ,Fresh Stable Reading Required
+22892,READ,TRACK,Valid Solution Available
+22912,TRACK,READ,Fresh Stable Reading Required
+23000,READ,TRACK,Valid Solution Available
+23018,TRACK,READ,Fresh Stable Reading Required
+23059,READ,TRACK,Valid Solution Available
+23079,TRACK,READ,Fresh Stable Reading Required
+23107,READ,TRACK,Valid Solution Available
+23125,TRACK,READ,Fresh Stable Reading Required
+23193,READ,TRACK,Valid Solution Available
+23207,TRACK,READ,Fresh Stable Reading Required
+23245,READ,TRACK,Valid Solution Available
+23261,TRACK,READ,Fresh Stable Reading Required
+23432,READ,TRACK,Valid Solution Available
+23436,TRACK,READ,Fresh Stable Reading Required
+23464,READ,TRACK,Valid Solution Available
+23490,TRACK,READ,Fresh Stable Reading Required
+23519,READ,TRACK,Valid Solution Available
+23523,TRACK,READ,Fresh Stable Reading Required
+23543,READ,TRACK,Valid Solution Available
+23547,TRACK,READ,Fresh Stable Reading Required
+23563,READ,TRACK,Valid Solution Available
+23575,TRACK,READ,Fresh Stable Reading Required
+25843,READ,LOST,Tracking Lost
+25844,LOST,SEARCH,Recovery Started
+25939,SEARCH,LOCK,Puzzle Detected
+25944,LOCK,READ,Stable Tracking Confirmed
+26004,READ,TRACK,Valid Solution Available
+26008,TRACK,READ,Fresh Stable Reading Required
+26058,READ,TRACK,Valid Solution Available
+26120,TRACK,READ,Fresh Stable Reading Required
+26121,READ,TRACK,Valid Solution Available
+26136,TRACK,READ,Fresh Stable Reading Required
+26137,READ,TRACK,Valid Solution Available
+26158,TRACK,READ,Fresh Stable Reading Required
+26173,READ,TRACK,Valid Solution Available
+26193,TRACK,READ,Fresh Stable Reading Required
+26209,READ,LOST,Tracking Lost
+26210,LOST,SEARCH,Recovery Started
+26315,SEARCH,LOCK,Puzzle Detected
+26352,LOCK,READ,Stable Tracking Confirmed
+26438,READ,TRACK,Valid Solution Available
+26457,TRACK,READ,Fresh Stable Reading Required
+26501,READ,LOST,Tracking Lost
+26502,LOST,SEARCH,Recovery Started
+26892,SEARCH,LOCK,Puzzle Detected
+26908,LOCK,READ,Stable Tracking Confirmed
+26951,READ,TRACK,Valid Solution Available
+26967,TRACK,READ,Fresh Stable Reading Required
+27007,READ,TRACK,Valid Solution Available
+27022,TRACK,READ,Fresh Stable Reading Required
+27062,READ,TRACK,Valid Solution Available
+27077,TRACK,READ,Fresh Stable Reading Required
+27101,READ,TRACK,Valid Solution Available
+27123,TRACK,READ,Fresh Stable Reading Required
+27173,READ,LOST,Tracking Lost
+27174,LOST,SEARCH,Recovery Started
+27219,SEARCH,LOCK,Puzzle Detected
+27241,LOCK,READ,Stable Tracking Confirmed
+27373,READ,LOST,Tracking Lost
+27374,LOST,SEARCH,Recovery Started
+27879,SEARCH,LOCK,Puzzle Detected
+27913,LOCK,READ,Stable Tracking Confirmed
+27968,READ,TRACK,Valid Solution Available
+28007,TRACK,READ,Fresh Stable Reading Required
+28040,READ,TRACK,Valid Solution Available
+28112,TRACK,READ,Fresh Stable Reading Required
+28113,READ,TRACK,Valid Solution Available
+28131,TRACK,READ,Fresh Stable Reading Required
+28139,READ,TRACK,Valid Solution Available
+28157,TRACK,READ,Fresh Stable Reading Required
+28158,READ,TRACK,Valid Solution Available
+28198,TRACK,READ,Fresh Stable Reading Required
+28202,READ,LOST,Tracking Lost
+28203,LOST,SEARCH,Recovery Started
+28383,SEARCH,LOCK,Puzzle Detected
+28395,LOCK,READ,Stable Tracking Confirmed
+28425,READ,TRACK,Valid Solution Available
+28555,TRACK,READ,Fresh Stable Reading Required
+28575,READ,TRACK,Valid Solution Available
+28639,TRACK,READ,Fresh Stable Reading Required
+28647,READ,TRACK,Valid Solution Available
+28664,TRACK,READ,Fresh Stable Reading Required
+28697,READ,TRACK,Valid Solution Available
+28750,TRACK,READ,Fresh Stable Reading Required
+28778,READ,TRACK,Valid Solution Available
+28810,TRACK,READ,Fresh Stable Reading Required
+28828,READ,TRACK,Valid Solution Available
+28854,TRACK,READ,Fresh Stable Reading Required
+28862,READ,TRACK,Valid Solution Available
+28884,TRACK,READ,Fresh Stable Reading Required
+28932,READ,TRACK,Valid Solution Available
+29023,TRACK,READ,Fresh Stable Reading Required
+29031,READ,TRACK,Valid Solution Available
+29063,TRACK,READ,Fresh Stable Reading Required
+29096,READ,TRACK,Valid Solution Available
+29196,TRACK,READ,Fresh Stable Reading Required
+29225,READ,TRACK,Valid Solution Available
+29280,TRACK,READ,Fresh Stable Reading Required
+29285,READ,TRACK,Valid Solution Available
+29528,TRACK,READ,Fresh Stable Reading Required
+29589,READ,TRACK,Valid Solution Available
+29628,TRACK,READ,Fresh Stable Reading Required
+29641,READ,TRACK,Valid Solution Available
+29869,TRACK,READ,Fresh Stable Reading Required
+29878,READ,LOST,Tracking Lost
+29879,LOST,SEARCH,Recovery Started
+29984,SEARCH,LOCK,Puzzle Detected
+29989,LOCK,READ,Stable Tracking Confirmed
+30002,READ,LOST,Tracking Lost
+30003,LOST,SEARCH,Recovery Started
+30008,SEARCH,LOCK,Puzzle Detected
+30015,LOCK,READ,Stable Tracking Confirmed
+30096,READ,TRACK,Valid Solution Available
+30099,TRACK,READ,Fresh Stable Reading Required
+30196,READ,TRACK,Valid Solution Available
+30205,TRACK,READ,Fresh Stable Reading Required
+30247,READ,TRACK,Valid Solution Available
+30286,TRACK,READ,Fresh Stable Reading Required
+30310,READ,TRACK,Valid Solution Available
+30328,TRACK,READ,Fresh Stable Reading Required
+30412,READ,TRACK,Valid Solution Available
+30429,TRACK,LOST,Tracking Lost
+30430,LOST,SEARCH,Recovery Started
+30535,SEARCH,LOCK,Puzzle Detected
+30541,LOCK,READ,Stable Tracking Confirmed
+30584,READ,TRACK,Valid Solution Available
+30998,TRACK,LOST,Tracking Lost
+30999,LOST,SEARCH,Recovery Started

@@ -1,0 +1,9 @@
+﻿scenario,frame_id,status,reason,actual_searches
+Initial Puzzle,1,SEARCH_COMPLETED,First Stable Matrix,1
+Unchanged 1,2,SEARCH_SKIPPED,Matrix Unchanged,1
+Unchanged 2,3,SEARCH_SKIPPED,Matrix Unchanged,1
+Unchanged 3,4,SEARCH_SKIPPED,Matrix Unchanged,1
+Unchanged 4,5,SEARCH_SKIPPED,Matrix Unchanged,1
+Unchanged 5,6,SEARCH_SKIPPED,Matrix Unchanged,1
+Changed Matrix,7,SEARCH_COMPLETED,Matrix Changed,2
+Changed Matrix Repeated,8,SEARCH_SKIPPED,Matrix Unchanged,2

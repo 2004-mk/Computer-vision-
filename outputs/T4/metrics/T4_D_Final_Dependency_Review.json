@@ -1,0 +1,152 @@
+{
+    "versions": {
+        "python": "3.13.7",
+        "numpy": "2.5.1",
+        "opencv": "5.0.0",
+        "opencv_distributions": {
+            "opencv-contrib-python": "5.0.0.93"
+        }
+    },
+    "allowed_external_modules": [
+        "cv2",
+        "numpy"
+    ],
+    "root_requirements_available": false,
+    "t4_requirements_available": true,
+    "imports_by_file": {
+        "src/T4/__init__.py": [],
+        "src/T4/runtime.py": [
+            "__future__",
+            "collections",
+            "concurrent",
+            "copy",
+            "cv2",
+            "dataclasses",
+            "enum",
+            "numpy",
+            "pathlib",
+            "src",
+            "time"
+        ],
+        "src/T4/t2_original.py": [
+            "cv2",
+            "numpy"
+        ],
+        "src/T3/__init__.py": [],
+        "src/T3/evaluate_pipeline.py": [
+            "argparse",
+            "csv",
+            "json",
+            "numpy",
+            "pathlib",
+            "time"
+        ],
+        "src/T3/evaluate_recognition.py": [
+            "PIL",
+            "argparse",
+            "collections",
+            "csv",
+            "dataclasses",
+            "json",
+            "matplotlib",
+            "numpy",
+            "pathlib",
+            "statistics",
+            "string",
+            "time"
+        ],
+        "src/T3/evaluate_tolerant_search.py": [
+            "argparse",
+            "csv",
+            "dataclasses",
+            "json",
+            "numpy",
+            "pathlib"
+        ],
+        "src/T3/fixtures.py": [
+            "dataclasses",
+            "json",
+            "numpy",
+            "pathlib"
+        ],
+        "src/T3/orientation.py": [
+            "collections",
+            "cv2",
+            "dataclasses",
+            "numpy"
+        ],
+        "src/T3/pipeline.py": [
+            "collections",
+            "dataclasses",
+            "functools",
+            "numpy",
+            "pathlib"
+        ],
+        "src/T3/prepare_fixtures.py": [
+            "argparse",
+            "cv2",
+            "json",
+            "numpy",
+            "pathlib"
+        ],
+        "src/T3/recognition.py": [
+            "cv2",
+            "dataclasses",
+            "numpy",
+            "string"
+        ],
+        "src/T3/restore_t2_notebook.py": [
+            "argparse",
+            "hashlib",
+            "pathlib",
+            "zlib"
+        ],
+        "src/T3/t2_bridge.py": [
+            "argparse",
+            "cv2",
+            "dataclasses",
+            "json",
+            "numpy",
+            "pathlib"
+        ],
+        "src/T3/templates.py": [
+            "PIL",
+            "argparse",
+            "cv2",
+            "numpy",
+            "pathlib",
+            "string"
+        ],
+        "src/T3/tolerant_search.py": [
+            "collections",
+            "dataclasses",
+            "typing"
+        ],
+        "src/T3/word_search.py": [
+            "collections",
+            "dataclasses",
+            "pathlib"
+        ]
+    },
+    "t4_external_imports_for_review": [],
+    "t3_external_imports_for_review": [
+        {
+            "file": "src/T3/evaluate_recognition.py",
+            "module": "PIL",
+            "owner": "T3"
+        },
+        {
+            "file": "src/T3/evaluate_recognition.py",
+            "module": "matplotlib",
+            "owner": "T3"
+        },
+        {
+            "file": "src/T3/templates.py",
+            "module": "PIL",
+            "owner": "T3"
+        }
+    ],
+    "inspection_errors": [],
+    "inspection_type": "Static Python AST inspection",
+    "source_implementation_modified": false
+}

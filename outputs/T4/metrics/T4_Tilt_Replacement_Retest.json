@@ -1,0 +1,40 @@
+{
+    "section": "4.6.6 C.4",
+    "completed": 2,
+    "total": 2,
+    "passed": 0,
+    "results": {
+        "TILT": {
+            "status": "PARTIAL",
+            "median_fps": 25.536522326566043,
+            "tracking_rate": 0.9347319347319347,
+            "geometry_rate": 0.9393939393939394,
+            "correct_readings": 4,
+            "stale_outputs": 0,
+            "frames": 429,
+            "fps_requirement_met": true,
+            "physical_tilt_degrees": null
+        },
+        "REPLACEMENT": {
+            "status": "PARTIAL",
+            "median_fps": 26.987493983317822,
+            "tracking_rate": 0.8297413793103449,
+            "geometry_rate": 0.8318965517241379,
+            "correct_readings": 0,
+            "stale_outputs": 0,
+            "frames": 464,
+            "fps_requirement_met": true,
+            "changed_readings": 9,
+            "session_changed": true,
+            "ground_truth_available": false
+        }
+    },
+    "error": null,
+    "limitations": [
+        "Physical tilt requires independent measurement",
+        "Occlusion coverage is operator declared",
+        "Automatic occlusion masking is not verified",
+        "Replacement correctness requires ground truth",
+        "Recognition source-frame geometry is not verified"
+    ]
+}

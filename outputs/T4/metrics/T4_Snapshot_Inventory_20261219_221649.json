@@ -1,0 +1,101 @@
+[
+    {
+        "filename": "T4_Live_20261219_220822_01_Rectified.png",
+        "relative_path": "T4_Live_20261219_220822_01_Rectified.png",
+        "readable": true,
+        "width": 423,
+        "height": 423,
+        "size_bytes": 266233,
+        "current_session": true
+    },
+    {
+        "filename": "T4_Live_20261219_220822_01_Tracking.png",
+        "relative_path": "T4_Live_20261219_220822_01_Tracking.png",
+        "readable": true,
+        "width": 1280,
+        "height": 720,
+        "size_bytes": 969642,
+        "current_session": true
+    },
+    {
+        "filename": "T4_Live_20261219_220822_02_Rectified.png",
+        "relative_path": "T4_Live_20261219_220822_02_Rectified.png",
+        "readable": true,
+        "width": 423,
+        "height": 423,
+        "size_bytes": 264544,
+        "current_session": true
+    },
+    {
+        "filename": "T4_Live_20261219_220822_02_Tracking.png",
+        "relative_path": "T4_Live_20261219_220822_02_Tracking.png",
+        "readable": true,
+        "width": 1280,
+        "height": 720,
+        "size_bytes": 935137,
+        "current_session": true
+    },
+    {
+        "filename": "T4_Live_20261219_220822_03_Rectified.png",
+        "relative_path": "T4_Live_20261219_220822_03_Rectified.png",
+        "readable": true,
+        "width": 504,
+        "height": 504,
+        "size_bytes": 361056,
+        "current_session": true
+    },
+    {
+        "filename": "T4_Live_20261219_220822_03_Tracking.png",
+        "relative_path": "T4_Live_20261219_220822_03_Tracking.png",
+        "readable": true,
+        "width": 1280,
+        "height": 720,
+        "size_bytes": 921031,
+        "current_session": true
+    },
+    {
+        "filename": "T4_T2_Adapter_Detection.png",
+        "relative_path": "T4_T2_Adapter_Detection.png",
+        "readable": true,
+        "width": 1280,
+        "height": 720,
+        "size_bytes": 822510,
+        "current_session": false
+    },
+    {
+        "filename": "T4_T2_Adapter_Rectified.png",
+        "relative_path": "T4_T2_Adapter_Rectified.png",
+        "readable": true,
+        "width": 564,
+        "height": 564,
+        "size_bytes": 399878,
+        "current_session": false
+    },
+    {
+        "filename": "T4_T2_Original_Grid.png",
+        "relative_path": "T4_T2_Original_Grid.png",
+        "readable": true,
+        "width": 1280,
+        "height": 720,
+        "size_bytes": 822571,
+        "current_session": false
+    },
+    {
+        "filename": "T4_T2_Rectified_Grid.png",
+        "relative_path": "T4_T2_Rectified_Grid.png",
+        "readable": true,
+        "width": 549,
+        "height": 549,
+        "size_bytes": 383575,
+        "current_session": false
+    },
+    {
+        "filename": "T4_T2_Tracking_Initialization.png",
+        "relative_path": "T4_T2_Tracking_Initialization.png",
+        "readable": true,
+        "width": 1280,
+        "height": 720,
+        "size_bytes": 813855,
+        "current_session": false
+    }
+]

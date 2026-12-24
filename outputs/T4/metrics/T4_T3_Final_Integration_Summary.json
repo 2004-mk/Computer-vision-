@@ -1,0 +1,2493 @@
+{
+    "project": "Real-Time AR Word Search Solver",
+    "task": "T4 - Tracking and Robustness",
+    "stage": "4.6.2 - Integration with T3",
+    "section": "I - Results and Metrics Export",
+    "generated_at": "2026-12-20T02:28:00",
+    "status": "COMPLETED",
+    "overall_t4_status": "IN_PROGRESS",
+    "configuration": {
+        "project": "Real-Time AR Word Search Solver",
+        "task": "T4 - Tracking and Robustness",
+        "stage": "4.6.2 - Integration with T3",
+        "required_fps": 15.0,
+        "maximum_full_detection_rate": 0.2,
+        "maximum_occlusion_ratio": 0.25,
+        "blur_threshold": 100.0,
+        "motion_threshold": 2.0,
+        "voting_window": 5,
+        "minimum_vote_confidence": 0.8,
+        "stable_matrix_frames": 3,
+        "maximum_pending_jobs": 1,
+        "validation_environment": "Offline",
+        "export_policy": "Overwrite fixed filenames"
+    },
+    "inventory": {
+        "total_files": 51,
+        "total_size_bytes": 11364019,
+        "file_types": {
+            ".csv": 18,
+            ".json": 12,
+            ".txt": 3,
+            ".png": 18
+        },
+        "duplicate_groups": [],
+        "empty_files": [],
+        "unreadable_files": []
+    },
+    "evidence_manifest": [
+        {
+            "relative_path": "metrics/T4_Integrated_End_to_End_Frames.csv",
+            "extension": ".csv",
+            "size_bytes": 12972,
+            "sha256": "1275d4676fe8ccb423299bdefc91f3aba67ae7261a42dc5d0e16a7b4652c9c0c",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_Integrated_Illumination.csv",
+            "extension": ".csv",
+            "size_bytes": 312,
+            "sha256": "1d602506756f70f8273b88af50e4554b160ceb59455bb57d2fb97d84ef2915d6",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_Integrated_Occlusion.csv",
+            "extension": ".csv",
+            "size_bytes": 211,
+            "sha256": "406ffd86932131621ec8e3f56eaca3d66008468b36b84b67180ac5614a468812",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_Integrated_Performance_Frames.csv",
+            "extension": ".csv",
+            "size_bytes": 9210,
+            "sha256": "a75522ac6d179e4c1067eb7cb153b7971b3a20c40e06b5783cecabe3d076f78f",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_Integrated_Puzzle_Replacement.csv",
+            "extension": ".csv",
+            "size_bytes": 133,
+            "sha256": "1685713d39d00e4c6eca36e7b3e87cacdc99ad3a23db651865f2155c026a2cb8",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_Integrated_Recovery.csv",
+            "extension": ".csv",
+            "size_bytes": 2245,
+            "sha256": "e9a57140b30c23854caf0f26ef2f67529c48e749529fe9a155db50c969aaed26",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_Integrated_Runtime_Validation.json",
+            "extension": ".json",
+            "size_bytes": 30460,
+            "sha256": "b67793692e14893e112ec45712a12333416c3aa2bdd2bf16848777f20edd43e3",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_Integrated_Search_Scenarios.csv",
+            "extension": ".csv",
+            "size_bytes": 467,
+            "sha256": "d3b951ecb131b2d552d1136254f039346b16763bbd59d3bc076ec1f48c29a8fb",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_Live_Frame_Metrics_20261219_221649.csv",
+            "extension": ".csv",
+            "size_bytes": 982602,
+            "sha256": "fa55d8861e6d7ff269a53990ddadd326984bf28ff0d502b52b29c6e7a02d1cba",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_Live_Integration_20261219_221649.json",
+            "extension": ".json",
+            "size_bytes": 2559,
+            "sha256": "d4506ccc6e24d6c178d7d16a926a3e1eb8c809b784160e612c0d6333d025ba7d",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_Offline_Motion_Metrics_20261219_221649.csv",
+            "extension": ".csv",
+            "size_bytes": 1352,
+            "sha256": "80ce0ffdac66dc84be3b5cb96ba301514375d48be9ce963140c5eceecd15644b",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_Offline_Validation_20261219_221649.json",
+            "extension": ".json",
+            "size_bytes": 6587,
+            "sha256": "33f4e52de3cc2f12652422cb8551f4666e24444ba0f0830238cc4e4ef71f8842",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_Previous_Live_Session_20261219_221649.json",
+            "extension": ".json",
+            "size_bytes": 1777375,
+            "sha256": "66332b3ec7d412405babe9714dfbf5144659ebbc17d73dce33f95d8e04698ca1",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_Snapshot_Inventory_20261219_221649.json",
+            "extension": ".json",
+            "size_bytes": 3044,
+            "sha256": "c56304a5e071d78bc64d9170a473b1e423c36a8991a86044c86e39a37373ac4b",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_Static_Scene_Metrics_20261219_221649.csv",
+            "extension": ".csv",
+            "size_bytes": 155,
+            "sha256": "c46df35d0364f25bad942c74136aa2441e89b503c098e1dbaf65d11b5a9abe15",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_T2_Integration_Summary_20261219_221649.json",
+            "extension": ".json",
+            "size_bytes": 6512,
+            "sha256": "041cfe672f852e0836228811226ee36aa05a8abfa32b8bdcfb080396da0e2d8a",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_T3_Asynchronous_Frame_Metrics.csv",
+            "extension": ".csv",
+            "size_bytes": 4084,
+            "sha256": "33bfbdda0791a123914425218b837153a4a55bc5bfb9143d1a8239a7048680c7",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_T3_Asynchronous_Integration.json",
+            "extension": ".json",
+            "size_bytes": 17199,
+            "sha256": "dfeecb82d2eed642b87d4c35f783dd12038874c2666557bf7985fe439adbeff2",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_T3_Asynchronous_Performance.csv",
+            "extension": ".csv",
+            "size_bytes": 346,
+            "sha256": "3ed92368c316a488bc247be9bcdd62845f6d7ed92267daac99263cf17fdb960a",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_T3_Asynchronous_Temporal_Readings.csv",
+            "extension": ".csv",
+            "size_bytes": 803,
+            "sha256": "b119e96c4987f5f6fec370feadc4668cba84e8ddd1c3c50ee06cd350aa84a76f",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_T3_Matrix_Change_Integration.json",
+            "extension": ".json",
+            "size_bytes": 10970,
+            "sha256": "0742b630f4a6fc66d0e60140908784905c089002535a39f1612d2dee6bcfb617",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_T3_Matrix_Change_Performance.csv",
+            "extension": ".csv",
+            "size_bytes": 434,
+            "sha256": "f750abd9be7e012ae3fe9f0386f33bacc445bba5612da97cc13fa737c4363b75",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_T3_Matrix_Change_Scenarios.csv",
+            "extension": ".csv",
+            "size_bytes": 1105,
+            "sha256": "f66684952cb9ddb10c4cf87e93757d11df48d14e80f4cd9f517becab75106bd3",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_T3_Offline_Recognition_Validation.json",
+            "extension": ".json",
+            "size_bytes": 16255,
+            "sha256": "b6d92c968a6c1ebd3800c9940bcc14a579a72ce718cf31f653f08376d1510de6",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_T3_Recognition_Performance.json",
+            "extension": ".json",
+            "size_bytes": 5169,
+            "sha256": "e04bfd5894c45b185e2afdee60dcde3ba3e66670e227afe581be245e7a27d1e6",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_T3_Temporal_Frame_Metrics.csv",
+            "extension": ".csv",
+            "size_bytes": 2686,
+            "sha256": "2033395ff81ec60a81eacb3476c77caca1fe9b088dfeb866dd40941a4592ba15",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_T3_Temporal_Integration.json",
+            "extension": ".json",
+            "size_bytes": 4336,
+            "sha256": "51e9ed877d08129d62e6647ca7156bac3a01551ce618866dc9a39c68833f0b32",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_T3_Word_Search_Integration.json",
+            "extension": ".json",
+            "size_bytes": 38996,
+            "sha256": "154e42360b175328699007e8976b8a8a3c49b39594f1fe6de84638068b7b7d3d",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_T3_Word_Search_Performance.csv",
+            "extension": ".csv",
+            "size_bytes": 648,
+            "sha256": "908f061162b53fbc6798ca1936bb5c0ba07cced0b10b6dadde2b88870e8dc911",
+            "readable": true
+        },
+        {
+            "relative_path": "metrics/T4_T3_Word_Search_Scenarios.csv",
+            "extension": ".csv",
+            "size_bytes": 1289,
+            "sha256": "89c2d4b9a2c363926bb25de344110626287a0a0cad83716a66abdac79376f9a1",
+            "readable": true
+        },
+        {
+            "relative_path": "T2_Function_Interfaces.txt",
+            "extension": ".txt",
+            "size_bytes": 21131,
+            "sha256": "c054854d41960d3b437a4281fa3765de9606bc111dc43a924ae1a34b56aff2f7",
+            "readable": true
+        },
+        {
+            "relative_path": "T3_Core_Source_Analysis.txt",
+            "extension": ".txt",
+            "size_bytes": 33965,
+            "sha256": "d78304a8db0ed61ade666246665f645bb7897b321e89526d28e27b72eef0ed12",
+            "readable": true
+        },
+        {
+            "relative_path": "T3_Function_Interfaces.txt",
+            "extension": ".txt",
+            "size_bytes": 8068,
+            "sha256": "c630b6af5f35f3790f8e34650bac63ce3ae63dbfa2f7d04d9d89bb82a0dc7098",
+            "readable": true
+        },
+        {
+            "relative_path": "T4_Integrated_Runtime_Performance.png",
+            "extension": ".png",
+            "size_bytes": 54352,
+            "sha256": "6bb4fb82791736f0fb35196cf44ccdcae013fa7d2d90ef4d09c22d702e6bdb3d",
+            "readable": true
+        },
+        {
+            "relative_path": "T4_Live_20261219_220822_01_Rectified.png",
+            "extension": ".png",
+            "size_bytes": 266233,
+            "sha256": "43a3d571c1a6cf4b2990c9a0673ed1990f1d766ad6b122a618a8cd9cee4d24f9",
+            "readable": true
+        },
+        {
+            "relative_path": "T4_Live_20261219_220822_01_Tracking.png",
+            "extension": ".png",
+            "size_bytes": 969642,
+            "sha256": "b20850dbb556642dc08ab0196082185d80a7a842816fa856bd5d0923c8d67dfa",
+            "readable": true
+        },
+        {
+            "relative_path": "T4_Live_20261219_220822_02_Rectified.png",
+            "extension": ".png",
+            "size_bytes": 264544,
+            "sha256": "bc53831a6b53406621cf87e7c88bf4a5d2e34710534d0b38750dd1862ce87dca",
+            "readable": true
+        },
+        {
+            "relative_path": "T4_Live_20261219_220822_02_Tracking.png",
+            "extension": ".png",
+            "size_bytes": 935137,
+            "sha256": "31124f5952e22962e976373bbd7763724b4dc54cb6374a8c814b89b9f2fca0cc",
+            "readable": true
+        },
+        {
+            "relative_path": "T4_Live_20261219_220822_03_Rectified.png",
+            "extension": ".png",
+            "size_bytes": 361056,
+            "sha256": "ea928f2f0ee027262544448a2e24a4706f962cdefe047033cf0cac2ecac12894",
+            "readable": true
+        },
+        {
+            "relative_path": "T4_Live_20261219_220822_03_Tracking.png",
+            "extension": ".png",
+            "size_bytes": 921031,
+            "sha256": "1c8093658daab54bd51033d5d3ef8632de3e0c66ed9067b9ed9769e05d3d3002",
+            "readable": true
+        },
+        {
+            "relative_path": "T4_T2_Adapter_Detection.png",
+            "extension": ".png",
+            "size_bytes": 822510,
+            "sha256": "ff43e871e304939a2c45466014374554f952c141ddcf74f32e5103ec90f754c2",
+            "readable": true
+        },
+        {
+            "relative_path": "T4_T2_Adapter_Rectified.png",
+            "extension": ".png",
+            "size_bytes": 399878,
+            "sha256": "651e876e2ba21b7dd4e701efd80cfa5878108848f9d227dd13a3a7fa783e08d9",
+            "readable": true
+        },
+        {
+            "relative_path": "T4_T2_Original_Grid.png",
+            "extension": ".png",
+            "size_bytes": 822571,
+            "sha256": "73afb7b78e5670736d8bde563f429a1ff3be05ba71f96baeae28cfb5a752e552",
+            "readable": true
+        },
+        {
+            "relative_path": "T4_T2_Rectified_Grid.png",
+            "extension": ".png",
+            "size_bytes": 383575,
+            "sha256": "8adec043cf5860ff30f043e6f3fad0d7bd9d6c681c6427fb7be4ff357bfcd44a",
+            "readable": true
+        },
+        {
+            "relative_path": "T4_T2_Tracking_Initialization.png",
+            "extension": ".png",
+            "size_bytes": 813855,
+            "sha256": "9b284e2d59f5fec271635fe3171914ff5abf911d73a035e65b8a7fa482a5da97",
+            "readable": true
+        },
+        {
+            "relative_path": "T4_T3_Asynchronous_Performance.png",
+            "extension": ".png",
+            "size_bytes": 51735,
+            "sha256": "751ef936de97b69a09ca48f4667be1f37fcb310a134a6c61874d4a421d9bc000",
+            "readable": true
+        },
+        {
+            "relative_path": "T4_T3_Dynamic_Rectified_Grid.png",
+            "extension": ".png",
+            "size_bytes": 140275,
+            "sha256": "978164742a78bff9269aa33f50b34209526db1fbcea161c926ae215bef8ed87a",
+            "readable": true
+        },
+        {
+            "relative_path": "T4_T3_Extracted_Cells.png",
+            "extension": ".png",
+            "size_bytes": 119656,
+            "sha256": "31626abcd9b98ddec4e7df8384b6f8151846893c6a703449a64e2f54bbee19c8",
+            "readable": true
+        },
+        {
+            "relative_path": "T4_T3_Recognition_Performance.png",
+            "extension": ".png",
+            "size_bytes": 43036,
+            "sha256": "a214c053be267594282bd54c07798e6e030a4272a91f59f291d53923b265fd39",
+            "readable": true
+        },
+        {
+            "relative_path": "T4_T3_Temporal_Test_Frames.png",
+            "extension": ".png",
+            "size_bytes": 958271,
+            "sha256": "859d4eb92f4006933db72052c340e97d7dcfc03dd9002c8e1eff4216c83d1ee2",
+            "readable": true
+        },
+        {
+            "relative_path": "T4_T3_Word_Search_Performance.png",
+            "extension": ".png",
+            "size_bytes": 32982,
+            "sha256": "d79c6833615d202026576cf6161db734b8a40f42fb91ab27127780e0a750ff24",
+            "readable": true
+        }
+    ],
+    "recognition": {
+        "reference_grid_rows": 10,
+        "reference_grid_columns": 10,
+        "reference_accuracy": 0.99,
+        "reference_accuracy_percent": 99.0,
+        "reference_recognition_coverage": 1.0,
+        "correct_cells": 99,
+        "incorrect_cells": 1,
+        "unknown_cells": 0,
+        "integrated_accuracy": 1.0,
+        "reference_error_details": [
+            {
+                "row": 1,
+                "column": 6,
+                "expected": "Q",
+                "predicted": "O",
+                "candidates": [
+                    {
+                        "letter": "O",
+                        "score": 0.8364471282425234
+                    },
+                    {
+                        "letter": "G",
+                        "score": 0.7548398954543528
+                    },
+                    {
+                        "letter": "D",
+                        "score": 0.73673784485917
+                    }
+                ],
+                "expected_rank": null,
+                "score_margin": 0.08160723278817061
+            }
+        ],
+        "grid_size_benchmarks": [
+            {
+                "grid_size": 8,
+                "total_cells": 64,
+                "iterations": 30,
+                "mean_ms": 46.89201666527273,
+                "median_ms": 46.865550000802614,
+                "p95_ms": 51.12292499834439,
+                "min_ms": 40.68679999909364,
+                "max_ms": 52.08029999630526,
+                "mean_cell_ms": 0.7326877603948864,
+                "recognition_fps": 21.33763500018402,
+                "within_frame_budget": true
+            },
+            {
+                "grid_size": 10,
+                "total_cells": 100,
+                "iterations": 30,
+                "mean_ms": 70.30368666698148,
+                "median_ms": 70.30010000016773,
+                "p95_ms": 77.54109499801415,
+                "min_ms": 62.32379999710247,
+                "max_ms": 78.80440000735689,
+                "mean_cell_ms": 0.7030368666698148,
+                "recognition_fps": 14.224730832496883,
+                "within_frame_budget": false
+            },
+            {
+                "grid_size": 12,
+                "total_cells": 144,
+                "iterations": 30,
+                "mean_ms": 102.0198933314532,
+                "median_ms": 102.43039999477332,
+                "p95_ms": 109.50878000003286,
+                "min_ms": 86.62149999872781,
+                "max_ms": 110.56669999379665,
+                "mean_cell_ms": 0.708471481468425,
+                "recognition_fps": 9.762726691011913,
+                "within_frame_budget": false
+            },
+            {
+                "grid_size": 16,
+                "total_cells": 256,
+                "iterations": 30,
+                "mean_ms": 186.11473666678648,
+                "median_ms": 185.02140000055078,
+                "p95_ms": 198.21777999750338,
+                "min_ms": 166.23620000609662,
+                "max_ms": 237.92409998713993,
+                "mean_cell_ms": 0.7270106901046347,
+                "recognition_fps": 5.404780203787363,
+                "within_frame_budget": false
+            }
+        ],
+        "pipeline_benchmarks": [
+            {
+                "illumination_normalization": false,
+                "iterations": 30,
+                "median_extraction_ms": 3.874999994877726,
+                "median_recognition_ms": 75.38505000411533,
+                "median_total_ms": 79.71309999993537,
+                "p95_total_ms": 115.46963499858973,
+                "reading_throughput": 12.544989468491513,
+                "mean_character_accuracy": 0.9899999999999997
+            },
+            {
+                "illumination_normalization": true,
+                "iterations": 30,
+                "median_extraction_ms": 10.35010000487091,
+                "median_recognition_ms": 76.86735000606859,
+                "median_total_ms": 86.21495000261348,
+                "p95_total_ms": 156.17850499838823,
+                "reading_throughput": 11.598916428875578,
+                "mean_character_accuracy": 0.9899999999999997
+            }
+        ],
+        "scheduling_analysis": [
+            {
+                "grid_size": 8,
+                "recognition_ms": 46.865550000802614,
+                "estimated_combined_ms": 73.48984999407548,
+                "estimated_synchronous_fps": 13.607321284240161,
+                "estimated_read_interval_frames": 2,
+                "estimated_readings_per_second": 7.5
+            },
+            {
+                "grid_size": 10,
+                "recognition_ms": 70.30010000016773,
+                "estimated_combined_ms": 96.9243999934406,
+                "estimated_synchronous_fps": 10.317319478559325,
+                "estimated_read_interval_frames": 2,
+                "estimated_readings_per_second": 7.5
+            },
+            {
+                "grid_size": 12,
+                "recognition_ms": 102.43039999477332,
+                "estimated_combined_ms": 129.0546999880462,
+                "estimated_synchronous_fps": 7.748652316363727,
+                "estimated_read_interval_frames": 3,
+                "estimated_readings_per_second": 5.0
+            },
+            {
+                "grid_size": 16,
+                "recognition_ms": 185.02140000055078,
+                "estimated_combined_ms": 211.64569999382365,
+                "estimated_synchronous_fps": 4.724877472252838,
+                "estimated_read_interval_frames": 5,
+                "estimated_readings_per_second": 3.0
+            }
+        ],
+        "evaluation_scope": "Offline reference and integrated experiments"
+    },
+    "temporal_voting": {
+        "configuration": {
+            "voting_window": 5,
+            "minimum_vote_confidence": 0.8,
+            "matrix_stable_frames": 3,
+            "minimum_known_ratio": 1.0,
+            "unknown_character": "?",
+            "minimum_blur_score": 100.0,
+            "maximum_stable_motion": 2.0
+        },
+        "accuracy": {
+            "total_frames": 30,
+            "accepted_readings": 30,
+            "rejected_readings": 0,
+            "mean_single_accuracy": 0.9899999999999997,
+            "minimum_single_accuracy": 0.99,
+            "maximum_single_accuracy": 0.99,
+            "single_accuracy_std": 3.3306690738754696e-16,
+            "mean_consensus_accuracy": 0.9899999999999998,
+            "minimum_consensus_accuracy": 0.99,
+            "maximum_consensus_accuracy": 0.99,
+            "consensus_accuracy_std": 2.220446049250313e-16,
+            "paired_frame_count": 26,
+            "paired_single_accuracy": 0.9899999999999998,
+            "paired_consensus_accuracy": 0.9899999999999998,
+            "accuracy_improvement_pp": 0.0,
+            "stable_matrix_count": 24,
+            "mean_stable_accuracy": 0.9899999999999999
+        },
+        "persistent_character_error": {
+            "row": 1,
+            "column": 6,
+            "expected_letter": "Q",
+            "single_letter_distribution": {
+                "O": 30
+            },
+            "consensus_letter_distribution": {
+                "O": 26
+            },
+            "single_accuracy": 0.0,
+            "consensus_accuracy": 0.0
+        },
+        "occlusion_protection": [
+            {
+                "target_percent": 0,
+                "unknown_cells": 0,
+                "visible_cells": 100,
+                "recognition_coverage": 1.0,
+                "passed": true
+            },
+            {
+                "target_percent": 10,
+                "unknown_cells": 10,
+                "visible_cells": 90,
+                "recognition_coverage": 0.9,
+                "passed": true
+            },
+            {
+                "target_percent": 20,
+                "unknown_cells": 20,
+                "visible_cells": 80,
+                "recognition_coverage": 0.8,
+                "passed": true
+            },
+            {
+                "target_percent": 25,
+                "unknown_cells": 25,
+                "visible_cells": 75,
+                "recognition_coverage": 0.75,
+                "passed": true
+            }
+        ],
+        "occlusion_voting": [
+            {
+                "occluded_readings": 1,
+                "unknown_cells": 0,
+                "known_cells": 100
+            },
+            {
+                "occluded_readings": 2,
+                "unknown_cells": 25,
+                "known_cells": 75
+            },
+            {
+                "occluded_readings": 3,
+                "unknown_cells": 25,
+                "known_cells": 75
+            },
+            {
+                "occluded_readings": 4,
+                "unknown_cells": 25,
+                "known_cells": 75
+            },
+            {
+                "occluded_readings": 5,
+                "unknown_cells": 25,
+                "known_cells": 75
+            }
+        ],
+        "performance": {
+            "grid_size": 10,
+            "iterations": 100,
+            "mean_ms": 0.8239730006607715,
+            "median_ms": 0.9115499997278675,
+            "p95_ms": 1.2755799958540592,
+            "maximum_ms": 1.585200006957166,
+            "processing_throughput": 1097.032527341932
+        },
+        "validation_tests": {
+            "Stability Gate Validated": true,
+            "Initial Integration Validated": true,
+            "All Test Frames Processed": true,
+            "Reading Counts Consistent": true,
+            "Consensus Available": true,
+            "Stable Matrix Available": true,
+            "Accuracy Evaluation Valid": true,
+            "Persistent Error Documented": true,
+            "Occlusion Protection Validated": true,
+            "Occlusion Voting Validated": true,
+            "Performance Measurements Valid": true,
+            "Visual Evidence Saved": true
+        },
+        "limitations": [
+            "Offline frames derived from one reference image.",
+            "Tracking metadata simulated for fixed geometry.",
+            "Temporal voting did not improve reference accuracy.",
+            "Persistent Q-to-O recognition error remains.",
+            "Occlusion masks were synthetically generated.",
+            "Live integrated performance requires validation."
+        ]
+    },
+    "matrix_change_and_search": {
+        "matrix_change": {
+            "status": "COMPLETED",
+            "configuration": {
+                "minimum_changed_cells": 1,
+                "new_puzzle_change_ratio": 0.3,
+                "new_puzzle_confirmations": 3,
+                "unknown_character": "?",
+                "temporal_window": 5,
+                "matrix_stable_frames": 3
+            },
+            "scenario_statistics": {
+                "total_observations": 18,
+                "search_requests": 5,
+                "successful_search_completions": 4,
+                "skipped_searches": 10,
+                "new_puzzles_detected": 1,
+                "sessions_created": 3,
+                "final_session_id": 3
+            },
+            "performance": [
+                {
+                    "grid_size": 8,
+                    "iterations": 200,
+                    "mean_ms": 0.3422125001816312,
+                    "median_ms": 0.23254999541677535,
+                    "p95_ms": 0.7491349977499339,
+                    "maximum_ms": 1.5874999953666702,
+                    "unexpected_search_requests": 0
+                },
+                {
+                    "grid_size": 10,
+                    "iterations": 200,
+                    "mean_ms": 0.2859194990742253,
+                    "median_ms": 0.24739999207668006,
+                    "p95_ms": 0.4969249996065627,
+                    "maximum_ms": 1.1195999977644533,
+                    "unexpected_search_requests": 0
+                },
+                {
+                    "grid_size": 12,
+                    "iterations": 200,
+                    "mean_ms": 0.41422749985940754,
+                    "median_ms": 0.2905000001192093,
+                    "p95_ms": 0.8294900042528748,
+                    "maximum_ms": 1.630200000363402,
+                    "unexpected_search_requests": 0
+                },
+                {
+                    "grid_size": 16,
+                    "iterations": 200,
+                    "mean_ms": 0.5885530001251027,
+                    "median_ms": 0.42395000491524115,
+                    "p95_ms": 1.2067750001733648,
+                    "maximum_ms": 2.1422000136226416,
+                    "unexpected_search_requests": 0
+                }
+            ],
+            "passed_tests": 64,
+            "total_tests": 64
+        },
+        "word_search": {
+            "status": "COMPLETED",
+            "scenario_statistics": {
+                "total_scenarios": 17,
+                "search_requests": 5,
+                "executed_searches": 4,
+                "reused_solutions": 1,
+                "skipped_searches": 7,
+                "rejected_results": 5,
+                "failed_searches": 0
+            },
+            "reference_solution": {
+                "rows": 10,
+                "cols": 10,
+                "matrix": [
+                    [
+                        "E",
+                        "L",
+                        "S",
+                        "B",
+                        "K",
+                        "O",
+                        "G",
+                        "B",
+                        "C",
+                        "N"
+                    ],
+                    [
+                        "N",
+                        "G",
+                        "C",
+                        "H",
+                        "C",
+                        "E",
+                        "R",
+                        "N",
+                        "B",
+                        "S"
+                    ],
+                    [
+                        "D",
+                        "H",
+                        "D",
+                        "U",
+                        "U",
+                        "S",
+                        "R",
+                        "B",
+                        "S",
+                        "S"
+                    ],
+                    [
+                        "M",
+                        "B",
+                        "H",
+                        "E",
+                        "B",
+                        "R",
+                        "M",
+                        "N",
+                        "E",
+                        "J"
+                    ],
+                    [
+                        "C",
+                        "A",
+                        "M",
+                        "E",
+                        "R",
+                        "A",
+                        "R",
+                        "O",
+                        "E",
+                        "N"
+                    ],
+                    [
+                        "P",
+                        "E",
+                        "R",
+                        "D",
+                        "T",
+                        "E",
+                        "S",
+                        "I",
+                        "J",
+                        "L"
+                    ],
+                    [
+                        "I",
+                        "R",
+                        "V",
+                        "R",
+                        "T",
+                        "F",
+                        "D",
+                        "S",
+                        "S",
+                        "S"
+                    ],
+                    [
+                        "X",
+                        "U",
+                        "I",
+                        "L",
+                        "G",
+                        "L",
+                        "D",
+                        "I",
+                        "R",
+                        "W"
+                    ],
+                    [
+                        "E",
+                        "X",
+                        "I",
+                        "C",
+                        "S",
+                        "B",
+                        "T",
+                        "V",
+                        "G",
+                        "P"
+                    ],
+                    [
+                        "L",
+                        "F",
+                        "V",
+                        "R",
+                        "R",
+                        "E",
+                        "N",
+                        "R",
+                        "O",
+                        "C"
+                    ]
+                ],
+                "total_words": 9,
+                "found_words": 8,
+                "missing_words": 1,
+                "results": [
+                    {
+                        "word": "CAMERA",
+                        "found": true,
+                        "status": "exact",
+                        "matches": [
+                            {
+                                "cells": [
+                                    [
+                                        4,
+                                        0
+                                    ],
+                                    [
+                                        4,
+                                        1
+                                    ],
+                                    [
+                                        4,
+                                        2
+                                    ],
+                                    [
+                                        4,
+                                        3
+                                    ],
+                                    [
+                                        4,
+                                        4
+                                    ],
+                                    [
+                                        4,
+                                        5
+                                    ]
+                                ],
+                                "start": [
+                                    4,
+                                    0
+                                ],
+                                "end": [
+                                    4,
+                                    5
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "word": "PIXEL",
+                        "found": true,
+                        "status": "exact",
+                        "matches": [
+                            {
+                                "cells": [
+                                    [
+                                        5,
+                                        0
+                                    ],
+                                    [
+                                        6,
+                                        0
+                                    ],
+                                    [
+                                        7,
+                                        0
+                                    ],
+                                    [
+                                        8,
+                                        0
+                                    ],
+                                    [
+                                        9,
+                                        0
+                                    ]
+                                ],
+                                "start": [
+                                    5,
+                                    0
+                                ],
+                                "end": [
+                                    9,
+                                    0
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "word": "KERNEL",
+                        "found": true,
+                        "status": "exact",
+                        "matches": [
+                            {
+                                "cells": [
+                                    [
+                                        0,
+                                        4
+                                    ],
+                                    [
+                                        1,
+                                        5
+                                    ],
+                                    [
+                                        2,
+                                        6
+                                    ],
+                                    [
+                                        3,
+                                        7
+                                    ],
+                                    [
+                                        4,
+                                        8
+                                    ],
+                                    [
+                                        5,
+                                        9
+                                    ]
+                                ],
+                                "start": [
+                                    0,
+                                    4
+                                ],
+                                "end": [
+                                    5,
+                                    9
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "word": "FILTER",
+                        "found": true,
+                        "status": "exact",
+                        "matches": [
+                            {
+                                "cells": [
+                                    [
+                                        9,
+                                        1
+                                    ],
+                                    [
+                                        8,
+                                        2
+                                    ],
+                                    [
+                                        7,
+                                        3
+                                    ],
+                                    [
+                                        6,
+                                        4
+                                    ],
+                                    [
+                                        5,
+                                        5
+                                    ],
+                                    [
+                                        4,
+                                        6
+                                    ]
+                                ],
+                                "start": [
+                                    9,
+                                    1
+                                ],
+                                "end": [
+                                    4,
+                                    6
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "word": "CORNER",
+                        "found": true,
+                        "status": "exact",
+                        "matches": [
+                            {
+                                "cells": [
+                                    [
+                                        9,
+                                        9
+                                    ],
+                                    [
+                                        9,
+                                        8
+                                    ],
+                                    [
+                                        9,
+                                        7
+                                    ],
+                                    [
+                                        9,
+                                        6
+                                    ],
+                                    [
+                                        9,
+                                        5
+                                    ],
+                                    [
+                                        9,
+                                        4
+                                    ]
+                                ],
+                                "start": [
+                                    9,
+                                    9
+                                ],
+                                "end": [
+                                    9,
+                                    4
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "word": "VISION",
+                        "found": true,
+                        "status": "exact",
+                        "matches": [
+                            {
+                                "cells": [
+                                    [
+                                        8,
+                                        7
+                                    ],
+                                    [
+                                        7,
+                                        7
+                                    ],
+                                    [
+                                        6,
+                                        7
+                                    ],
+                                    [
+                                        5,
+                                        7
+                                    ],
+                                    [
+                                        4,
+                                        7
+                                    ],
+                                    [
+                                        3,
+                                        7
+                                    ]
+                                ],
+                                "start": [
+                                    8,
+                                    7
+                                ],
+                                "end": [
+                                    3,
+                                    7
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "word": "MATRIX",
+                        "found": true,
+                        "status": "exact",
+                        "matches": [
+                            {
+                                "cells": [
+                                    [
+                                        3,
+                                        6
+                                    ],
+                                    [
+                                        4,
+                                        5
+                                    ],
+                                    [
+                                        5,
+                                        4
+                                    ],
+                                    [
+                                        6,
+                                        3
+                                    ],
+                                    [
+                                        7,
+                                        2
+                                    ],
+                                    [
+                                        8,
+                                        1
+                                    ]
+                                ],
+                                "start": [
+                                    3,
+                                    6
+                                ],
+                                "end": [
+                                    8,
+                                    1
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "word": "EDGE",
+                        "found": true,
+                        "status": "exact",
+                        "matches": [
+                            {
+                                "cells": [
+                                    [
+                                        3,
+                                        3
+                                    ],
+                                    [
+                                        2,
+                                        2
+                                    ],
+                                    [
+                                        1,
+                                        1
+                                    ],
+                                    [
+                                        0,
+                                        0
+                                    ]
+                                ],
+                                "start": [
+                                    3,
+                                    3
+                                ],
+                                "end": [
+                                    0,
+                                    0
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "word": "ROBOT",
+                        "found": false,
+                        "status": "not_found",
+                        "matches": []
+                    }
+                ],
+                "processing_ms": 0.37059999885968864
+            },
+            "performance": [
+                {
+                    "grid_size": 8,
+                    "total_cells": 64,
+                    "iterations": 100,
+                    "mean_search_ms": 0.35664200098835863,
+                    "median_search_ms": 0.3586000093491748,
+                    "p95_search_ms": 0.5140650035173165,
+                    "median_cache_ms": 0.2556000035838224,
+                    "p95_cache_ms": 0.42597499268595124,
+                    "within_frame_budget": true,
+                    "valid_word_paths": true,
+                    "cache_hits": 100
+                },
+                {
+                    "grid_size": 10,
+                    "total_cells": 100,
+                    "iterations": 100,
+                    "mean_search_ms": 0.45990400089067407,
+                    "median_search_ms": 0.46194999595172703,
+                    "p95_search_ms": 0.7018599935690871,
+                    "median_cache_ms": 0.25860000459942967,
+                    "p95_cache_ms": 0.4047800102853216,
+                    "within_frame_budget": true,
+                    "valid_word_paths": true,
+                    "cache_hits": 100
+                },
+                {
+                    "grid_size": 12,
+                    "total_cells": 144,
+                    "iterations": 100,
+                    "mean_search_ms": 0.47008900000946596,
+                    "median_search_ms": 0.37349999911384657,
+                    "p95_search_ms": 0.7388399986666626,
+                    "median_cache_ms": 0.14999999984866008,
+                    "p95_cache_ms": 0.452354993467452,
+                    "within_frame_budget": true,
+                    "valid_word_paths": true,
+                    "cache_hits": 100
+                },
+                {
+                    "grid_size": 16,
+                    "total_cells": 256,
+                    "iterations": 100,
+                    "mean_search_ms": 0.9769619994040113,
+                    "median_search_ms": 0.879999999597203,
+                    "p95_search_ms": 2.1141149882168975,
+                    "median_cache_ms": 0.3187000038451515,
+                    "p95_cache_ms": 0.9504500063485438,
+                    "within_frame_budget": true,
+                    "valid_word_paths": true,
+                    "cache_hits": 100
+                }
+            ],
+            "passed_checks": 64,
+            "total_checks": 64
+        }
+    },
+    "asynchronous_processing": {
+        "status": "COMPLETED",
+        "configuration": {
+            "max_workers": 1,
+            "max_pending_jobs": 1,
+            "minimum_read_interval": 2,
+            "maximum_result_age_ms": 1500.0,
+            "required_fps": 15.0,
+            "frame_budget_ms": 66.66666666666667
+        },
+        "functional_statistics": {
+            "submission_attempts": 6,
+            "submitted_jobs": 2,
+            "busy_skips": 1,
+            "interval_skips": 1,
+            "gate_rejections": 1,
+            "inactive_rejections": 1,
+            "completed_jobs": 2,
+            "accepted_results": 2,
+            "stale_results": 0,
+            "expired_results": 0,
+            "failed_results": 0,
+            "unstable_result_rejections": 0,
+            "cancelled_jobs": 0,
+            "maximum_pending_jobs": 1,
+            "median_worker_ms": 230.2123500048765,
+            "median_result_age_ms": 233.8208000001032,
+            "median_submission_ms": 2.2838000004412606
+        },
+        "session_protection": [
+            {
+                "action": "tracking_lost",
+                "status": "STALE_RESULT",
+                "result_rejected": true,
+                "statistics": {
+                    "submission_attempts": 1,
+                    "submitted_jobs": 1,
+                    "busy_skips": 0,
+                    "interval_skips": 0,
+                    "gate_rejections": 0,
+                    "inactive_rejections": 0,
+                    "completed_jobs": 1,
+                    "accepted_results": 0,
+                    "stale_results": 1,
+                    "expired_results": 0,
+                    "failed_results": 0,
+                    "unstable_result_rejections": 0,
+                    "cancelled_jobs": 0,
+                    "maximum_pending_jobs": 1,
+                    "median_worker_ms": null,
+                    "median_result_age_ms": null,
+                    "median_submission_ms": 5.114300001878291
+                },
+                "expected_status": "STALE_RESULT",
+                "passed": true
+            },
+            {
+                "action": "new_session",
+                "status": "STALE_RESULT",
+                "result_rejected": true,
+                "statistics": {
+                    "submission_attempts": 1,
+                    "submitted_jobs": 1,
+                    "busy_skips": 0,
+                    "interval_skips": 0,
+                    "gate_rejections": 0,
+                    "inactive_rejections": 0,
+                    "completed_jobs": 1,
+                    "accepted_results": 0,
+                    "stale_results": 1,
+                    "expired_results": 0,
+                    "failed_results": 0,
+                    "unstable_result_rejections": 0,
+                    "cancelled_jobs": 0,
+                    "maximum_pending_jobs": 1,
+                    "median_worker_ms": null,
+                    "median_result_age_ms": null,
+                    "median_submission_ms": 1.7414999892935157
+                },
+                "expected_status": "STALE_RESULT",
+                "passed": true
+            },
+            {
+                "action": "invalidate",
+                "status": "STALE_RESULT",
+                "result_rejected": true,
+                "statistics": {
+                    "submission_attempts": 1,
+                    "submitted_jobs": 1,
+                    "busy_skips": 0,
+                    "interval_skips": 0,
+                    "gate_rejections": 0,
+                    "inactive_rejections": 0,
+                    "completed_jobs": 1,
+                    "accepted_results": 0,
+                    "stale_results": 1,
+                    "expired_results": 0,
+                    "failed_results": 0,
+                    "unstable_result_rejections": 0,
+                    "cancelled_jobs": 0,
+                    "maximum_pending_jobs": 1,
+                    "median_worker_ms": null,
+                    "median_result_age_ms": null,
+                    "median_submission_ms": 1.902400006656535
+                },
+                "expected_status": "STALE_RESULT",
+                "passed": true
+            },
+            {
+                "action": "expire",
+                "status": "EXPIRED_RESULT",
+                "result_rejected": true,
+                "statistics": {
+                    "submission_attempts": 1,
+                    "submitted_jobs": 1,
+                    "busy_skips": 0,
+                    "interval_skips": 0,
+                    "gate_rejections": 0,
+                    "inactive_rejections": 0,
+                    "completed_jobs": 1,
+                    "accepted_results": 0,
+                    "stale_results": 0,
+                    "expired_results": 1,
+                    "failed_results": 0,
+                    "unstable_result_rejections": 0,
+                    "cancelled_jobs": 0,
+                    "maximum_pending_jobs": 1,
+                    "median_worker_ms": null,
+                    "median_result_age_ms": null,
+                    "median_submission_ms": 1.873500004876405
+                },
+                "expected_status": "EXPIRED_RESULT",
+                "passed": true
+            },
+            {
+                "action": "unstable",
+                "status": "CURRENT_FRAME_UNSTABLE",
+                "result_rejected": true,
+                "statistics": {
+                    "submission_attempts": 1,
+                    "submitted_jobs": 1,
+                    "busy_skips": 0,
+                    "interval_skips": 0,
+                    "gate_rejections": 0,
+                    "inactive_rejections": 0,
+                    "completed_jobs": 1,
+                    "accepted_results": 0,
+                    "stale_results": 0,
+                    "expired_results": 0,
+                    "failed_results": 0,
+                    "unstable_result_rejections": 1,
+                    "cancelled_jobs": 0,
+                    "maximum_pending_jobs": 1,
+                    "median_worker_ms": null,
+                    "median_result_age_ms": null,
+                    "median_submission_ms": 2.0514999923761934
+                },
+                "expected_status": "CURRENT_FRAME_UNSTABLE",
+                "passed": true
+            }
+        ],
+        "temporal_statistics": {
+            "submission_attempts": 12,
+            "submitted_jobs": 12,
+            "busy_skips": 0,
+            "interval_skips": 0,
+            "gate_rejections": 0,
+            "inactive_rejections": 0,
+            "completed_jobs": 12,
+            "accepted_results": 12,
+            "stale_results": 0,
+            "expired_results": 0,
+            "failed_results": 0,
+            "unstable_result_rejections": 0,
+            "cancelled_jobs": 0,
+            "maximum_pending_jobs": 1,
+            "median_worker_ms": 72.52380000136327,
+            "median_result_age_ms": 76.4386500013643,
+            "median_submission_ms": 1.6908999969018623
+        },
+        "synchronous_benchmark": {
+            "mode": "synchronous",
+            "total_frames": 100,
+            "completed_readings": 33,
+            "duration_seconds": 4.268647300006705,
+            "processing_fps": 23.426625104361026,
+            "median_frame_ms": 11.026649990526494,
+            "mean_frame_ms": 42.673383999208454,
+            "p95_frame_ms": 143.3268350076105,
+            "median_recognition_ms": 82.96519999566954
+        },
+        "asynchronous_benchmark": {
+            "mode": "asynchronous",
+            "total_frames": 100,
+            "completed_readings": 9,
+            "duration_seconds": 1.031417700010934,
+            "processing_fps": 96.95393049677149,
+            "median_frame_ms": 9.083749995625112,
+            "mean_frame_ms": 10.311966998706339,
+            "p95_frame_ms": 17.762239992589457,
+            "median_recognition_ms": 98.21260000171605,
+            "final_job_drain_ms": 64.72080000094138,
+            "processing_fps_including_drain": 91.22934738531364,
+            "busy_skips": 24,
+            "completed_during_main_loop": 8,
+            "median_submission_ms": 1.490199996624142
+        },
+        "processing_throughput_ratio": 4.138621336400814,
+        "passed_checks": 70,
+        "total_checks": 70,
+        "equal_recognition_workload": false,
+        "evaluation_scope": "Offline benchmark excluding camera and display"
+    },
+    "integrated_runtime": {
+        "status": "COMPLETED",
+        "configuration": {
+            "required_fps": 15.0,
+            "frame_budget_ms": 66.66666666666667,
+            "maximum_occlusion": 0.25,
+            "minimum_cell_visibility": 0.9,
+            "voting_window": 5,
+            "stable_matrix_frames": 3,
+            "minimum_read_interval": 2,
+            "maximum_pending_jobs": 1,
+            "offline_frames": 120,
+            "benchmark_frames": 150
+        },
+        "end_to_end": {
+            "statistics": {
+                "total_frames": 120,
+                "valid_geometry_frames": 120,
+                "stable_frames": 119,
+                "recognition_submissions": 35,
+                "accepted_readings": 34,
+                "consensus_results": 30,
+                "stable_matrices": 28,
+                "new_puzzles": 0,
+                "session_starts": 1,
+                "session_losses": 0,
+                "search_requests": 1,
+                "successful_searches": 1,
+                "failed_searches": 0,
+                "occlusion_protected_readings": 0,
+                "illumination_submissions": 0,
+                "actual_word_searches": 1,
+                "cached_solutions": 0,
+                "skipped_searches": 27,
+                "full_detection_count": 1,
+                "full_detection_rate": 0.008333333333333333,
+                "median_processing_ms": 28.006399996229447,
+                "asynchronous": {
+                    "submission_attempts": 119,
+                    "submitted_jobs": 35,
+                    "busy_skips": 84,
+                    "interval_skips": 0,
+                    "gate_rejections": 0,
+                    "inactive_rejections": 0,
+                    "completed_jobs": 34,
+                    "accepted_results": 34,
+                    "stale_results": 0,
+                    "expired_results": 0,
+                    "failed_results": 0,
+                    "unstable_result_rejections": 0,
+                    "cancelled_jobs": 0,
+                    "maximum_pending_jobs": 1,
+                    "median_worker_ms": 87.01029999792809,
+                    "median_result_age_ms": 98.28515000117477,
+                    "median_submission_ms": 1.4150000060908496
+                }
+            },
+            "first_solution_frame": 36,
+            "first_solution_ms": 1335.6722000025911,
+            "character_accuracy": 1.0,
+            "duration_seconds": 4.211730900002294,
+            "solution": {
+                "rows": 10,
+                "cols": 10,
+                "matrix": [
+                    [
+                        "E",
+                        "L",
+                        "S",
+                        "B",
+                        "K",
+                        "Q",
+                        "G",
+                        "B",
+                        "C",
+                        "N"
+                    ],
+                    [
+                        "N",
+                        "G",
+                        "C",
+                        "H",
+                        "C",
+                        "E",
+                        "R",
+                        "N",
+                        "B",
+                        "S"
+                    ],
+                    [
+                        "D",
+                        "H",
+                        "D",
+                        "U",
+                        "U",
+                        "S",
+                        "R",
+                        "B",
+                        "S",
+                        "S"
+                    ],
+                    [
+                        "M",
+                        "B",
+                        "H",
+                        "E",
+                        "B",
+                        "R",
+                        "M",
+                        "N",
+                        "E",
+                        "J"
+                    ],
+                    [
+                        "C",
+                        "A",
+                        "M",
+                        "E",
+                        "R",
+                        "A",
+                        "R",
+                        "O",
+                        "E",
+                        "N"
+                    ],
+                    [
+                        "P",
+                        "E",
+                        "R",
+                        "D",
+                        "T",
+                        "E",
+                        "S",
+                        "I",
+                        "J",
+                        "L"
+                    ],
+                    [
+                        "I",
+                        "R",
+                        "V",
+                        "R",
+                        "T",
+                        "F",
+                        "D",
+                        "S",
+                        "S",
+                        "S"
+                    ],
+                    [
+                        "X",
+                        "U",
+                        "I",
+                        "L",
+                        "G",
+                        "L",
+                        "D",
+                        "I",
+                        "R",
+                        "W"
+                    ],
+                    [
+                        "E",
+                        "X",
+                        "I",
+                        "C",
+                        "S",
+                        "B",
+                        "T",
+                        "V",
+                        "G",
+                        "P"
+                    ],
+                    [
+                        "L",
+                        "F",
+                        "V",
+                        "R",
+                        "R",
+                        "E",
+                        "N",
+                        "R",
+                        "O",
+                        "C"
+                    ]
+                ],
+                "total_words": 9,
+                "found_words": 8,
+                "missing_words": 1,
+                "results": [
+                    {
+                        "word": "CAMERA",
+                        "found": true,
+                        "status": "exact",
+                        "matches": [
+                            {
+                                "cells": [
+                                    [
+                                        4,
+                                        0
+                                    ],
+                                    [
+                                        4,
+                                        1
+                                    ],
+                                    [
+                                        4,
+                                        2
+                                    ],
+                                    [
+                                        4,
+                                        3
+                                    ],
+                                    [
+                                        4,
+                                        4
+                                    ],
+                                    [
+                                        4,
+                                        5
+                                    ]
+                                ],
+                                "start": [
+                                    4,
+                                    0
+                                ],
+                                "end": [
+                                    4,
+                                    5
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "word": "PIXEL",
+                        "found": true,
+                        "status": "exact",
+                        "matches": [
+                            {
+                                "cells": [
+                                    [
+                                        5,
+                                        0
+                                    ],
+                                    [
+                                        6,
+                                        0
+                                    ],
+                                    [
+                                        7,
+                                        0
+                                    ],
+                                    [
+                                        8,
+                                        0
+                                    ],
+                                    [
+                                        9,
+                                        0
+                                    ]
+                                ],
+                                "start": [
+                                    5,
+                                    0
+                                ],
+                                "end": [
+                                    9,
+                                    0
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "word": "KERNEL",
+                        "found": true,
+                        "status": "exact",
+                        "matches": [
+                            {
+                                "cells": [
+                                    [
+                                        0,
+                                        4
+                                    ],
+                                    [
+                                        1,
+                                        5
+                                    ],
+                                    [
+                                        2,
+                                        6
+                                    ],
+                                    [
+                                        3,
+                                        7
+                                    ],
+                                    [
+                                        4,
+                                        8
+                                    ],
+                                    [
+                                        5,
+                                        9
+                                    ]
+                                ],
+                                "start": [
+                                    0,
+                                    4
+                                ],
+                                "end": [
+                                    5,
+                                    9
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "word": "FILTER",
+                        "found": true,
+                        "status": "exact",
+                        "matches": [
+                            {
+                                "cells": [
+                                    [
+                                        9,
+                                        1
+                                    ],
+                                    [
+                                        8,
+                                        2
+                                    ],
+                                    [
+                                        7,
+                                        3
+                                    ],
+                                    [
+                                        6,
+                                        4
+                                    ],
+                                    [
+                                        5,
+                                        5
+                                    ],
+                                    [
+                                        4,
+                                        6
+                                    ]
+                                ],
+                                "start": [
+                                    9,
+                                    1
+                                ],
+                                "end": [
+                                    4,
+                                    6
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "word": "CORNER",
+                        "found": true,
+                        "status": "exact",
+                        "matches": [
+                            {
+                                "cells": [
+                                    [
+                                        9,
+                                        9
+                                    ],
+                                    [
+                                        9,
+                                        8
+                                    ],
+                                    [
+                                        9,
+                                        7
+                                    ],
+                                    [
+                                        9,
+                                        6
+                                    ],
+                                    [
+                                        9,
+                                        5
+                                    ],
+                                    [
+                                        9,
+                                        4
+                                    ]
+                                ],
+                                "start": [
+                                    9,
+                                    9
+                                ],
+                                "end": [
+                                    9,
+                                    4
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "word": "VISION",
+                        "found": true,
+                        "status": "exact",
+                        "matches": [
+                            {
+                                "cells": [
+                                    [
+                                        8,
+                                        7
+                                    ],
+                                    [
+                                        7,
+                                        7
+                                    ],
+                                    [
+                                        6,
+                                        7
+                                    ],
+                                    [
+                                        5,
+                                        7
+                                    ],
+                                    [
+                                        4,
+                                        7
+                                    ],
+                                    [
+                                        3,
+                                        7
+                                    ]
+                                ],
+                                "start": [
+                                    8,
+                                    7
+                                ],
+                                "end": [
+                                    3,
+                                    7
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "word": "MATRIX",
+                        "found": true,
+                        "status": "exact",
+                        "matches": [
+                            {
+                                "cells": [
+                                    [
+                                        3,
+                                        6
+                                    ],
+                                    [
+                                        4,
+                                        5
+                                    ],
+                                    [
+                                        5,
+                                        4
+                                    ],
+                                    [
+                                        6,
+                                        3
+                                    ],
+                                    [
+                                        7,
+                                        2
+                                    ],
+                                    [
+                                        8,
+                                        1
+                                    ]
+                                ],
+                                "start": [
+                                    3,
+                                    6
+                                ],
+                                "end": [
+                                    8,
+                                    1
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "word": "EDGE",
+                        "found": true,
+                        "status": "exact",
+                        "matches": [
+                            {
+                                "cells": [
+                                    [
+                                        3,
+                                        3
+                                    ],
+                                    [
+                                        2,
+                                        2
+                                    ],
+                                    [
+                                        1,
+                                        1
+                                    ],
+                                    [
+                                        0,
+                                        0
+                                    ]
+                                ],
+                                "start": [
+                                    3,
+                                    3
+                                ],
+                                "end": [
+                                    0,
+                                    0
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "word": "ROBOT",
+                        "found": false,
+                        "status": "not_found",
+                        "matches": []
+                    }
+                ],
+                "processing_ms": 0.5788999987998977
+            }
+        },
+        "recovery": {
+            "recovery_ms": 1231.8132000073092,
+            "statistics": {
+                "total_frames": 86,
+                "valid_geometry_frames": 68,
+                "stable_frames": 66,
+                "recognition_submissions": 16,
+                "accepted_readings": 14,
+                "consensus_results": 6,
+                "stable_matrices": 2,
+                "new_puzzles": 0,
+                "session_starts": 2,
+                "session_losses": 1,
+                "search_requests": 2,
+                "successful_searches": 2,
+                "failed_searches": 0,
+                "occlusion_protected_readings": 0,
+                "illumination_submissions": 0,
+                "actual_word_searches": 1,
+                "cached_solutions": 1,
+                "skipped_searches": 0,
+                "full_detection_count": 5,
+                "full_detection_rate": 0.05813953488372093,
+                "median_processing_ms": 22.492300005978905,
+                "asynchronous": {
+                    "submission_attempts": 66,
+                    "submitted_jobs": 16,
+                    "busy_skips": 50,
+                    "interval_skips": 0,
+                    "gate_rejections": 0,
+                    "inactive_rejections": 0,
+                    "completed_jobs": 15,
+                    "accepted_results": 14,
+                    "stale_results": 1,
+                    "expired_results": 0,
+                    "failed_results": 0,
+                    "unstable_result_rejections": 0,
+                    "cancelled_jobs": 0,
+                    "maximum_pending_jobs": 1,
+                    "median_worker_ms": 95.64995000255294,
+                    "median_result_age_ms": 101.33250000217231,
+                    "median_submission_ms": 1.6068999902927317
+                }
+            }
+        },
+        "performance": {
+            "total_frames": 150,
+            "warmup_solution_available": true,
+            "duration_seconds": 3.6371051000023726,
+            "processing_fps": 41.241590736517935,
+            "median_frame_fps": 41.34661168431614,
+            "median_processing_ms": 24.185800000850577,
+            "mean_processing_ms": 24.21244733336304,
+            "p95_processing_ms": 27.509514999837844,
+            "full_detection_count": 0,
+            "recognition_submissions": 36,
+            "accepted_readings": 36,
+            "actual_word_searches": 0,
+            "solution_availability": 1.0,
+            "geometry_availability": 1.0,
+            "full_detection_rate": 0.0,
+            "fps_target_met": true,
+            "detection_target_met": true
+        },
+        "occlusion": [
+            {
+                "target_occlusion": 0.0,
+                "measured_occlusion": 0.0,
+                "unknown_cells": 0,
+                "visible_characters_preserved": true,
+                "passed": true
+            },
+            {
+                "target_occlusion": 0.1,
+                "measured_occlusion": 0.10000000149011612,
+                "unknown_cells": 10,
+                "visible_characters_preserved": true,
+                "passed": true
+            },
+            {
+                "target_occlusion": 0.2,
+                "measured_occlusion": 0.20000000298023224,
+                "unknown_cells": 20,
+                "visible_characters_preserved": true,
+                "passed": true
+            },
+            {
+                "target_occlusion": 0.25,
+                "measured_occlusion": 0.25,
+                "unknown_cells": 25,
+                "visible_characters_preserved": true,
+                "passed": true
+            }
+        ],
+        "illumination": [
+            {
+                "condition": "normal",
+                "normalization": false,
+                "accuracy": 0.99,
+                "unknown_cells": 0,
+                "processing_ms": 369.4115999969654
+            },
+            {
+                "condition": "normal",
+                "normalization": true,
+                "accuracy": 0.99,
+                "unknown_cells": 0,
+                "processing_ms": 76.83920000272337
+            },
+            {
+                "condition": "low_light",
+                "normalization": false,
+                "accuracy": 0.99,
+                "unknown_cells": 0,
+                "processing_ms": 72.8296000015689
+            },
+            {
+                "condition": "low_light",
+                "normalization": true,
+                "accuracy": 0.99,
+                "unknown_cells": 0,
+                "processing_ms": 84.4436999905156
+            },
+            {
+                "condition": "uneven_light",
+                "normalization": false,
+                "accuracy": 0.99,
+                "unknown_cells": 0,
+                "processing_ms": 77.95910000277217
+            },
+            {
+                "condition": "uneven_light",
+                "normalization": true,
+                "accuracy": 0.99,
+                "unknown_cells": 0,
+                "processing_ms": 76.70630000939127
+            }
+        ],
+        "puzzle_replacement": [
+            {
+                "confirmation": 1,
+                "new_puzzle": false,
+                "session_id": 1,
+                "status": "CONFIRMING_NEW_PUZZLE"
+            },
+            {
+                "confirmation": 2,
+                "new_puzzle": false,
+                "session_id": 1,
+                "status": "CONFIRMING_NEW_PUZZLE"
+            },
+            {
+                "confirmation": 3,
+                "new_puzzle": true,
+                "session_id": 2,
+                "status": "NEW_PUZZLE"
+            }
+        ],
+        "conditional_search": [
+            {
+                "scenario": "Initial Puzzle",
+                "frame_id": 1,
+                "status": "SEARCH_COMPLETED",
+                "reason": "First Stable Matrix",
+                "actual_searches": 1
+            },
+            {
+                "scenario": "Unchanged 1",
+                "frame_id": 2,
+                "status": "SEARCH_SKIPPED",
+                "reason": "Matrix Unchanged",
+                "actual_searches": 1
+            },
+            {
+                "scenario": "Unchanged 2",
+                "frame_id": 3,
+                "status": "SEARCH_SKIPPED",
+                "reason": "Matrix Unchanged",
+                "actual_searches": 1
+            },
+            {
+                "scenario": "Unchanged 3",
+                "frame_id": 4,
+                "status": "SEARCH_SKIPPED",
+                "reason": "Matrix Unchanged",
+                "actual_searches": 1
+            },
+            {
+                "scenario": "Unchanged 4",
+                "frame_id": 5,
+                "status": "SEARCH_SKIPPED",
+                "reason": "Matrix Unchanged",
+                "actual_searches": 1
+            },
+            {
+                "scenario": "Unchanged 5",
+                "frame_id": 6,
+                "status": "SEARCH_SKIPPED",
+                "reason": "Matrix Unchanged",
+                "actual_searches": 1
+            },
+            {
+                "scenario": "Changed Matrix",
+                "frame_id": 7,
+                "status": "SEARCH_COMPLETED",
+                "reason": "Matrix Changed",
+                "actual_searches": 2
+            },
+            {
+                "scenario": "Changed Matrix Repeated",
+                "frame_id": 8,
+                "status": "SEARCH_SKIPPED",
+                "reason": "Matrix Unchanged",
+                "actual_searches": 2
+            }
+        ],
+        "functional_validation": {
+            "passed": 97,
+            "total": 97
+        },
+        "section_h_validation": {
+            "passed": 110,
+            "total": 110
+        },
+        "roi_correction": {
+            "clear_roi_score": 225.86377015553882,
+            "blurred_roi_score": 1.4260280882210055,
+            "blur_threshold": 100.0,
+            "accepted_frames": 19,
+            "total_frames": 20,
+            "validation": {
+                "Initial Frame Rejected": true,
+                "Clear Tracking Frames Accepted": true,
+                "ROI Blur Above Threshold": true,
+                "Blurred ROI Below Threshold": true,
+                "Blurred Frame Rejected": true,
+                "Original Blur Threshold Preserved": true,
+                "Original Motion Threshold Preserved": true
+            }
+        },
+        "evaluation_scope": "Offline integrated runtime"
+    },
+    "requirements": [
+        {
+            "id": "T4-R01",
+            "requirement": "Optical flow and homography tracking",
+            "status": "VALIDATED",
+            "evidence": "Sections 4.2 and 4.6.1",
+            "remaining": "Final integrated live verification"
+        },
+        {
+            "id": "T4-R02",
+            "requirement": "Tracking loss and automatic recovery",
+            "status": "VALIDATED_OFFLINE",
+            "evidence": "Section H.8.1",
+            "remaining": "Final integrated live recovery test"
+        },
+        {
+            "id": "T4-R03",
+            "requirement": "Blur and motion stability gating",
+            "status": "VALIDATED_OFFLINE",
+            "evidence": "Section D and ROI correction",
+            "remaining": "Integrated live motion blur test"
+        },
+        {
+            "id": "T4-R04",
+            "requirement": "Temporal character voting",
+            "status": "VALIDATED_OFFLINE",
+            "evidence": "Sections D and H",
+            "remaining": "Live temporal recognition verification"
+        },
+        {
+            "id": "T4-R05",
+            "requirement": "Search only when stable matrix changes",
+            "status": "VALIDATED_OFFLINE",
+            "evidence": "Sections E F and H.6",
+            "remaining": "Integrated live verification"
+        },
+        {
+            "id": "T4-R06",
+            "requirement": "Detect replacement puzzle",
+            "status": "VALIDATED_CONTROLLED",
+            "evidence": "Sections E and H.8.2",
+            "remaining": "Physical sheet replacement test"
+        },
+        {
+            "id": "T4-R07",
+            "requirement": "Rotation robustness",
+            "status": "PRELIMINARY_VALIDATED",
+            "evidence": "Section 4.4.2",
+            "remaining": "Correct reading at different rotations"
+        },
+        {
+            "id": "T4-R08",
+            "requirement": "Minimum cell size with correct reading",
+            "status": "PENDING",
+            "evidence": "Section 4.4.3 tracking measurements",
+            "remaining": "Measure recognition accuracy versus cell size"
+        },
+        {
+            "id": "T4-R09",
+            "requirement": "Maximum supported tilt",
+            "status": "PRELIMINARY_VALIDATED",
+            "evidence": "Section 4.4.4",
+            "remaining": "Correct-reading tilt limit"
+        },
+        {
+            "id": "T4-R10",
+            "requirement": "Robustness to approximately 25 percent occlusion",
+            "status": "PARTIALLY_VALIDATED",
+            "evidence": "Sections 4.5.2 D and H.5",
+            "remaining": "Connect automatic occlusion estimation"
+        },
+        {
+            "id": "T4-R11",
+            "requirement": "Uneven illumination and shadow robustness",
+            "status": "PARTIALLY_VALIDATED",
+            "evidence": "Sections 4.5.3 4.5.4 and H.5",
+            "remaining": "Integrated live recognition verification"
+        },
+        {
+            "id": "T4-R12",
+            "requirement": "SEARCH LOCK READ TRACK LOST state machine",
+            "status": "PENDING_INTEGRATION",
+            "evidence": "Section 4.1 and automatic state controller",
+            "remaining": "Section 4.6.3"
+        },
+        {
+            "id": "T4-R13",
+            "requirement": "Median live FPS at least 15",
+            "status": "PENDING_LIVE_VALIDATION",
+            "evidence": "Sections G and H offline benchmarks",
+            "remaining": "Section 4.6.4"
+        },
+        {
+            "id": "T4-R14",
+            "requirement": "Static full detection rate at most 20 percent",
+            "status": "PRELIMINARY_VALIDATED",
+            "evidence": "Section 4.6.1 and H offline benchmark",
+            "remaining": "Section 4.6.5"
+        },
+        {
+            "id": "T4-R15",
+            "requirement": "Documentation and delivery",
+            "status": "IN_PROGRESS",
+            "evidence": "Notebook and exported metrics",
+            "remaining": "Section 4.6.6"
+        },
+        {
+            "id": "T4-R16",
+            "requirement": "AR visualization and overlay rendering",
+            "status": "OUTSIDE_T4_SCOPE",
+            "evidence": "Assigned to T5",
+            "remaining": "T5 team integration"
+        }
+    ],
+    "requirement_status_counts": {
+        "VALIDATED": 1,
+        "VALIDATED_OFFLINE": 4,
+        "VALIDATED_CONTROLLED": 1,
+        "PRELIMINARY_VALIDATED": 3,
+        "PENDING": 1,
+        "PARTIALLY_VALIDATED": 2,
+        "PENDING_INTEGRATION": 1,
+        "PENDING_LIVE_VALIDATION": 1,
+        "IN_PROGRESS": 1,
+        "OUTSIDE_T4_SCOPE": 1
+    },
+    "validation": {
+        "configuration": {
+            "Output Directory Available": true,
+            "Metrics Directory Available": true,
+            "Correct Output Location": true,
+            "FPS Requirement Preserved": true,
+            "Detection Requirement Preserved": true,
+            "Occlusion Requirement Preserved": true,
+            "Blur Threshold Preserved": true,
+            "Motion Threshold Preserved": true
+        },
+        "inventory": {
+            "Evidence Files Available": true,
+            "No Empty Files": true,
+            "No Unreadable Files": true,
+            "No Exact Duplicate Groups": true,
+            "All Files Have SHA256": true,
+            "JSON Evidence Available": true,
+            "CSV Evidence Available": true,
+            "Image Evidence Available": true
+        },
+        "recognition": {
+            "Reference Accuracy Valid": true,
+            "Reference Grid Valid": true,
+            "Reference Cell Counts Consistent": true,
+            "Recognition Coverage Valid": true,
+            "Integrated Accuracy Available": true,
+            "Integrated Accuracy Valid": true,
+            "All Grid Sizes Benchmarked": true,
+            "Recognition Benchmark Times Valid": true
+        },
+        "temporal": {
+            "Temporal Summary Available": true,
+            "Temporal Validation Passed": true,
+            "Voting Window Preserved": true,
+            "Minimum Confidence Preserved": true,
+            "Stable Matrix Frames Preserved": true,
+            "Consensus Available": true,
+            "Stable Matrix Available": true,
+            "Temporal Processing Time Valid": true
+        },
+        "matrix_change_and_search": {
+            "Matrix Change Export Available": true,
+            "Word Search Export Available": true,
+            "Matrix Change Completed": true,
+            "Word Search Completed": true,
+            "Matrix Change Checks Passed": true,
+            "Word Search Checks Passed": true,
+            "Reference Solution Available": true,
+            "Expected Reference Words Found": true,
+            "Reference Missing Word Count": true,
+            "Integrated Conditional Search Passed": true
+        },
+        "asynchronous": {
+            "Asynchronous Export Available": true,
+            "Asynchronous Validation Completed": true,
+            "Asynchronous Checks Passed": true,
+            "Single Background Worker": true,
+            "Single Pending Job": true,
+            "Synchronous FPS Valid": true,
+            "Asynchronous FPS Valid": true,
+            "Synchronous Benchmark Frames Valid": true,
+            "Asynchronous Benchmark Frames Valid": true,
+            "Session Protection Validated": true
+        },
+        "integrated_runtime": {
+            "Runtime Export Available": true,
+            "Runtime Status Completed": true,
+            "Functional Validation Passed": true,
+            "Section H Fully Validated": true,
+            "End-to-End Validation Passed": true,
+            "Recovery Validation Passed": true,
+            "Replacement Validation Passed": true,
+            "Performance Validation Passed": true,
+            "ROI Correction Passed": true,
+            "First Solution Available": true,
+            "Final Solution Available": true,
+            "Exported Runtime Results Current": true
+        },
+        "requirements": {
+            "Requirements Available": true,
+            "Unique Requirement IDs": true,
+            "All Requirements Have Evidence": true,
+            "All Requirements Have Status": true,
+            "Remaining Work Documented": true,
+            "Live FPS Not Claimed Complete": true,
+            "State Machine Integration Pending": true,
+            "T5 Scope Preserved": true
+        }
+    },
+    "passed_checks": 72,
+    "total_checks": 72,
+    "limitations": [
+        "Integrated T3 runtime validation is offline.",
+        "Recognition accuracy is based on a limited reference puzzle.",
+        "Temporal voting cannot guarantee correction of systematic recognition errors.",
+        "Asynchronous benchmarks complete different numbers of recognition jobs.",
+        "Automatic occlusion estimation requires final runtime integration.",
+        "Illumination normalization requires integrated live verification.",
+        "Physical puzzle replacement requires live validation.",
+        "Correct-reading distance and tilt limits remain to be measured.",
+        "Final five-state runtime integration remains pending.",
+        "Final live camera FPS remains pending.",
+        "T5 AR rendering is outside the T4 scope."
+    ],
+    "next_stage": "4.6.3 - Integrated State Machine"
+}

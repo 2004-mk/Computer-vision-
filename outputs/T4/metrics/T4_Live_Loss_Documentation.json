@@ -1,0 +1,11 @@
+{
+  "scenario": "LOSS",
+  "status": "PASS",
+  "test_mode": "live_camera",
+  "median_fps_reported": 30.54,
+  "evidence_type": "operator_reported_historical_result",
+  "raw_live_measurements_verified": false,
+  "new_camera_test_executed": false,
+  "documented_at_utc": "2026-12-20T23:03:57.632726+00:00",
+  "note": "Operator confirmed the earlier live LOSS retest passed. Raw live JSON was not independently verified. Offline loss validation is also recorded in the original notebook."
+}

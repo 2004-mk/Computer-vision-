@@ -1,0 +1,17 @@
+id,requirement,status,evidence,remaining
+T4-R01,Optical flow and homography tracking,VALIDATED,Sections 4.2 and 4.6.1,Final integrated live verification
+T4-R02,Tracking loss and automatic recovery,VALIDATED_OFFLINE,Section H.8.1,Final integrated live recovery test
+T4-R03,Blur and motion stability gating,VALIDATED_OFFLINE,Section D and ROI correction,Integrated live motion blur test
+T4-R04,Temporal character voting,VALIDATED_OFFLINE,Sections D and H,Live temporal recognition verification
+T4-R05,Search only when stable matrix changes,VALIDATED_OFFLINE,Sections E F and H.6,Integrated live verification
+T4-R06,Detect replacement puzzle,VALIDATED_CONTROLLED,Sections E and H.8.2,Physical sheet replacement test
+T4-R07,Rotation robustness,PRELIMINARY_VALIDATED,Section 4.4.2,Correct reading at different rotations
+T4-R08,Minimum cell size with correct reading,PENDING,Section 4.4.3 tracking measurements,Measure recognition accuracy versus cell size
+T4-R09,Maximum supported tilt,PRELIMINARY_VALIDATED,Section 4.4.4,Correct-reading tilt limit
+T4-R10,Robustness to approximately 25 percent occlusion,PARTIALLY_VALIDATED,Sections 4.5.2 D and H.5,Connect automatic occlusion estimation
+T4-R11,Uneven illumination and shadow robustness,PARTIALLY_VALIDATED,Sections 4.5.3 4.5.4 and H.5,Integrated live recognition verification
+T4-R12,SEARCH LOCK READ TRACK LOST state machine,PENDING_INTEGRATION,Section 4.1 and automatic state controller,Section 4.6.3
+T4-R13,Median live FPS at least 15,PENDING_LIVE_VALIDATION,Sections G and H offline benchmarks,Section 4.6.4
+T4-R14,Static full detection rate at most 20 percent,PRELIMINARY_VALIDATED,Section 4.6.1 and H offline benchmark,Section 4.6.5
+T4-R15,Documentation and delivery,IN_PROGRESS,Notebook and exported metrics,Section 4.6.6
+T4-R16,AR visualization and overlay rendering,OUTSIDE_T4_SCOPE,Assigned to T5,T5 team integration

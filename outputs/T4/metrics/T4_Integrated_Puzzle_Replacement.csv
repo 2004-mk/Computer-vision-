@@ -1,0 +1,4 @@
+﻿confirmation,new_puzzle,session_id,status
+1,False,1,CONFIRMING_NEW_PUZZLE
+2,False,1,CONFIRMING_NEW_PUZZLE
+3,True,2,NEW_PUZZLE

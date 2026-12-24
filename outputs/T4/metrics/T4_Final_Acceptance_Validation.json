@@ -1,0 +1,327 @@
+{
+    "section": "4.6.6 C",
+    "checks": {
+        "Baseline": true,
+        "Rotation": false,
+        "Minimum Readable Cell": true,
+        "Simulated Tilt": true,
+        "Puzzle Replacement": false,
+        "Masked Occlusion": true,
+        "Loss and Recovery": true,
+        "Live FPS": false
+    },
+    "passed": 5,
+    "total": 8,
+    "automated_checks_passed": false,
+    "final_acceptance_verified": false,
+    "minimum_readable_cell_pixels": 26.245912551879883,
+    "maximum_simulated_tilt_degrees": 60,
+    "maximum_physical_tilt_degrees": null,
+    "median_live_fps": 30.52810570862496,
+    "required_accuracy": 0.95,
+    "limitations": [
+        "Synthetic tilt is not calibrated physical tilt",
+        "Synthetic replacement is not physical paper replacement",
+        "Explicit occlusion masks do not prove automatic detection",
+        "Synthetic distance does not prove live optical resolution"
+    ],
+    "results": [
+        {
+            "test": "Fresh baseline reading",
+            "passed": true,
+            "direct_accuracy": 1.0,
+            "aligned_accuracy": 1.0,
+            "alignment_degrees": 0,
+            "cell_size": 52.83354568481445,
+            "accepted_readings": 7
+        },
+        {
+            "test": "Fresh rotation 0 degrees",
+            "passed": true,
+            "direct_accuracy": 0.99,
+            "aligned_accuracy": 0.99,
+            "alignment_degrees": 0,
+            "cell_size": 44.84257125854492,
+            "accepted_readings": 7
+        },
+        {
+            "test": "Fresh rotation 30 degrees",
+            "passed": false,
+            "aligned_accuracy": 0.0,
+            "accepted_readings": 0,
+            "submitted_readings": 0,
+            "geometry_rate": 0.0,
+            "last_state": "SEARCH"
+        },
+        {
+            "test": "Fresh rotation 60 degrees",
+            "passed": false,
+            "aligned_accuracy": 0.0,
+            "accepted_readings": 0,
+            "submitted_readings": 0,
+            "geometry_rate": 0.0,
+            "last_state": "SEARCH"
+        },
+        {
+            "test": "Fresh rotation 90 degrees",
+            "passed": true,
+            "direct_accuracy": 0.02,
+            "aligned_accuracy": 0.99,
+            "alignment_degrees": 270,
+            "cell_size": 44.8522834777832,
+            "accepted_readings": 7
+        },
+        {
+            "test": "Fresh rotation 120 degrees",
+            "passed": false,
+            "aligned_accuracy": 0.0,
+            "accepted_readings": 0,
+            "submitted_readings": 0,
+            "geometry_rate": 0.0,
+            "last_state": "SEARCH"
+        },
+        {
+            "test": "Fresh rotation 150 degrees",
+            "passed": false,
+            "aligned_accuracy": 0.0,
+            "accepted_readings": 0,
+            "submitted_readings": 0,
+            "geometry_rate": 0.0,
+            "last_state": "SEARCH"
+        },
+        {
+            "test": "Fresh rotation 180 degrees",
+            "passed": true,
+            "direct_accuracy": 0.04,
+            "aligned_accuracy": 0.99,
+            "alignment_degrees": 180,
+            "cell_size": 44.848304748535156,
+            "accepted_readings": 7
+        },
+        {
+            "test": "Gradual rotation 30 degrees",
+            "passed": true,
+            "tracking_rate": 1.0,
+            "direct_accuracy": 0.99,
+            "aligned_accuracy": 0.99,
+            "alignment_degrees": 0,
+            "cell_size": 44.77159881591797,
+            "accepted_readings": 7
+        },
+        {
+            "test": "Gradual rotation 60 degrees",
+            "passed": true,
+            "tracking_rate": 1.0,
+            "direct_accuracy": 1.0,
+            "aligned_accuracy": 1.0,
+            "alignment_degrees": 0,
+            "cell_size": 44.77200698852539,
+            "accepted_readings": 7
+        },
+        {
+            "test": "Gradual rotation 90 degrees",
+            "passed": true,
+            "tracking_rate": 1.0,
+            "direct_accuracy": 0.99,
+            "aligned_accuracy": 0.99,
+            "alignment_degrees": 0,
+            "cell_size": 44.79473876953125,
+            "accepted_readings": 7
+        },
+        {
+            "test": "Gradual rotation 120 degrees",
+            "passed": true,
+            "tracking_rate": 1.0,
+            "direct_accuracy": 1.0,
+            "aligned_accuracy": 1.0,
+            "alignment_degrees": 0,
+            "cell_size": 44.85834884643555,
+            "accepted_readings": 7
+        },
+        {
+            "test": "Gradual rotation 150 degrees",
+            "passed": true,
+            "tracking_rate": 1.0,
+            "direct_accuracy": 0.99,
+            "aligned_accuracy": 0.99,
+            "alignment_degrees": 0,
+            "cell_size": 44.970237731933594,
+            "accepted_readings": 7
+        },
+        {
+            "test": "Gradual rotation 180 degrees",
+            "passed": true,
+            "tracking_rate": 1.0,
+            "direct_accuracy": 0.99,
+            "aligned_accuracy": 0.99,
+            "alignment_degrees": 0,
+            "cell_size": 45.09205627441406,
+            "accepted_readings": 7
+        },
+        {
+            "test": "Distance scale 1.0",
+            "passed": true,
+            "direct_accuracy": 1.0,
+            "aligned_accuracy": 1.0,
+            "alignment_degrees": 0,
+            "cell_size": 52.83354568481445,
+            "accepted_readings": 7
+        },
+        {
+            "test": "Distance scale 0.75",
+            "passed": true,
+            "direct_accuracy": 0.99,
+            "aligned_accuracy": 0.99,
+            "alignment_degrees": 0,
+            "cell_size": 39.50550842285156,
+            "accepted_readings": 7
+        },
+        {
+            "test": "Distance scale 0.5",
+            "passed": true,
+            "direct_accuracy": 0.99,
+            "aligned_accuracy": 0.99,
+            "alignment_degrees": 0,
+            "cell_size": 26.245912551879883,
+            "accepted_readings": 7
+        },
+        {
+            "test": "Distance scale 0.35",
+            "passed": false,
+            "aligned_accuracy": 0.96,
+            "accepted_readings": 57,
+            "submitted_readings": 58,
+            "geometry_rate": 1.0,
+            "last_state": "TRACK"
+        },
+        {
+            "test": "Distance scale 0.25",
+            "passed": false,
+            "aligned_accuracy": 0.91,
+            "accepted_readings": 59,
+            "submitted_readings": 60,
+            "geometry_rate": 1.0,
+            "last_state": "TRACK"
+        },
+        {
+            "test": "Simulated tilt 0 degrees",
+            "passed": true,
+            "direct_accuracy": 1.0,
+            "aligned_accuracy": 1.0,
+            "alignment_degrees": 0,
+            "cell_size": 52.83354568481445,
+            "accepted_readings": 7
+        },
+        {
+            "test": "Simulated tilt 15 degrees",
+            "passed": true,
+            "direct_accuracy": 0.99,
+            "aligned_accuracy": 0.99,
+            "alignment_degrees": 0,
+            "cell_size": 51.0278205871582,
+            "accepted_readings": 7
+        },
+        {
+            "test": "Simulated tilt 30 degrees",
+            "passed": true,
+            "direct_accuracy": 0.99,
+            "aligned_accuracy": 0.99,
+            "alignment_degrees": 0,
+            "cell_size": 45.734310150146484,
+            "accepted_readings": 7
+        },
+        {
+            "test": "Simulated tilt 45 degrees",
+            "passed": true,
+            "direct_accuracy": 0.99,
+            "aligned_accuracy": 0.99,
+            "alignment_degrees": 0,
+            "cell_size": 37.30128860473633,
+            "accepted_readings": 7
+        },
+        {
+            "test": "Simulated tilt 60 degrees",
+            "passed": true,
+            "direct_accuracy": 0.99,
+            "aligned_accuracy": 0.99,
+            "alignment_degrees": 0,
+            "cell_size": 26.333736419677734,
+            "accepted_readings": 7
+        },
+        {
+            "test": "Simulated tilt 75 degrees",
+            "passed": false,
+            "aligned_accuracy": 0.91,
+            "accepted_readings": 63,
+            "submitted_readings": 64,
+            "geometry_rate": 1.0,
+            "last_state": "TRACK"
+        },
+        {
+            "test": "Independent replacement reading",
+            "passed": false,
+            "aligned_accuracy": 0.0,
+            "accepted_readings": 0,
+            "submitted_readings": 0,
+            "geometry_rate": 0.0,
+            "last_state": "SEARCH"
+        },
+        {
+            "test": "Puzzle replacement and session change",
+            "passed": false,
+            "matrix_difference": 0.97,
+            "session_changed": true,
+            "direct_accuracy": 1.0,
+            "aligned_accuracy": 1.0,
+            "alignment_degrees": 0,
+            "cell_size": 53.200191497802734,
+            "accepted_readings": 16
+        },
+        {
+            "test": "Integrated occlusion 10%",
+            "passed": true,
+            "geometry_rate": 1.0,
+            "tracking_rate": 1.0,
+            "measured_ratio": 0.10000000149011612,
+            "unsafe_outputs": 0,
+            "recovered": true
+        },
+        {
+            "test": "Integrated occlusion 20%",
+            "passed": true,
+            "geometry_rate": 1.0,
+            "tracking_rate": 1.0,
+            "measured_ratio": 0.20000000298023224,
+            "unsafe_outputs": 0,
+            "recovered": true
+        },
+        {
+            "test": "Integrated occlusion 25%",
+            "passed": true,
+            "geometry_rate": 1.0,
+            "tracking_rate": 1.0,
+            "measured_ratio": 0.25,
+            "unsafe_outputs": 0,
+            "recovered": true
+        },
+        {
+            "test": "Loss, recovery and stale solution protection",
+            "passed": true,
+            "lost_state_seen": true,
+            "stale_outputs": 0,
+            "recovered": true,
+            "recovery_seconds": 1.399,
+            "new_session": true
+        },
+        {
+            "test": "Live camera performance",
+            "passed": false,
+            "median_live_fps": 30.528,
+            "full_detection_rate": 0.2017738359201774,
+            "solution_availability": 0.0,
+            "resolution_valid": true,
+            "frames": 451,
+            "aborted": false
+        }
+    ]
+}

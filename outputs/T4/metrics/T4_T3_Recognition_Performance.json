@@ -1,0 +1,136 @@
+{
+    "project": "Real-Time AR Word Search Solver",
+    "task": "T4 - Tracking and Robustness",
+    "stage": "4.6.2 - C.8 Recognition Performance Evaluation",
+    "required_fps": 15.0,
+    "frame_budget_ms": 66.66666666666667,
+    "tracking_median_ms": 26.62429999327287,
+    "recognition_benchmark": [
+        {
+            "grid_size": 8,
+            "total_cells": 64,
+            "iterations": 30,
+            "mean_ms": 46.89201666527273,
+            "median_ms": 46.865550000802614,
+            "p95_ms": 51.12292499834439,
+            "min_ms": 40.68679999909364,
+            "max_ms": 52.08029999630526,
+            "mean_cell_ms": 0.7326877603948864,
+            "recognition_fps": 21.33763500018402,
+            "within_frame_budget": true
+        },
+        {
+            "grid_size": 10,
+            "total_cells": 100,
+            "iterations": 30,
+            "mean_ms": 70.30368666698148,
+            "median_ms": 70.30010000016773,
+            "p95_ms": 77.54109499801415,
+            "min_ms": 62.32379999710247,
+            "max_ms": 78.80440000735689,
+            "mean_cell_ms": 0.7030368666698148,
+            "recognition_fps": 14.224730832496883,
+            "within_frame_budget": false
+        },
+        {
+            "grid_size": 12,
+            "total_cells": 144,
+            "iterations": 30,
+            "mean_ms": 102.0198933314532,
+            "median_ms": 102.43039999477332,
+            "p95_ms": 109.50878000003286,
+            "min_ms": 86.62149999872781,
+            "max_ms": 110.56669999379665,
+            "mean_cell_ms": 0.708471481468425,
+            "recognition_fps": 9.762726691011913,
+            "within_frame_budget": false
+        },
+        {
+            "grid_size": 16,
+            "total_cells": 256,
+            "iterations": 30,
+            "mean_ms": 186.11473666678648,
+            "median_ms": 185.02140000055078,
+            "p95_ms": 198.21777999750338,
+            "min_ms": 166.23620000609662,
+            "max_ms": 237.92409998713993,
+            "mean_cell_ms": 0.7270106901046347,
+            "recognition_fps": 5.404780203787363,
+            "within_frame_budget": false
+        }
+    ],
+    "reading_pipeline_benchmark": [
+        {
+            "illumination_normalization": false,
+            "iterations": 30,
+            "median_extraction_ms": 3.874999994877726,
+            "median_recognition_ms": 75.38505000411533,
+            "median_total_ms": 79.71309999993537,
+            "p95_total_ms": 115.46963499858973,
+            "reading_throughput": 12.544989468491513,
+            "mean_character_accuracy": 0.9899999999999997
+        },
+        {
+            "illumination_normalization": true,
+            "iterations": 30,
+            "median_extraction_ms": 10.35010000487091,
+            "median_recognition_ms": 76.86735000606859,
+            "median_total_ms": 86.21495000261348,
+            "p95_total_ms": 156.17850499838823,
+            "reading_throughput": 11.598916428875578,
+            "mean_character_accuracy": 0.9899999999999997
+        }
+    ],
+    "scheduling_analysis": [
+        {
+            "grid_size": 8,
+            "recognition_ms": 46.865550000802614,
+            "estimated_combined_ms": 73.48984999407548,
+            "estimated_synchronous_fps": 13.607321284240161,
+            "estimated_read_interval_frames": 2,
+            "estimated_readings_per_second": 7.5
+        },
+        {
+            "grid_size": 10,
+            "recognition_ms": 70.30010000016773,
+            "estimated_combined_ms": 96.9243999934406,
+            "estimated_synchronous_fps": 10.317319478559325,
+            "estimated_read_interval_frames": 2,
+            "estimated_readings_per_second": 7.5
+        },
+        {
+            "grid_size": 12,
+            "recognition_ms": 102.43039999477332,
+            "estimated_combined_ms": 129.0546999880462,
+            "estimated_synchronous_fps": 7.748652316363727,
+            "estimated_read_interval_frames": 3,
+            "estimated_readings_per_second": 5.0
+        },
+        {
+            "grid_size": 16,
+            "recognition_ms": 185.02140000055078,
+            "estimated_combined_ms": 211.64569999382365,
+            "estimated_synchronous_fps": 4.724877472252838,
+            "estimated_read_interval_frames": 5,
+            "estimated_readings_per_second": 3.0
+        }
+    ],
+    "validation_tests": {
+        "All Grid Sizes Evaluated": true,
+        "Correct Grid Sizes": true,
+        "Correct Iteration Counts": true,
+        "Valid Recognition Latencies": true,
+        "Valid P95 Latencies": true,
+        "Both Lighting Modes Evaluated": true,
+        "Valid Pipeline Accuracy": true,
+        "Scheduling Analysis Completed": true,
+        "Benchmark Chart Saved": true
+    },
+    "limitations": [
+        "Benchmark grids reuse reference cell images.",
+        "Orientation detection excluded from recognition benchmark.",
+        "Scheduling values are theoretical estimates.",
+        "End-to-end live FPS has not yet been measured."
+    ],
+    "all_tests_passed": true
+}

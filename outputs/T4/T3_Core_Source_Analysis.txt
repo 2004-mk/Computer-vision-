@@ -1,0 +1,895 @@
+T3 ORIGINAL CORE SOURCE CODE
+================================================================================
+
+MODULE: recognition.py
+PATH: src\T3\recognition.py
+================================================================================
+"""Isolate cell glyphs and rank letters against the T3 template bank."""
+
+from dataclasses import dataclass
+from string import ascii_uppercase
+
+import cv2
+import numpy as np
+
+from .templates import TEMPLATE_SIZE, normalize_glyph
+
+
+@dataclass(frozen=True)
+class Candidate:
+    letter: str
+    score: float
+
+
+def isolate_letter(cell: np.ndarray, threshold: str = "otsu") -> np.ndarray | None:
+    """Extract the largest central component from a grayscale cell."""
+    if threshold == "clahe_otsu":
+        cell = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(4, 4)).apply(cell)
+    if threshold == "adaptive":
+        block_size = min(25, min(cell.shape))
+        if block_size % 2 == 0:
+            block_size -= 1
+        block_size = max(3, block_size)
+        ink = cv2.adaptiveThreshold(
+            cell, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV, block_size, 7,
+        )
+    else:
+        _, ink = cv2.threshold(cell, 0, 255, cv2.THRESH_BINARY_INV | cv2.THRESH_OTSU)
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(ink, connectivity=8)
+    height, width = cell.shape
+    best_label = None
+    best_area = 0
+    for label in range(1, count):
+        x, y, w, h, area = stats[label]
+        center_x, center_y = x + w / 2, y + h / 2
+        centered_x = width / 4 <= center_x <= 3 * width / 4
+        centered_y = height / 4 <= center_y <= 3 * height / 4
+        if not (centered_x and centered_y):
+            continue
+        if w >= width - 1 or h >= height - 1:
+            continue
+        if area > best_area:
+            best_area = area
+            best_label = label
+    if best_label is None:
+        return None
+    return (labels == best_label).astype(np.uint8) * 255
+
+
+def lower_stroke_fraction(ink: np.ndarray) -> float:
+    """Fraction of rows in the lower third that cross two or more ink strokes."""
+    _, y, _, height = cv2.boundingRect(ink.astype(np.uint8))
+    lower = ink[y + (2 * height) // 3:y + height]
+    previous = np.pad(lower[:, :-1], ((0, 0), (1, 0)))
+    return float(np.mean(np.count_nonzero(lower & ~previous, axis=1) >= 2))
+
+
+def _distance_to_ink(ink: np.ndarray) -> np.ndarray:
+    return cv2.distanceTransform((~ink).astype(np.uint8), cv2.DIST_L2, cv2.DIST_MASK_PRECISE)
+
+
+class LetterReader:
+    """Reuse a template bank and its cached features across multiple cells."""
+
+    def __init__(self, bank: np.ndarray, *, threshold: str = "otsu", method: str = "ncc"):
+        if threshold not in ("otsu", "adaptive", "clahe_otsu"):
+            raise ValueError(f"Unknown threshold: {threshold}")
+        if method not in ("ncc", "iou", "chamfer", "ncc_strokes"):
+            raise ValueError(f"Unknown matching method: {method}")
+        self.threshold = threshold
+        self.method = method
+        self.templates = bank.reshape(-1, TEMPLATE_SIZE, TEMPLATE_SIZE)
+        if method != "ncc":
+            self.template_ink = self.templates >= 128
+            self.template_areas = self.template_ink.sum(axis=(1, 2))
+        if method == "chamfer":
+            self.template_distances = np.stack([_distance_to_ink(ink) for ink in self.template_ink])
+        elif method == "ncc_strokes":
+            self.template_strokes = np.array([lower_stroke_fraction(ink) for ink in self.template_ink])
+
+    def _scores(self, glyph: np.ndarray) -> np.ndarray:
+        ink = glyph >= 128
+        if self.method == "chamfer":
+            glyph_distance = _distance_to_ink(ink)
+            forward = self.template_distances[:, ink].mean(axis=1)
+            reverse = (glyph_distance * self.template_ink).sum(axis=(1, 2)) / self.template_areas
+            mean_distance = (forward + reverse) / 2
+            return 1 / (1 + mean_distance)
+        if self.method == "iou":
+            shared = np.count_nonzero(self.template_ink & ink, axis=(1, 2))
+            return shared / (self.template_areas + ink.sum() - shared)
+        correlation = np.array([
+            cv2.matchTemplate(glyph, template, cv2.TM_CCOEFF_NORMED)[0, 0]
+            for template in self.templates
+        ])
+        if self.method == "ncc_strokes":
+            shape = 1 - np.abs(lower_stroke_fraction(ink) - self.template_strokes)
+            return 0.9 * correlation + 0.1 * shape
+        return correlation
+
+    def read(self, cell: np.ndarray) -> tuple[Candidate, ...]:
+        """Return up to three distinct letters ranked by the chosen method."""
+        foreground = isolate_letter(cell, self.threshold)
+        if foreground is None:
+            return ()
+        glyph = normalize_glyph(foreground)
+        if not (glyph >= 128).any():
+            return ()
+        scores = self._scores(glyph).reshape(-1, len(ascii_uppercase)).max(axis=0)
+        ranked = np.argsort(-scores, kind="stable")[:3]
+        return tuple(
+            Candidate(ascii_uppercase[index], float(scores[index]))
+            for index in ranked
+        )
+
+
+def read_cell(cell: np.ndarray, bank: np.ndarray) -> tuple[Candidate, ...]:
+    """Read with the original Otsu and normalized-correlation baseline."""
+    return LetterReader(bank).read(cell)
+
+
+================================================================================
+
+MODULE: templates.py
+PATH: src\T3\templates.py
+================================================================================
+"""Render and store the four-font bank used by T3 template matching."""
+
+import argparse
+from pathlib import Path
+from string import ascii_uppercase
+
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+
+FONT_FILES = {
+    "Liberation Sans Bold": "LiberationSans-Bold.ttf",
+    "Lato Regular": "Lato-Regular.ttf",
+    "DejaVu Sans Mono": "DejaVuSansMono.ttf",
+    "Noto Serif Regular": "NotoSerif-Regular.ttf",
+}
+TEMPLATE_SIZE = 32
+GLYPH_MARGIN = 3
+BANK_FILENAME = "letter_templates.npz"
+
+
+def normalize_glyph(foreground: np.ndarray) -> np.ndarray:
+    """Center a light-on-dark glyph and resize it without stretching it."""
+    x, y, width, height = cv2.boundingRect(foreground)
+    if width == 0 or height == 0:
+        raise ValueError("Cannot normalize an empty glyph")
+
+    inner_size = TEMPLATE_SIZE - 2 * GLYPH_MARGIN
+    scale = inner_size / max(width, height)
+    resized_width = max(1, round(width * scale))
+    resized_height = max(1, round(height * scale))
+    crop = foreground[y:y + height, x:x + width]
+    method = cv2.INTER_AREA if scale < 1 else cv2.INTER_LINEAR
+    glyph = cv2.resize(crop, (resized_width, resized_height), interpolation=method)
+
+    canvas = np.zeros((TEMPLATE_SIZE, TEMPLATE_SIZE), dtype=np.uint8)
+    left = (TEMPLATE_SIZE - resized_width) // 2
+    top = (TEMPLATE_SIZE - resized_height) // 2
+    canvas[top:top + resized_height, left:left + resized_width] = glyph
+    return canvas
+
+
+def render_letter(font: ImageFont.FreeTypeFont, letter: str) -> np.ndarray:
+    left, top, right, bottom = font.getbbox(letter)
+    canvas = Image.new("L", (right - left + 4, bottom - top + 4))
+    ImageDraw.Draw(canvas).text((2 - left, 2 - top), letter, font=font, fill=255)
+    _, foreground = cv2.threshold(np.asarray(canvas), 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)
+    return normalize_glyph(foreground)
+
+
+def build_template_bank(font_dir: Path) -> np.ndarray:
+    bank = []
+    for filename in FONT_FILES.values():
+        font = ImageFont.truetype(str(font_dir / filename), size=128)
+        bank.append([render_letter(font, letter) for letter in ascii_uppercase])
+    return np.asarray(bank, dtype=np.uint8)
+
+
+def load_template_bank(path: str | Path) -> np.ndarray:
+    with np.load(path, allow_pickle=False) as archive:
+        letters = archive["letters"].tolist()
+        font_names = archive["font_names"].tolist()
+        images = archive["images"]
+    expected_shape = (len(FONT_FILES), len(ascii_uppercase), TEMPLATE_SIZE, TEMPLATE_SIZE)
+    if letters != list(ascii_uppercase) or font_names != list(FONT_FILES):
+        raise ValueError("Template bank labels or font names do not match the T3 configuration")
+    if images.shape != expected_shape or images.dtype != np.uint8:
+        raise ValueError(f"Expected a uint8 bank with shape {expected_shape}")
+    return images
+
+
+def save_contact_sheet(bank: np.ndarray, output: Path, font_dir: Path) -> None:
+    tile = 43
+    label_width = 182
+    header = 62
+    width = label_width + len(ascii_uppercase) * tile + 12
+    height = header + len(FONT_FILES) * tile + 12
+    sheet = Image.new("L", (width, height), 255)
+    draw = ImageDraw.Draw(sheet)
+    font = ImageFont.truetype(str(font_dir / FONT_FILES["Liberation Sans Bold"]), size=14)
+    title = ImageFont.truetype(str(font_dir / FONT_FILES["Liberation Sans Bold"]), size=21)
+    draw.text((10, 7), "T3 letter templates", fill=0, font=title)
+    for col, letter in enumerate(ascii_uppercase):
+        left = label_width + col * tile
+        draw.text((left + 17, 38), letter, fill=0, font=font)
+    for row, family in enumerate(FONT_FILES):
+        top = header + row * tile
+        draw.text((10, top + 12), family, fill=0, font=font)
+        for col, glyph in enumerate(bank[row]):
+            left = label_width + col * tile + 5
+            draw.rectangle((left - 1, top - 1, left + TEMPLATE_SIZE, top + TEMPLATE_SIZE), outline=217)
+            sheet.paste(Image.fromarray(255 - glyph), (left, top))
+    sheet.save(output)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--font-dir", type=Path, default=Path("data/T3/fonts"))
+    parser.add_argument("--output-dir", type=Path, default=Path("data/T3/templates"))
+    args = parser.parse_args()
+    bank = build_template_bank(args.font_dir)
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(
+        args.output_dir / BANK_FILENAME,
+        images=bank,
+        letters=np.asarray(list(ascii_uppercase)),
+        font_names=np.asarray(list(FONT_FILES)),
+    )
+    save_contact_sheet(bank, args.output_dir / "contact_sheet.png", args.font_dir)
+
+
+if __name__ == "__main__":
+    main()
+
+
+================================================================================
+
+MODULE: orientation.py
+PATH: src\T3\orientation.py
+================================================================================
+"""Determine the upright quarter-turn correction for a rectified cell grid."""
+
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass
+
+import cv2
+import numpy as np
+
+from .recognition import Candidate
+from .word_search import Neighbors, WordResult, search_exact
+
+
+CellCandidates = tuple[Candidate, ...]
+CandidateGrid = tuple[tuple[CellCandidates, ...], ...]
+
+
+@dataclass(frozen=True)
+class OrientationTrial:
+    correction_degrees_ccw: int
+    candidates: CandidateGrid
+    words: tuple[WordResult, ...]
+
+    @property
+    def exact_word_count(self) -> int:
+        return sum(result.found for result in self.words)
+
+
+@dataclass(frozen=True)
+class OrientationResult:
+    trials: tuple[OrientationTrial, ...]
+    winner: OrientationTrial | None
+
+
+def rotate_cell_grid(cells: np.ndarray, turns_ccw: int) -> np.ndarray:
+    """Rotate the grid layout and the pixels of each cell by quarter turns."""
+    rotated = np.rot90(cells, turns_ccw, axes=(0, 1))
+    return np.rot90(rotated, turns_ccw, axes=(2, 3))
+
+
+def _grayscale_grid(cells: np.ndarray) -> np.ndarray:
+    if cells.ndim not in (4, 5) or cells.dtype != np.uint8 or not cells.size:
+        raise ValueError("Expected a non-empty uint8 grid of grayscale, BGR or BGRA cells")
+    if cells.ndim == 4:
+        return cells
+
+    rows, cols, height, width, channels = cells.shape
+    color_codes = {3: cv2.COLOR_BGR2GRAY, 4: cv2.COLOR_BGRA2GRAY}
+    if channels not in color_codes:
+        raise ValueError("Expected BGR or BGRA channels in the cell grid")
+    strip = np.ascontiguousarray(cells).reshape(rows * cols * height, width, channels)
+    grayscale = cv2.cvtColor(strip, color_codes[channels])
+    return grayscale.reshape(rows, cols, height, width)
+
+
+def detect_orientation(
+    cell_images: np.ndarray,
+    words: Iterable[str],
+    neighbors: Neighbors,
+    read_cell: Callable[[np.ndarray], CellCandidates],
+) -> OrientationResult:
+    """Rank the four corrections by distinct exact words.
+
+    Trial candidates and word paths use the received grid's coordinates.
+    A tied positive count or zero exact words leaves the winner unresolved.
+    """
+    cells = _grayscale_grid(cell_images)
+    rows, cols = cells.shape[:2]
+    input_indices = np.arange(rows * cols).reshape(rows, cols)
+    queries = (words,) if isinstance(words, str) else tuple(words)
+    trials = []
+    for turns in range(4):
+        rotated = rotate_cell_grid(cells, turns)
+        rotated_indices = np.rot90(input_indices, turns).ravel()
+        rotated_cells = rotated.reshape(-1, *rotated.shape[2:])
+        ranks_in_input_order: list[CellCandidates] = [()] * (rows * cols)
+        for index, cell in zip(rotated_indices, rotated_cells, strict=True):
+            ranks_in_input_order[index] = read_cell(np.ascontiguousarray(cell))
+
+        # Restore the input order before searching. Rotating a grid keeps
+        # all eight straight-line directions, so the input graph is valid.
+        candidates = tuple(
+            tuple(ranks_in_input_order[start:start + cols])
+            for start in range(0, rows * cols, cols)
+        )
+        letters = tuple(tuple(top[0].letter if top else None for top in row) for row in candidates)
+        found = search_exact(letters, queries, neighbors)
+        trials.append(OrientationTrial(turns * 90, candidates, found))
+
+    best_count = max(trial.exact_word_count for trial in trials)
+    best = [trial for trial in trials if trial.exact_word_count == best_count]
+    winner = best[0] if best_count and len(best) == 1 else None
+    return OrientationResult(tuple(trials), winner)
+
+
+================================================================================
+
+MODULE: pipeline.py
+PATH: src\T3\pipeline.py
+================================================================================
+"""T3 entry point for rectified crops and the neighbor map supplied by T2."""
+
+from collections.abc import Callable
+from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+
+from .fixtures import load_neighbor_map
+from .orientation import CellCandidates, OrientationResult, detect_orientation
+from .recognition import LetterReader
+from .templates import BANK_FILENAME, load_template_bank
+from .tolerant_search import SearchResult, search_tolerant
+from .word_search import Neighbors, load_words
+
+
+@dataclass(frozen=True)
+class GridSolution:
+    orientation: OrientationResult
+    words: tuple[SearchResult, ...] | None
+
+    @property
+    def correction_degrees_ccw(self) -> int | None:
+        winner = self.orientation.winner
+        return winner.correction_degrees_ccw if winner else None
+
+
+@lru_cache(maxsize=1)
+def _default_reader() -> LetterReader:
+    bank_path = Path(__file__).resolve().parents[2] / "data" / "T3" / "templates" / BANK_FILENAME
+    return LetterReader(load_template_bank(bank_path), method="chamfer")
+
+
+def solve_grid(
+    rows: int,
+    cols: int,
+    cell_images: np.ndarray,
+    words_path: str | Path,
+    neighbors: Neighbors | str | Path,
+    *,
+    read_cell: Callable[[np.ndarray], CellCandidates] | None = None,
+) -> GridSolution:
+    """Solve T3 with the fixed Otsu/Chamfer and tolerant-search settings.
+
+    Word paths use zero-based input-grid coordinates. If orientation cannot
+    be resolved from exact words, the result contains the four trials and
+    no final word decisions.
+    """
+    images = np.asarray(cell_images)
+    if images.shape[:2] != (rows, cols) or rows <= 0 or cols <= 0:
+        raise ValueError(f"Cell images do not match the stated grid size {rows} × {cols}")
+    if isinstance(neighbors, (str, Path)):
+        map_rows, map_cols, neighbors = load_neighbor_map(neighbors)
+        if (map_rows, map_cols) != (rows, cols):
+            raise ValueError("The neighbor file dimensions do not match the cell grid")
+    words = load_words(words_path)
+    reader = read_cell if read_cell is not None else _default_reader().read
+    orientation = detect_orientation(images, words, neighbors, reader)
+    winner = orientation.winner
+    result = search_tolerant(winner.candidates, words, neighbors) if winner else None
+    return GridSolution(orientation, result)
+
+
+================================================================================
+
+MODULE: t2_bridge.py
+PATH: src\T3\t2_bridge.py
+================================================================================
+"""Build T3 input from a T2 perspective export and its corresponding image."""
+
+import argparse
+import json
+from dataclasses import asdict, dataclass
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+from .fixtures import NeighborMap, build_neighbor_map
+from .pipeline import solve_grid
+
+
+@dataclass(frozen=True)
+class T2Grid:
+    rows: int
+    cols: int
+    cell_images: np.ndarray
+    neighbors: NeighborMap
+
+
+def _pixel_edges(values: np.ndarray, count: int, limit: int, axis: str) -> np.ndarray:
+    if values.shape != (count + 1,) or not np.isfinite(values).all():
+        raise ValueError(f"T2 needs {count + 1} finite {axis} boundaries")
+    bounds = np.rint(values).astype(int)
+    if bounds[0] < 0 or bounds[-1] > limit or np.any(np.diff(bounds) <= 0):
+        raise ValueError(f"T2 {axis} boundaries must define non-empty cells inside the warp")
+    return bounds
+
+
+def prepare_t2_grid(
+    image: np.ndarray,
+    geometry_path: str | Path,
+    *,
+    already_warped: bool = False,
+) -> T2Grid:
+    """Crop 48 × 48 grayscale cells using T2's saved, possibly uneven boundaries."""
+    with np.load(geometry_path, allow_pickle=False) as export:
+        rows, cols = int(export["grid_rows"]), int(export["grid_columns"])
+        width, height = int(export["warp_width"]), int(export["warp_height"])
+        if min(rows, cols, width, height) <= 0:
+            raise ValueError("T2 grid and warp dimensions must be positive")
+        y = _pixel_edges(export["row_boundaries"], rows, height, "row")
+        x = _pixel_edges(export["column_boundaries"], cols, width, "column")
+        homography = export["homography_matrix"] if not already_warped else None
+
+    if image.ndim == 3 and image.shape[2] == 3:
+        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    elif image.ndim == 2:
+        gray = image
+    else:
+        raise ValueError("Expected a grayscale or BGR frame")
+    if gray.dtype != np.uint8 or not gray.size:
+        raise ValueError("Expected a non-empty uint8 frame")
+
+    if already_warped:
+        if gray.shape != (height, width):
+            raise ValueError(f"Warped image must have shape {(height, width)}")
+        warped = gray
+    else:
+        if homography.shape != (3, 3) or not np.isfinite(homography).all():
+            raise ValueError("T2 homography must be a finite 3 × 3 matrix")
+        warped = cv2.warpPerspective(gray, homography, (width, height))
+
+    cells = np.empty((rows, cols, 48, 48), dtype=np.uint8)
+    for row in range(rows):
+        for col in range(cols):
+            crop = warped[y[row]:y[row + 1], x[col]:x[col + 1]]
+            method = cv2.INTER_AREA if min(crop.shape) >= 48 else cv2.INTER_CUBIC
+            cells[row, col] = cv2.resize(crop, (48, 48), interpolation=method)
+    return T2Grid(rows, cols, cells, build_neighbor_map(rows, cols))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--frame", type=Path, help="Original source frame used by T2")
+    source.add_argument("--warped", type=Path, help="Unannotated warped_color.png from the same T2 export")
+    parser.add_argument("--geometry", type=Path, required=True)
+    parser.add_argument("--words", type=Path, required=True)
+    args = parser.parse_args()
+
+    path = args.frame or args.warped
+    image = cv2.imdecode(np.frombuffer(path.read_bytes(), np.uint8), cv2.IMREAD_COLOR)
+    if image is None:
+        parser.error(f"Could not decode {path}")
+    grid = prepare_t2_grid(image, args.geometry, already_warped=args.warped is not None)
+    solution = solve_grid(grid.rows, grid.cols, grid.cell_images, args.words, grid.neighbors)
+    print(json.dumps({
+        "cell_images_shape": grid.cell_images.shape,
+        "correction_degrees_ccw": solution.correction_degrees_ccw,
+        "exact_word_counts": {
+            trial.correction_degrees_ccw: trial.exact_word_count for trial in solution.orientation.trials
+        },
+        "words": None if solution.words is None else [asdict(word) for word in solution.words],
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()
+
+
+================================================================================
+
+MODULE: word_search.py
+PATH: src\T3\word_search.py
+================================================================================
+"""Exact straight-line word search over a grid and its neighbor map."""
+
+from collections import defaultdict
+from collections.abc import Collection, Iterable, Iterator, Mapping, Sequence
+from dataclasses import dataclass
+from pathlib import Path
+
+from .fixtures import DIRECTIONS, Cell
+
+
+LetterGrid = Sequence[Sequence[str | None]]
+Neighbors = Mapping[Cell, Sequence[Cell]]
+LetterOptions = Sequence[Sequence[Collection[str]]]
+
+
+@dataclass(frozen=True)
+class WordMatch:
+    start: Cell
+    direction: tuple[int, int]
+    cells: tuple[Cell, ...]
+
+
+@dataclass(frozen=True)
+class WordResult:
+    word: str
+    matches: tuple[WordMatch, ...]
+
+    @property
+    def found(self) -> bool:
+        return bool(self.matches)
+
+
+def _normalize_words(words: Iterable[str]) -> tuple[str, ...]:
+    if isinstance(words, str):
+        words = (words,)
+    unique = {}
+    for raw in words:
+        word = raw.strip()
+        if not word:
+            continue
+        if not word.isascii() or not word.isalpha():
+            raise ValueError(f"Expected an English word using A–Z, got {raw!r}")
+        unique[word.upper()] = None
+    return tuple(unique)
+
+
+def load_words(path: str | Path) -> tuple[str, ...]:
+    """Read one word per line, preserving the first occurrence of each word."""
+    return _normalize_words(Path(path).read_text(encoding="utf-8-sig").splitlines())
+
+
+def _normalize_grid(grid: LetterGrid) -> tuple[tuple[str, ...], ...]:
+    cols = len(grid[0]) if len(grid) else 0
+    rows = []
+    for row in grid:
+        if len(row) != cols:
+            raise ValueError("The letter grid must be rectangular")
+        letters = []
+        for cell in row:
+            letter = None if cell is None else cell.strip()
+            if letter and (len(letter) != 1 or not letter.isascii() or not letter.isalpha()):
+                raise ValueError(f"Expected one English letter or an unread cell, got {cell!r}")
+            letters.append(letter.upper() if letter else "")
+        rows.append(tuple(letters))
+    return tuple(rows)
+
+
+def _match_path(
+    grid: LetterOptions,
+    word: str,
+    start: Cell,
+    step: tuple[int, int],
+    neighbors: Neighbors,
+) -> tuple[Cell, ...]:
+    row, col = start
+    dr, dc = step
+    last_row = row + dr * (len(word) - 1)
+    last_col = col + dc * (len(word) - 1)
+    if not (0 <= last_row < len(grid) and 0 <= last_col < len(grid[0])):
+        return ()
+
+    path = [start]
+    for expected in word[1:]:
+        row += dr
+        col += dc
+        target = (row, col)
+        if expected not in grid[row][col] or target not in neighbors.get(path[-1], ()):
+            return ()
+        path.append(target)
+    return tuple(path)
+
+
+def _distinct_matches(
+    grid: LetterOptions, word: str, starts: Iterable[Cell], neighbors: Neighbors,
+) -> Iterator[WordMatch]:
+    seen = set()
+    steps = DIRECTIONS if len(word) > 1 else ((0, 0),)
+    for start in starts:
+        for step in steps:
+            path = _match_path(grid, word, start, step, neighbors)
+            if not path:
+                continue
+            segment = min(path, path[::-1])
+            if segment not in seen:
+                seen.add(segment)
+                yield WordMatch(start, step, path)
+
+
+def search_exact(grid: LetterGrid, words: Iterable[str], neighbors: Neighbors) -> tuple[WordResult, ...]:
+    """Return all distinct matches for each word, including empty results.
+
+    Coordinates are zero-based (row, column). Directions are fixed (dr, dc)
+    steps. A one-letter match has direction (0, 0). An unread cell is None
+    or an empty string. Reverse views of the same path count once per word.
+    """
+    letters = _normalize_grid(grid)
+    starts = defaultdict(list)
+    for row, line in enumerate(letters):
+        for col, letter in enumerate(line):
+            if letter:
+                starts[letter].append((row, col))
+
+    return tuple(
+        WordResult(word, tuple(_distinct_matches(letters, word, starts.get(word[0], ()), neighbors)))
+        for word in _normalize_words(words)
+    )
+
+
+================================================================================
+
+MODULE: tolerant_search.py
+PATH: src\T3\tolerant_search.py
+================================================================================
+"""Recover a word from low-confidence alternatives after exact search."""
+
+from collections import defaultdict
+from collections.abc import Iterable, Sequence
+from dataclasses import dataclass
+from typing import Literal
+
+from .fixtures import Cell
+from .recognition import Candidate
+from .word_search import Neighbors, WordMatch, _distinct_matches, search_exact
+
+
+CandidateRows = Sequence[Sequence[Sequence[Candidate]]]
+
+
+@dataclass(frozen=True)
+class TolerancePolicy:
+    """Thresholds for the Otsu and Chamfer candidate scores."""
+
+    max_primary_score: float = 0.76
+    min_alternative_score: float = 0.58
+    max_score_gap: float = 0.04
+    max_substitutions: int = 2
+
+    def __post_init__(self) -> None:
+        if self.max_substitutions not in (1, 2):
+            raise ValueError("Tolerant search allows one or two substitutions")
+
+
+@dataclass(frozen=True)
+class Substitution:
+    cell: Cell
+    primary: Candidate
+    replacement: Candidate
+
+
+CellOptions = dict[str, Substitution | None]
+
+
+@dataclass(frozen=True)
+class SearchResult:
+    word: str
+    status: Literal["exact", "uncertain", "not_found"]
+    matches: tuple[WordMatch, ...] = ()
+    substitutions: tuple[Substitution, ...] = ()
+
+    @property
+    def found(self) -> bool:
+        return bool(self.matches)
+
+
+def _segment(match: WordMatch) -> tuple[Cell, ...]:
+    return min(match.cells, match.cells[::-1])
+
+
+def _cell_options(cell: Cell, ranked: Sequence[Candidate], policy: TolerancePolicy) -> CellOptions:
+    if not ranked:
+        return {}
+    primary = ranked[0]
+    choices: CellOptions = {primary.letter: None}
+    if primary.score > policy.max_primary_score:
+        return choices
+
+    for alternative in ranked[1:3]:
+        gap = primary.score - alternative.score
+        if alternative.letter == primary.letter or alternative.score < policy.min_alternative_score:
+            continue
+        if 0 <= gap <= policy.max_score_gap:
+            choices[alternative.letter] = Substitution(cell, primary, alternative)
+    return choices
+
+
+def _make_options(
+    candidates: CandidateRows, policy: TolerancePolicy,
+) -> tuple[list[list[CellOptions]], dict[str, list[Cell]]]:
+    starts = defaultdict(list)
+    grid = []
+    for row, line in enumerate(candidates):
+        options_row = []
+        for col, ranked in enumerate(line):
+            choices = _cell_options((row, col), ranked, policy)
+            for letter in choices:
+                starts[letter].append((row, col))
+            options_row.append(choices)
+        grid.append(options_row)
+    return grid, starts
+
+
+def _recover_word(
+    word: str,
+    matches: Iterable[WordMatch],
+    grid: Sequence[Sequence[CellOptions]],
+    claimed: set[tuple[Cell, ...]],
+    policy: TolerancePolicy,
+) -> SearchResult:
+    recovery = None
+    for match in matches:
+        if _segment(match) in claimed:
+            continue
+        changes = []
+        for (row, col), letter in zip(match.cells, word, strict=True):
+            substitution = grid[row][col][letter]
+            if substitution is not None:
+                changes.append(substitution)
+
+        # A majority of letters must still match in the primary reading.
+        has_exact_majority = 2 * len(changes) < len(word)
+        if not has_exact_majority or not 1 <= len(changes) <= policy.max_substitutions:
+            continue
+        if recovery is not None:
+            return SearchResult(word, "not_found")
+        recovery = SearchResult(word, "uncertain", (match,), tuple(changes))
+    return recovery if recovery is not None else SearchResult(word, "not_found")
+
+
+def search_tolerant(
+    candidates: CandidateRows,
+    words: Iterable[str],
+    neighbors: Neighbors,
+    *,
+    policy: TolerancePolicy = TolerancePolicy(),
+) -> tuple[SearchResult, ...]:
+    """Keep exact results, then try one unambiguous recovery per absent word.
+
+    Most letters must still match literally. A recovery keeps the supplied
+    coordinates and includes the primary and replacement scores for review.
+    """
+    primary = [
+        [ranked[0].letter if ranked else None for ranked in row]
+        for row in candidates
+    ]
+    exact = search_exact(primary, words, neighbors)
+    claimed = {_segment(match) for result in exact for match in result.matches}
+    grid, starts = _make_options(candidates, policy)
+    results = []
+    tentative_spellings: dict[tuple[Cell, ...], set[str]] = defaultdict(set)
+    for result in exact:
+        if result.found:
+            results.append(SearchResult(result.word, "exact", result.matches))
+            continue
+
+        paths = _distinct_matches(grid, result.word, starts.get(result.word[0], ()), neighbors)
+        candidate = _recover_word(result.word, paths, grid, claimed, policy)
+        results.append(candidate)
+        if candidate.found:
+            match = candidate.matches[0]
+            segment = _segment(match)
+            spelling = candidate.word if match.cells == segment else candidate.word[::-1]
+            tentative_spellings[segment].add(spelling)
+
+    for index, result in enumerate(results):
+        if result.status == "uncertain" and len(tentative_spellings[_segment(result.matches[0])]) > 1:
+            results[index] = SearchResult(result.word, "not_found")
+    return tuple(results)
+
+
+================================================================================
+
+MODULE: fixtures.py
+PATH: src\T3\fixtures.py
+================================================================================
+"""Load stand-alone inputs for T3 experiments."""
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+
+
+Cell = tuple[int, int]
+NeighborMap = dict[Cell, tuple[Cell, ...]]
+DIRECTIONS = (
+    (-1, -1), (-1, 0), (-1, 1),
+    (0, -1),           (0, 1),
+    (1, -1),  (1, 0),  (1, 1),
+)
+
+
+@dataclass(frozen=True)
+class Fixture:
+    rows: int
+    cols: int
+    cell_images: np.ndarray
+    neighbors: NeighborMap
+    words_path: Path
+
+
+def build_neighbor_map(rows: int, cols: int) -> NeighborMap:
+    """Return all valid neighbors for each zero-based (row, column)."""
+    neighbors = {}
+    for row in range(rows):
+        for col in range(cols):
+            neighbors[row, col] = tuple(
+                (row + dr, col + dc)
+                for dr, dc in DIRECTIONS
+                if 0 <= row + dr < rows and 0 <= col + dc < cols
+            )
+    return neighbors
+
+
+def load_neighbor_map(path: str | Path) -> tuple[int, int, NeighborMap]:
+    """Load the zero-based JSON neighbor map and its grid dimensions."""
+    metadata = json.loads(Path(path).read_text(encoding="utf-8"))
+    rows, cols = metadata["rows"], metadata["cols"]
+    neighbors = {
+        tuple(map(int, key.split(","))): tuple(tuple(cell) for cell in adjacent)
+        for key, adjacent in metadata["neighbors"].items()
+    }
+    return rows, cols, neighbors
+
+
+def load_fixture(directory: str | Path) -> Fixture:
+    directory = Path(directory)
+    rows, cols, neighbors = load_neighbor_map(directory / "neighbors.json")
+    with np.load(directory / "cells.npz", allow_pickle=False) as archive:
+        cells = archive["cell_images"]
+    if cells.ndim != 4 or cells.shape[:2] != (rows, cols) or cells.dtype != np.uint8:
+        raise ValueError(f"{directory}: expected a uint8 array shaped (rows, cols, height, width)")
+
+    if neighbors != build_neighbor_map(rows, cols):
+        raise ValueError(f"{directory}: neighbors do not match the grid")
+
+    words_path = directory / "words.txt"
+    if not words_path.is_file():
+        raise FileNotFoundError(words_path)
+    return Fixture(rows, cols, cells, neighbors, words_path)
+
+
+================================================================================

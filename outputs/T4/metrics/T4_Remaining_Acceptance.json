@@ -1,0 +1,15 @@
+{
+    "section": "4.6.6 C.2",
+    "completed": 0,
+    "total": 4,
+    "passed": 0,
+    "results": {},
+    "error": null,
+    "limitations": [
+        "Physical tilt requires independent measurement",
+        "Occlusion ratio requires verified covered cells",
+        "Replacement requires independent ground truth",
+        "Automatic occlusion masking is not verified",
+        "Recognition source-frame geometry is not verified"
+    ]
+}

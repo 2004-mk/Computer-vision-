@@ -1,0 +1,41 @@
+{
+    "section": "4.6.6 B",
+    "status": "COMPLETED",
+    "package": "src/T4",
+    "entry_point": "src.T4.T4StatefulRuntime",
+    "package_files": [
+        "runtime.py",
+        "t2_original.py",
+        "__init__.py"
+    ],
+    "runtime_definitions": 56,
+    "runtime_constants": 48,
+    "original_t2_functions": 12,
+    "template_bank": "data/T3/templates/letter_templates.npz",
+    "validation": {
+        "Standalone Import": true,
+        "Original T2 Dependencies": true,
+        "Original T3 Template Bank": true,
+        "Original T3 Reader": true,
+        "Reference Resolution": true,
+        "Runtime Initialization": true,
+        "Runtime Update": true,
+        "T5 Output Interface": true,
+        "Valid State": true,
+        "T2 Geometry Available": true,
+        "T3 Matrix Available": true,
+        "Word Search Solution": true,
+        "TRACK State Reached": true,
+        "Geometry Interface": true,
+        "Homography Consistency": true,
+        "Runtime Cleanup": true,
+        "Fresh Process Exit": true,
+        "Package Files Available": true
+    },
+    "passed": 18,
+    "total": 18,
+    "standalone_package_verified": true,
+    "camera_opened": false,
+    "previous_evidence_modified": false,
+    "next_stage": "4.6.6 C - Final Acceptance Test"
+}

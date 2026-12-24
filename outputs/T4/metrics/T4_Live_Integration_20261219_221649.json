@@ -1,0 +1,71 @@
+{
+    "project": "Real-Time AR Word Search Solver",
+    "task": "T4 - Tracking and Robustness",
+    "stage": "H.6 - Live Camera Integration",
+    "session_id": "20261219_220822",
+    "resolution": [
+        1280,
+        720
+    ],
+    "session_duration_seconds": 212.6855685999908,
+    "median_live_fps": 26.21678660726134,
+    "mean_instantaneous_fps": 24.80980479568384,
+    "geometry_availability": 0.7872483221476511,
+    "statistics": {
+        "total_frames": 4470,
+        "tracking_attempts": 3563,
+        "successful_frames": 3502,
+        "failed_frames": 61,
+        "tracking_success_rate": 0.982879595846197,
+        "full_detection_count": 195,
+        "successful_detections": 17,
+        "full_detection_rate": 0.0436241610738255,
+        "feature_refresh_count": 23,
+        "tracking_losses": 16,
+        "recovery_count": 16,
+        "mean_recovery_ms": 1976.524868749948,
+        "mean_detection_ms": 43.83272564147587,
+        "median_processing_ms": 26.62429999327287,
+        "mean_processing_ms": 29.489744161116324,
+        "p95_processing_ms": 54.830119998950984,
+        "processing_fps": 37.55967293985828
+    },
+    "static_tests": [
+        {
+            "frames": 283,
+            "full_detections": 0,
+            "detection_rate": 0.0,
+            "median_fps": 28.909170274530823,
+            "geometry_availability": 1.0,
+            "stability_rate": 0.9752650176678446,
+            "passed": true
+        }
+    ],
+    "validation_checks": {
+        "Live Frames Processed": true,
+        "Grid Detection Successful": true,
+        "Continuous Tracking Successful": true,
+        "Required Live FPS Achieved": true,
+        "Static Scene Test Passed": true,
+        "Tracking Loss Detected": true,
+        "Automatic Recovery Successful": true,
+        "Valid Final Geometry": true
+    },
+    "passed_tests": 8,
+    "total_tests": 8,
+    "all_passed": true,
+    "configuration": {
+        "required_fps": 15.0,
+        "maximum_detection_rate": 0.2,
+        "minimum_tracking_points": 40,
+        "minimum_blur_score": 100.0,
+        "maximum_stable_motion": 2.0,
+        "static_test_duration": 10.0
+    },
+    "measurement_notes": [
+        "Final statistics describe the session after the last reset.",
+        "Tracking success does not measure character recognition accuracy.",
+        "Static detection rate is evaluated separately from the overall session.",
+        "T3 recognition and T5 rendering are not included in this benchmark."
+    ]
+}

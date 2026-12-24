@@ -1,0 +1,193 @@
+T3 CORE FUNCTION INTERFACES
+================================================================================
+
+MODULE: recognition.py
+--------------------------------------------------------------------------------
+from .templates import TEMPLATE_SIZE, normalize_glyph
+from dataclasses import dataclass
+from string import ascii_uppercase
+import cv2
+import numpy as np
+
+Function: isolate_letter(cell: np.ndarray, threshold: str='otsu')
+Description: Extract the largest central component from a grayscale cell.
+Function: lower_stroke_fraction(ink: np.ndarray)
+Description: Fraction of rows in the lower third that cross two or more ink strokes.
+Function: _distance_to_ink(ink: np.ndarray)
+Function: read_cell(cell: np.ndarray, bank: np.ndarray)
+Description: Read with the original Otsu and normalized-correlation baseline.
+
+Class: Candidate
+
+Class: LetterReader
+    __init__(self, bank: np.ndarray, *, threshold: str='otsu', method: str='ncc')
+    _scores(self, glyph: np.ndarray)
+    read(self, cell: np.ndarray)
+
+================================================================================
+
+MODULE: templates.py
+--------------------------------------------------------------------------------
+from PIL import Image, ImageDraw, ImageFont
+from pathlib import Path
+from string import ascii_uppercase
+import argparse
+import cv2
+import numpy as np
+
+Function: normalize_glyph(foreground: np.ndarray)
+Description: Center a light-on-dark glyph and resize it without stretching it.
+Function: render_letter(font: ImageFont.FreeTypeFont, letter: str)
+Function: build_template_bank(font_dir: Path)
+Function: load_template_bank(path: str | Path)
+Function: save_contact_sheet(bank: np.ndarray, output: Path, font_dir: Path)
+Function: main()
+
+================================================================================
+
+MODULE: orientation.py
+--------------------------------------------------------------------------------
+from .recognition import Candidate
+from .word_search import Neighbors, WordResult, search_exact
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass
+import cv2
+import numpy as np
+
+Function: rotate_cell_grid(cells: np.ndarray, turns_ccw: int)
+Description: Rotate the grid layout and the pixels of each cell by quarter turns.
+Function: _grayscale_grid(cells: np.ndarray)
+Function: detect_orientation(cell_images: np.ndarray, words: Iterable[str], neighbors: Neighbors, read_cell: Callable[[np.ndarray], CellCandidates])
+Description: Rank the four corrections by distinct exact words.
+
+Trial candidates and word paths use the received grid's coordinates.
+A tied positive count or zero exact words leaves the winner unresolved.
+
+Class: OrientationTrial
+    exact_word_count(self)
+
+Class: OrientationResult
+
+================================================================================
+
+MODULE: pipeline.py
+--------------------------------------------------------------------------------
+from .fixtures import load_neighbor_map
+from .orientation import CellCandidates, OrientationResult, detect_orientation
+from .recognition import LetterReader
+from .templates import BANK_FILENAME, load_template_bank
+from .tolerant_search import SearchResult, search_tolerant
+from .word_search import Neighbors, load_words
+from collections.abc import Callable
+from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
+import numpy as np
+
+Function: _default_reader()
+Function: solve_grid(rows: int, cols: int, cell_images: np.ndarray, words_path: str | Path, neighbors: Neighbors | str | Path, *, read_cell: Callable[[np.ndarray], CellCandidates] | None=None)
+Description: Solve T3 with the fixed Otsu/Chamfer and tolerant-search settings.
+
+Word paths use zero-based input-grid coordinates. If orientation cannot
+be resolved from exact words, the result contains the four trials and
+no final word decisions.
+
+Class: GridSolution
+    correction_degrees_ccw(self)
+
+================================================================================
+
+MODULE: t2_bridge.py
+--------------------------------------------------------------------------------
+from .fixtures import NeighborMap, build_neighbor_map
+from .pipeline import solve_grid
+from dataclasses import asdict, dataclass
+from pathlib import Path
+import argparse
+import cv2
+import json
+import numpy as np
+
+Function: _pixel_edges(values: np.ndarray, count: int, limit: int, axis: str)
+Function: prepare_t2_grid(image: np.ndarray, geometry_path: str | Path, *, already_warped: bool=False)
+Description: Crop 48 × 48 grayscale cells using T2's saved, possibly uneven boundaries.
+Function: main()
+
+Class: T2Grid
+
+================================================================================
+
+MODULE: word_search.py
+--------------------------------------------------------------------------------
+from .fixtures import DIRECTIONS, Cell
+from collections import defaultdict
+from collections.abc import Collection, Iterable, Iterator, Mapping, Sequence
+from dataclasses import dataclass
+from pathlib import Path
+
+Function: _normalize_words(words: Iterable[str])
+Function: load_words(path: str | Path)
+Description: Read one word per line, preserving the first occurrence of each word.
+Function: _normalize_grid(grid: LetterGrid)
+Function: _match_path(grid: LetterOptions, word: str, start: Cell, step: tuple[int, int], neighbors: Neighbors)
+Function: _distinct_matches(grid: LetterOptions, word: str, starts: Iterable[Cell], neighbors: Neighbors)
+Function: search_exact(grid: LetterGrid, words: Iterable[str], neighbors: Neighbors)
+Description: Return all distinct matches for each word, including empty results.
+
+Coordinates are zero-based (row, column). Directions are fixed (dr, dc)
+steps. A one-letter match has direction (0, 0). An unread cell is None
+or an empty string. Reverse views of the same path count once per word.
+
+Class: WordMatch
+
+Class: WordResult
+    found(self)
+
+================================================================================
+
+MODULE: tolerant_search.py
+--------------------------------------------------------------------------------
+from .fixtures import Cell
+from .recognition import Candidate
+from .word_search import Neighbors, WordMatch, _distinct_matches, search_exact
+from collections import defaultdict
+from collections.abc import Iterable, Sequence
+from dataclasses import dataclass
+from typing import Literal
+
+Function: _segment(match: WordMatch)
+Function: _cell_options(cell: Cell, ranked: Sequence[Candidate], policy: TolerancePolicy)
+Function: _make_options(candidates: CandidateRows, policy: TolerancePolicy)
+Function: _recover_word(word: str, matches: Iterable[WordMatch], grid: Sequence[Sequence[CellOptions]], claimed: set[tuple[Cell, ...]], policy: TolerancePolicy)
+Function: search_tolerant(candidates: CandidateRows, words: Iterable[str], neighbors: Neighbors, *, policy: TolerancePolicy=TolerancePolicy())
+Description: Keep exact results, then try one unambiguous recovery per absent word.
+
+Most letters must still match literally. A recovery keeps the supplied
+coordinates and includes the primary and replacement scores for review.
+
+Class: TolerancePolicy
+    __post_init__(self)
+
+Class: Substitution
+
+Class: SearchResult
+    found(self)
+
+================================================================================
+
+MODULE: fixtures.py
+--------------------------------------------------------------------------------
+from dataclasses import dataclass
+from pathlib import Path
+import json
+import numpy as np
+
+Function: build_neighbor_map(rows: int, cols: int)
+Description: Return all valid neighbors for each zero-based (row, column).
+Function: load_neighbor_map(path: str | Path)
+Description: Load the zero-based JSON neighbor map and its grid dimensions.
+Function: load_fixture(directory: str | Path)
+
+Class: Fixture
+
+================================================================================
