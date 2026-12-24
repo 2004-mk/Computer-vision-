@@ -55,3 +55,25 @@ class MotionRecheckTests(unittest.TestCase):
 
     def test_marginal_ratio_with_unrelated_paper_is_rejected(self):
         self.assertFalse(self.run_candidate(same_paper=False)["tracking_good"])
+
+    def test_periodic_anchor_cannot_replace_good_lk_with_shifted_grid(self):
+        t, old, new, H, mask, frame, detected = self.make_tracker()
+        t.total_frames = 59
+        wrong = dict(detected, source_points=detected["source_points"] + [4., 0.])
+        with patch.object(tracking, "track_points", return_value=(old, new)), \
+             patch.object(tracking, "estimate_homography", return_value=(H, np.ones(len(new), bool))), \
+             patch.object(t, "_detect", return_value=wrong):
+            result = t.update(frame)
+        self.assertTrue(result["tracking_good"])
+        self.assertEqual(result["drift_check"], "APPEARANCE_REJECTED")
+        np.testing.assert_allclose(t.get_geometry()["corners"], detected["corners"], atol=1e-4)
+
+    def test_periodic_anchor_accepts_matching_grid(self):
+        t, old, new, H, mask, frame, detected = self.make_tracker()
+        t.total_frames = 59
+        with patch.object(tracking, "track_points", return_value=(old, new)), \
+             patch.object(tracking, "estimate_homography", return_value=(H, np.ones(len(new), bool))), \
+             patch.object(t, "_detect", return_value=detected):
+            result = t.update(frame)
+        self.assertTrue(result["tracking_good"])
+        self.assertEqual(result["drift_check"], "CORRECTED")

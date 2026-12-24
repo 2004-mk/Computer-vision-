@@ -79,6 +79,7 @@ class RecoveryTests(unittest.TestCase):
 class OfflineRecovery(FastRecovery):
     """Simulates a successful or rejected ORB proposal; no camera or fake poses in live code."""
     def capture(self,frame,g,gate,detector,overlay,timestamp):
+        self.solution_matrix = gate.solution["matrix"].copy()
         self.key = dict(solution=deepcopy(gate.solution),reference=deepcopy(gate.reference),
                         layout=gate.layout,occlusion_reference=detector.reference.copy(),
                         occlusion_layout=detector.layout,overlay=overlay,
@@ -159,6 +160,30 @@ class PipelineRecoveryTests(unittest.TestCase):
         self.assertEqual(r.status, "FAST_RECOVERED")
         self.assertTrue(r.words)
         self.assertEqual(r.overlay_builds, 1)
+
+    def test_partial_recovers_without_new_ocr(self):
+        from test_partial_preview import preview, reading
+        for i in range(1, 4):
+            r = self.step(reading(i, preview()))
+        self.assertTrue(r.words)
+        self.assertTrue(self.pipeline.recovery.key["solution"]["partial"])
+        self.assertFalse(self.step(moving(4, geometry_valid=False)).words)
+        shifted = np.zeros((128,148,3), np.uint8)
+        shifted[:,10:138] = self.image
+        r = self.step(moving(5, session_id=2, geometry=geometry(10),
+                             recognition_status="JOB_SUBMITTED"), shifted)
+        self.assertEqual(r.status, "FAST_RECOVERED")
+        self.assertTrue(r.words)
+        self.assertEqual(r.overlay_builds, 1)
+
+    def test_partial_snapshot_is_replaced_when_evidence_changes(self):
+        from test_partial_preview import preview, reading
+        for i in range(1, 4):
+            self.step(reading(i, preview()))
+        p = preview()
+        p["matrix"][-1, -1] = "A"
+        self.step(reading(4, p))
+        np.testing.assert_array_equal(self.pipeline.recovery.key["solution"]["matrix"], p["matrix"])
 
     def test_manual_reset_discards_key(self):
         self.lock_and_lose()

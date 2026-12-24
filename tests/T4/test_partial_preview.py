@@ -88,3 +88,25 @@ class PartialPreviewTests(unittest.TestCase):
             self.assertIsNone(runtime.partial.solution)
         finally:
             runtime.close()
+
+    def test_temporary_unknown_inside_confirmed_word_does_not_remove_it(self):
+        preview = PartialWordPreview(WORDS)
+        for _ in range(3):
+            preview.update(GRID)
+        missing = GRID.copy()
+        missing[0, 4] = "?"
+        for _ in range(7):
+            self.assertEqual(preview.update(missing)["found_words"], 4)
+        self.assertEqual(preview.update(missing)["found_words"], 3)
+        for _ in range(3):
+            solution = preview.update(GRID)
+        self.assertEqual(solution["found_words"], 4)
+
+    def test_known_contradiction_revokes_cell_immediately(self):
+        preview = PartialWordPreview(WORDS)
+        for _ in range(3):
+            preview.update(GRID)
+        changed = GRID.copy()
+        changed[0, 4] = "X"
+        self.assertEqual(preview.update(changed)["found_words"], 3)
+        self.assertEqual(preview.solution["matrix"][0, 4], "?")

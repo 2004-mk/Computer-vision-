@@ -20,6 +20,7 @@ class PartialWordPreview:
     def reset(self):
         self.history = deque(maxlen=self.required_consensuses)
         self.solution = None
+        self.confirmed = self.age = None
 
     def update(self, consensus):
         if consensus is None:
@@ -41,8 +42,23 @@ class PartialWordPreview:
         # Each consensus is already a vote over multiple OCR reads. Only
         # letters agreed upon in all recent consensuses can enter a path.
         agreed = np.all(np.stack(self.history) == matrix, axis=0) & (matrix != "?")
-        stable = np.where(agreed, matrix, "?")
-        if agreed.mean() < self.min_known_ratio:
+        if self.confirmed is None:
+            self.confirmed = np.full(matrix.shape, "?", dtype="<U1")
+            self.age = np.zeros(matrix.shape, dtype=np.int16)
+        # Missing evidence is not contradictory evidence. Keep previously
+        # confirmed cells for a bounded number of consensuses, but immediately
+        # revoke any cell contradicted by a new known consensus.
+        conflict = (matrix != "?") & (self.confirmed != "?") & (matrix != self.confirmed)
+        self.confirmed[conflict] = "?"
+        self.age = np.minimum(self.age + 1, 8)
+        supported = (matrix == self.confirmed) & (matrix != "?")
+        self.age[supported] = 0
+        self.confirmed[self.age > 7] = "?"
+        self.confirmed[agreed] = matrix[agreed]
+        self.age[agreed] = 0
+        stable = self.confirmed.copy()
+        known = stable != "?"
+        if known.mean() < self.min_known_ratio:
             self.solution = None
             return None
         if self.solution is not None and np.array_equal(self.solution["matrix"], stable):
@@ -62,7 +78,7 @@ class PartialWordPreview:
             results.append(dict(word=match.word, found=bool(paths),
                                 status="exact" if paths else "pending", matches=paths))
         self.solution = dict(partial=True, rows=rows, cols=cols, matrix=stable,
-                             confirmed_cells=int(agreed.sum()), total_words=len(results),
+                             confirmed_cells=int(known.sum()), total_words=len(results),
                              found_words=sum(item["found"] for item in results),
                              results=results)
         return self.solution

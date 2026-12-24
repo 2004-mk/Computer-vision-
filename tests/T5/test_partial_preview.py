@@ -82,3 +82,24 @@ class PartialGateTests(unittest.TestCase):
         runtime.next = reading(4, preview())
         self.assertEqual(pipeline.update(frame, .132).overlay_builds, 1)
         pipeline.close()
+
+    def test_periodic_identity_recheck_is_hidden_then_restored(self):
+        self.gate.update(self.image, reading(1, preview()), 1.)
+        changed = self.image.copy()
+        changed[:32] = 100
+        r = self.gate.update(changed, moving(2, periodic_anchor_check=True), 1.03)
+        self.assertEqual(r.status, "ANCHOR_RECHECK")
+        self.assertIsNone(r.solution)
+        self.assertFalse(r.request_redetection)
+        r = self.gate.update(self.image, moving(3), 1.06)
+        self.assertEqual(r.status, "PARTIAL_TRACKING_VERIFIED")
+
+    def test_periodic_recheck_cannot_hide_persistent_identity_failure(self):
+        self.gate.update(self.image, reading(1, preview()), 1.)
+        changed = self.image.copy()
+        changed[:32] = 100
+        r = self.gate.update(changed, moving(2, periodic_anchor_check=True), 1.03)
+        self.assertEqual(r.status, "ANCHOR_RECHECK")
+        r = self.gate.update(changed, moving(3), 1.06)
+        self.assertTrue(r.request_redetection)
+        self.assertIsNone(r.solution)

@@ -16,6 +16,8 @@ def parser():
     p.add_argument("--camera-backend", choices=("auto", "dshow", "msmf"), default="auto")
     p.add_argument("--width", type=int, default=1280)
     p.add_argument("--height", type=int, default=720)
+    p.add_argument("--opencv-threads", type=int, default=2,
+                   help="OpenCV worker threads (0 keeps the library default)")
     p.add_argument("--list-cameras", action="store_true", help="Probe camera indices without starting recognition")
     p.add_argument("--camera-count", type=int, default=8, help="Number of indices to probe")
     p.add_argument("--preview-camera", type=int, help="Preview a camera index without recognition")
@@ -30,6 +32,8 @@ def parser():
 
 def run(args):
     import cv2 as cv
+    if args.opencv_threads:
+        cv.setNumThreads(args.opencv_threads)
     from src.T1.video_source import VideoSource
     from src.T5.integration import ARPipeline
     from src.T5.status_bar import draw_status
@@ -56,6 +60,7 @@ def run(args):
         print("Q/ESC: exit | R: reset | D: debug | M: mirror | SPACE: pause | S: snapshot")
         print("Metrics:", metrics)
         print("Capture backend:", source_obj.backend_name)
+        print("OpenCV threads:", cv.getNumThreads())
         fields = ["frame","width","height","session","state","ar_status","fps",
                   "processing_ms","t4_ms","full_detection","tracking_good","tracked_count",
                   "inlier_ratio","lk_reprojection_px","ncc_agreement","occlusion_ratio",
@@ -64,7 +69,8 @@ def run(args):
                   "recognition_submitted","recognition_accepted","search_status","known_cells",
                   "worker_median_ms","periodic_anchor_check","drift_check","drift_corner_error_px",
                   "vote_count","consensus_known_cells","stability_count","vote_resume",
-                  "recovery_status","fast_recovery_ms","recovery_prepare_ms","overlay_build_ms","partial_known_cells","partial_found_words"]
+                  "recovery_status","fast_recovery_ms","recovery_prepare_ms","overlay_build_ms","partial_known_cells","partial_found_words",
+                  "rendered_found_words","rendered_word_names","reading_grid","partial_grid"]
         with metrics.open("w",newline="",encoding="utf-8") as file:
             writer=csv.DictWriter(file,fieldnames=fields)
             writer.writeheader()
@@ -121,7 +127,11 @@ def run(args):
                         recovery_status=result.recovery_status,fast_recovery_ms=result.recovery_ms,
                         recovery_prepare_ms=result.recovery_prepare_ms,overlay_build_ms=result.overlay_build_ms,
                         partial_known_cells=None if partial is None else partial["confirmed_cells"],
-                        partial_found_words=None if partial is None else partial["found_words"]))
+                        partial_found_words=None if partial is None else partial["found_words"],
+                        rendered_found_words=sum(w.match_count > 0 for w in result.words),
+                        rendered_word_names=" ".join(w.word for w in result.words if w.match_count > 0),
+                        reading_grid=None if reading is None else "/".join("".join(row) for row in reading),
+                        partial_grid=None if partial is None else "/".join("".join(row) for row in partial["matrix"])))
                 if key in (ord("q"),27): break
                 if key==ord("r"):
                     pipeline.reset()
@@ -154,6 +164,8 @@ def run(args):
 
 def main():
     args=parser().parse_args()
+    if args.opencv_threads < 0:
+        raise SystemExit("--opencv-threads must be nonnegative")
     if args.max_frames<0:
         raise SystemExit("--max-frames must be nonnegative")
     if min(args.width, args.height, args.camera_count) <= 0:

@@ -284,6 +284,7 @@ class IntegratedT2T4Tracker:
         self.tracking_attempts += 1
         try:
             data = self.tracking_data
+            previous = data
             gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
             if gray.shape != data["prev_gray"].shape:
                 return self.register_failure(result, "Frame Size Changed", started)
@@ -346,6 +347,11 @@ class IntegratedT2T4Tracker:
                     corrected, drift = self.correct_drift(data, detected)
                     result["drift_corner_error_px"] = drift
                     result["drift_check"] = "NO_COMPATIBLE_ANCHOR"
+                    if corrected is not None and not self._anchor_appearance_ok(previous, data, corrected, gray):
+                        # A geometrically plausible T2 rectangle can still be shifted
+                        # several pixels. Do not disturb a good LK pose in that case.
+                        result["drift_check"] = "APPEARANCE_REJECTED"
+                        corrected = None
                     if corrected is not None:
                         corrected_metrics, corrected_visible = self._metrics(corrected, gray)
                         if corrected_visible >= INTEGRATED_MIN_VISIBLE_RATIO and self._refresh(corrected, gray):
@@ -366,6 +372,21 @@ class IntegratedT2T4Tracker:
             return self.finalize_result(result, started)
         except (ValueError, KeyError, cv2.error, np.linalg.LinAlgError):
             return self.register_failure(result, "Invalid Updated Geometry", started)
+
+    @staticmethod
+    def _anchor_appearance_ok(previous, predicted, corrected, gray):
+        from .recognition_stability import identity_agreement
+
+        def aligned(image, geometry):
+            w, h = geometry["warp_width"], geometry["warp_height"]
+            H = np.diag([127 / (w - 1), 127 / (h - 1), 1.]) @ geometry["homography_matrix"]
+            return cv2.warpPerspective(image, H, (128, 128))
+
+        reference = aligned(previous["prev_gray"], previous)
+        predicted_score = identity_agreement(reference, aligned(gray, predicted))
+        corrected_score = identity_agreement(reference, aligned(gray, corrected))
+        # Never accept a correction which substantially degrades the alignment.
+        return corrected_score >= .92 and corrected_score >= predicted_score - .015625
 
     @staticmethod
     def _appearance_matches(previous, current, gray):

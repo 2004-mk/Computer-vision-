@@ -311,8 +311,15 @@ class ARPipeline:
         elif restored:
             redetect = True
             if rec is not None: rec.clear()
+        # A partial reference is still a visual fingerprint of every cell.
+        # Invalidate a stale snapshot when the accepted solution changes;
+        # recovery must never resurrect revoked word paths.
+        if (rec is not None and rec.has_reference and decision.solution is not None
+                and not redetect and rec.solution_matrix is not None
+                and not np.array_equal(rec.solution_matrix, decision.solution["matrix"])):
+            rec.clear()
         if (rec is not None and not rec.has_reference and not redetect
-                and decision.status=="VERIFIED" and rendered_words
+                and decision.status in {"VERIFIED", "PARTIAL_VERIFIED"} and rendered_words
                 and result is not None and result.ratio <= .01 and out.frame_stable):
             try:
                 rec.request_capture(frame,out.geometry,self.gate,self.detector,self._overlay,timestamp)

@@ -59,6 +59,7 @@ class FastRecovery:
         if self._pending is not None:
             self._pending[1].cancel()
         self.key = None
+        self.solution_matrix = None
         self.lost_at = None
         self.matched = False
         self.last_attempt = -1e9
@@ -149,6 +150,7 @@ class FastRecovery:
         """Synchronous helper for offline evaluation; live code uses request_capture."""
         if timestamp-self.last_attempt < .5:
             return
+        self.solution_matrix = np.asarray(gate.solution["matrix"]).copy()
         self.key, self.prepare_ms = self._prepare(frame, self._snapshot(g, gate, detector, overlay))
         self.last_attempt = -1e9 if self.key is not None else timestamp
 
@@ -160,6 +162,7 @@ class FastRecovery:
         if self._executor is None:
             self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="ar-recovery")
         snapshot = self._snapshot(g, gate, detector, overlay)
+        self.solution_matrix = np.asarray(gate.solution["matrix"]).copy()
         self._pending = (self._generation, self._executor.submit(self._prepare, frame.copy(), snapshot))
 
     def poll(self):

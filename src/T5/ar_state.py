@@ -79,6 +79,7 @@ class ARSessionGate:
         self.recovered = False
         self.contradicted = False
         self.last_time = self.last_frame = None
+        self.anchor_recheck = False
 
     def _reject(self, status, *, redetect=False, score=None):
         self.solution = self.reference = self.layout = None
@@ -174,7 +175,15 @@ class ARSessionGate:
                 score = np.sum(centered(template)*centered(current),axis=1)
                 agreement = float(np.mean(score[usable] >= self.min_similarity))
             if agreement < self.min_agreement:
+                # A periodic pose correction may momentarily disagree with the
+                # reference. Hide (never draw an unverified pose), then allow
+                # precisely one subsequent frame to verify the existing reference.
+                if (getattr(output, "periodic_anchor_check", False)
+                        and not self.anchor_recheck and agreement >= .60):
+                    self.anchor_recheck = True
+                    return ARDecision(status="ANCHOR_RECHECK", identity_score=agreement)
                 return self._reject("IDENTITY_UNCERTAIN", redetect=True, score=agreement)
+            self.anchor_recheck = False
         except (ValueError, KeyError, TypeError, np.linalg.LinAlgError):
             return self._reject("INVALID_GEOMETRY", redetect=True)
 

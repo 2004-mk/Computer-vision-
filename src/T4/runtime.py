@@ -201,8 +201,10 @@ class T4StatefulRuntime:
         self.stats['session_losses'] += 1
 
     def handle_instability(self, preserve_votes=False):
-        # Preview evidence must not span unstable/occluded observations.
-        self.partial.reset()
+        # A pause is not new OCR evidence. Preserve the preview only when
+        # the same-paper short-gap vote gate can verify it on resumption.
+        if not preserve_votes:
+            self.partial.reset()
         if self.was_stable:
             self.async_reader.invalidate(preserve_orientation=preserve_votes)
             if preserve_votes:
