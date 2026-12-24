@@ -13,7 +13,7 @@ def prepare_detection_frame(frame, max_width=640):
     height, width = frame.shape[:2]
     if width <= max_width:
         return frame.copy()
-    return cv2.resize(frame, (max_width, max(1, int(height * max_width / width))),
+    return cv2.resize(frame, (max_width, max(1, round(height * max_width / width))),
                       interpolation=cv2.INTER_AREA)
 
 

@@ -7,13 +7,7 @@ from pathlib import Path
 import numpy as np
 
 
-Cell = tuple[int, int]
-NeighborMap = dict[Cell, tuple[Cell, ...]]
-DIRECTIONS = (
-    (-1, -1), (-1, 0), (-1, 1),
-    (0, -1),           (0, 1),
-    (1, -1),  (1, 0),  (1, 1),
-)
+from src.T2.geometry import Cell, NeighborMap, DIRECTIONS, build_neighbor_map
 
 
 @dataclass(frozen=True)
@@ -23,19 +17,6 @@ class Fixture:
     cell_images: np.ndarray
     neighbors: NeighborMap
     words_path: Path
-
-
-def build_neighbor_map(rows: int, cols: int) -> NeighborMap:
-    """Return all valid neighbors for each zero-based (row, column)."""
-    neighbors = {}
-    for row in range(rows):
-        for col in range(cols):
-            neighbors[row, col] = tuple(
-                (row + dr, col + dc)
-                for dr, dc in DIRECTIONS
-                if 0 <= row + dr < rows and 0 <= col + dc < cols
-            )
-    return neighbors
 
 
 def load_neighbor_map(path: str | Path) -> tuple[int, int, NeighborMap]:

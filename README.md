@@ -36,16 +36,21 @@ Use a camera index, video file or image directory as the source. Press Q or Esca
 | `data/` | Input images, templates, word lists and recorded test fixtures |
 | `outputs/`, `reports/` | Captured evidence, metrics and reports |
 
-The current production pipeline still uses `src/T4/runtime.py` and `src/T4/t2_original.py`. T1 video input and preprocessing retain their original module paths for the existing course notebooks. The camera backend defaults to OpenCV's automatic selection; an explicit backend can still be supplied. Do not execute historical update or patch scripts against the current runtime.
+T2 grid detection, projection profiles and geometry live in `src/T2/`, used directly by the T4 production runtime. T1 video input and preprocessing retain their original module paths for the existing course notebooks. The camera backend defaults to OpenCV's automatic selection; an explicit backend can still be supplied. Do not execute historical update or patch scripts against the current runtime.
 
 ## T1 notebook
 
-Open [notebooks/T1/T1_Video_Pipeline.ipynb](notebooks/T1/T1_Video_Pipeline.ipynb) and run its offline experiments. Optional camera capture and native GUI are disabled by default. Previous combined T1/T2 notebook outputs are preserved in [notebooks/T2/T1_T2_Legacy.ipynb](notebooks/T2/T1_T2_Legacy.ipynb) until T2 is rewritten.
+Open [notebooks/T1/T1_Video_Pipeline.ipynb](notebooks/T1/T1_Video_Pipeline.ipynb) and run its offline experiments. Optional camera capture and native GUI are disabled by default. 
+
+## T2 notebook
+
+Open [notebooks/T2/T2_Grid_Detection.ipynb](notebooks/T2/T2_Grid_Detection.ipynb) to inspect candidate quadrilaterals, grid rectification, projection profiles, cell maps and recorded-scenario evaluation. New exports are written to `outputs/t2/refactor/`. The original combined T1/T2 notebook and its saved results can be reconstructed from `data/T2/notebook_parts/`; see [the T2 data guide](data/T2/README.md).
 
 ## Run tests
 
 ```bash
 python -m unittest discover -s tests/T1 -v
+python -m unittest discover -s tests/T2 -v
 python -m unittest discover -s tests/T3 -v
 python -m unittest discover -s tests/T4 -v
 python -m unittest discover -s tests/T5 -v

@@ -1,9 +1,6 @@
 # T2 export and T3 integration
 
-The supplied T1/T2 notebook saves grid geometry, images and neighbor
-information. `real_world_cell_maps[scenario_id]` stores each cell's
-coordinates and bounds. `real_world_neighbor_maps[scenario_id]` stores
-the eight directional neighbors. The example `T01/perspective_data.npz`
+The rewritten [T2 notebook](../../notebooks/T2/T2_Grid_Detection.ipynb) saves grid geometry, rectified images, cell coordinates and eight-direction neighbor maps in timestamped folders under `outputs/t2/refactor/`. The historical exports remain unchanged. The example `T01/perspective_data.npz`
 contains the homography, dimensions and row/column boundaries.
 
 ## Run T3 from the saved T2 exports
@@ -41,14 +38,14 @@ links and eight exact words with matching reference paths. `ROBOT` and
 
 ## Open the original executed notebook
 
-The original combined T1/T2 notebook from the project is preserved at `notebooks/T2/T1_T2_Legacy.ipynb` until the T2 rewrite. The archived 17 MB source notebook is also stored losslessly in `notebook_parts/`.
+The original combined T1/T2 notebook is stored losslessly in `notebook_parts/` and remains available on the original `task-CV` branch.
 Reconstruct it from the repository root with standard Python.
 
 ```bash
 python -m experiments.T2.restore_t2_notebook
 ```
 
-Open `notebooks/T2/T1_Video_Pipeline.ipynb` in Jupyter. Its 98 cells,
+Open `outputs/t2/legacy/T1_T2_Legacy.ipynb` in Jupyter. Its 98 cells,
 93 saved output objects, and execution metadata match the supplied
 notebook byte for byte. Historical outputs and some code cells reference
 the machine used for the original run.
