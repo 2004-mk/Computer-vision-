@@ -41,7 +41,7 @@ links and eight exact words with matching reference paths. `ROBOT` and
 
 ## Open the original executed notebook
 
-The 17 MB source notebook is stored losslessly in `notebook_parts/`.
+The original combined T1/T2 notebook from the project is preserved at `notebooks/T2/T1_T2_Legacy.ipynb` until the T2 rewrite. The archived 17 MB source notebook is also stored losslessly in `notebook_parts/`.
 Reconstruct it from the repository root with standard Python.
 
 ```bash

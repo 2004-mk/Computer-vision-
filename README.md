@@ -38,6 +38,10 @@ Use a camera index, video file or image directory as the source. Press Q or Esca
 
 The current production pipeline still uses `src/T4/runtime.py` and `src/T4/t2_original.py`. T1 video input and preprocessing retain their original module paths for the existing course notebooks. The camera backend defaults to OpenCV's automatic selection; an explicit backend can still be supplied. Do not execute historical update or patch scripts against the current runtime.
 
+## T1 notebook
+
+Open [notebooks/T1/T1_Video_Pipeline.ipynb](notebooks/T1/T1_Video_Pipeline.ipynb) and run its offline experiments. Optional camera capture and native GUI are disabled by default. Previous combined T1/T2 notebook outputs are preserved in [notebooks/T2/T1_T2_Legacy.ipynb](notebooks/T2/T1_T2_Legacy.ipynb) until T2 is rewritten.
+
 ## Run tests
 
 ```bash
