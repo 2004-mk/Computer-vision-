@@ -33,7 +33,15 @@ def isolate_letter(cell, threshold="otsu"):
              (y + h / 2 >= height / 4) & (y + h / 2 <= 3 * height / 4) &
              (w < width - 1) & (h < height - 1))
     if not valid.any():
-        return None
+        # Perspective and rounded corners can leave a real glyph off-centre
+        # in the cell. Only relax the centring test if no normal glyph exists;
+        # avoid full-width/height border lines and tiny noise.
+        valid = ((x + w / 2 >= .15 * width) & (x + w / 2 <= .85 * width)
+                 & (y + h / 2 >= .15 * height) & (y + h / 2 <= .85 * height)
+                 & (w < .9 * width) & (h < .85 * height)
+                 & (h >= .18 * height) & (area >= .02 * width * height))
+        if not valid.any():
+            return None
     label = int(np.argmax(np.where(valid, area, -1))) + 1
     return (labels == label).astype(np.uint8) * 255
 
@@ -51,6 +59,46 @@ def _distance_to_ink(ink):
     import cv2
 
     return cv2.distanceTransform((~ink).astype(np.uint8), cv2.DIST_L2, cv2.DIST_MASK_PRECISE)
+
+
+def _disambiguate_round_letters(scores, glyph):
+    """Use geometric stroke evidence to resolve close Chamfer alternatives.
+
+    A short-crossbar G can resemble C/O; a D with a rounded right edge can
+    resemble O. Only rescore an independently plausible alternate when the
+    visible ink contradicts the primary shape. No word-list information is used.
+    """
+    import cv2
+
+    g, c, o, d = (ascii_uppercase.index(letter) for letter in "GCOD")
+    best = int(np.argmax(scores))
+    possible_g = best in (c, o) and scores[g] >= .90 * scores[best]
+    possible_d = best == o and scores[d] >= .90 * scores[best]
+    if not (possible_g or possible_d):
+        return scores
+    mask = (glyph >= 128).astype(np.uint8)
+    x, y, w, h = cv2.boundingRect(mask)
+    if not w or not h:
+        return scores
+    tight = cv2.resize(mask[y:y+h, x:x+w], (32, 32), interpolation=cv2.INTER_NEAREST)
+    if possible_g:
+        # G has a right-side gap above its middle terminal; C has a larger
+        # opening and O has no such gap.
+        right = tight[:, 17:].sum(axis=1)
+        upper, middle, lower = (right[a:b].mean() for a, b in ((10, 15), (15, 20), (20, 25)))
+        if upper <= 1.0 and middle >= 3.0 and lower >= 3.0 and middle - upper >= 3.0:
+            scores = scores.copy()
+            scores[[c, o]] *= .88
+            return scores
+    if possible_d and tight[3:29].any(axis=1).all():
+        # A D has a nearly straight left stem; the left contour of O bends
+        # inward at both ends. Test the contour rather than the word spelling.
+        left = np.argmax(tight > 0, axis=1)
+        upper, middle, lower = (left[a:b].mean() for a, b in ((3, 8), (12, 20), (24, 29)))
+        if np.std(left[4:28]) <= 1.1 and upper-middle <= 1.5 and lower-middle <= 1.5:
+            scores = scores.copy()
+            scores[o] *= .88
+    return scores
 
 
 class LetterReader:
@@ -101,8 +149,10 @@ class LetterReader:
         return 1 / (1 + (forward + reverse) / 2)
 
     @staticmethod
-    def _rank(scores):
+    def _rank(scores, glyph=None):
         scores = scores.reshape(-1, len(ascii_uppercase)).max(axis=0)
+        if glyph is not None:
+            scores = _disambiguate_round_letters(scores, glyph)
         ranked = np.argsort(-scores, kind="stable")[:3]
         return tuple(Candidate(ascii_uppercase[i], float(scores[i])) for i in ranked)
 
@@ -124,8 +174,8 @@ class LetterReader:
                 continue
             scores = (self._chamfer_scores(np.stack(glyphs)) if self.method == "chamfer"
                       else [self._scores(glyph) for glyph in glyphs])
-            for index, row in zip(indices, scores):
-                results[index] = self._rank(row)
+            for index, row, glyph in zip(indices, scores, glyphs):
+                results[index] = self._rank(row, glyph if self.method == "chamfer" else None)
         return tuple(results)
 
     def foregrounds(self, cells, cancelled=None):
