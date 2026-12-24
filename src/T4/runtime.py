@@ -1,3 +1,4 @@
+from .partial_preview import PartialWordPreview
 from .recognition_stability import ShortGapVotes
 from .recognition_stability import grid_signature
 from dataclasses import dataclass, replace
@@ -109,6 +110,7 @@ class T4IntegratedOutput:
     stability_count: int = 0
     vote_resume: str = 'NONE'
     state: str = 'SEARCH'
+    partial_solution: object = None
 
 
 class T4StatefulRuntime:
@@ -116,6 +118,7 @@ class T4StatefulRuntime:
         self.words = tuple(words)
         self.tracker = IntegratedT2T4Tracker()
         self.temporal = T4TemporalRecognitionController()
+        self.partial = PartialWordPreview(self.words)
         self.orientation = T4OrientationAdapter(_default_reader())
         self.change = T4MatrixChangeController(self.temporal, self.orientation)
         self.search = T4ConditionalWordSearch(self.words)
@@ -169,6 +172,7 @@ class T4StatefulRuntime:
         self.confidence = None
 
     def synchronize_session(self):
+        self.partial.reset()
         self.vote_evidence.reset()
         self.async_reader.start_session(self.session_id)
         self.search.start_session(self.session_id)
@@ -183,6 +187,7 @@ class T4StatefulRuntime:
         self.synchronize_session()
 
     def handle_tracking_loss(self):
+        self.partial.reset()
         self.vote_evidence.reset()
         if not self.active:
             return
@@ -196,6 +201,8 @@ class T4StatefulRuntime:
         self.stats['session_losses'] += 1
 
     def handle_instability(self, preserve_votes=False):
+        # Preview evidence must not span unstable/occluded observations.
+        self.partial.reset()
         if self.was_stable:
             self.async_reader.invalidate(preserve_orientation=preserve_votes)
             if preserve_votes:
@@ -241,6 +248,7 @@ class T4StatefulRuntime:
         matrix_is_current = temporal['matrix_stable'] and matrix is not None and (temporal['consensus'] is not None) and np.array_equal(matrix, temporal['consensus'])
         output.matrix_stable = matrix_is_current
         if not matrix_is_current:
+            self.partial.update(temporal['consensus'])
             self.change.replacement.clear_candidate()
             consensus = temporal['consensus']
             raw = recognition.matrix
@@ -258,6 +266,7 @@ class T4StatefulRuntime:
             self.clear_output()
             output.search_status = 'WAITING_FOR_STABILITY'
             return
+        self.partial.reset()
         self._retention_started_at = None
         self.stats['stable_matrices'] += 1
         self.process_stable_matrix(matrix, frame_id, session_id, output)
@@ -392,6 +401,7 @@ class T4StatefulRuntime:
                 self.vote_evidence.reset()
             output.vote_resume = 'RETAINED' if keep else 'CLEARED'
             if not keep:
+                self.partial.reset()
                 self.temporal.reset()
                 self.async_reader.invalidate()
                 self.pending_visibility = None
@@ -466,6 +476,13 @@ class T4StatefulRuntime:
             output.matrix = None
             output.confidence = None
             output.solution_valid = False
+        # A partial preview is intentionally separate from a complete,
+        # session-confirmed solution; do not promote T4 to TRACK for it.
+        if (self.active and output.geometry_valid and output.tracking_good
+                and output.frame_stable and output.state in {'READ', 'TRACK'}
+                and not output.solution_valid and not output.new_puzzle
+                and output.search_status in {'NOT_STARTED', 'WAITING_FOR_STABILITY'}):
+            output.partial_solution = copy.deepcopy(self.partial.solution)
         self.state_frame_counts[output.state] += 1
         self.state_records.append({
             'frame_id': output.frame_id,

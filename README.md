@@ -33,6 +33,8 @@ If DirectShow cannot open Camo, repeat discovery and preview with `--camera-back
 
 Q/Esc exits; R resets; D toggles debug information; M mirrors the display only; Space pauses; S saves a raw snapshot. The application writes measured frame statistics to `outputs/t5/live_*.csv`. It also accepts a recorded video file or a directory of still images with `--source`.
 
+During READ, `PARTIAL_VERIFIED` displays exact words supported by three consecutive temporal consensuses even if a few cells are unread. Gray words are pending (not yet confirmed), not declared missing. The final complete solution still requires every cell to be read and stabilized. In debug CSV, `partial_known_cells` and `partial_found_words` describe the partial preview.
+
 ## Pipeline
 
 | Stage | Implementation |

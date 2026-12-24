@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from .projection import project_points
+from src.T4.settings import PARTIAL_MIN_KNOWN_RATIO
 
 
 def aligned_grid(frame, geometry):
@@ -85,6 +86,12 @@ class ARSessionGate:
         return ARDecision(status=status, identity_score=score,
                           request_redetection=redetect)
 
+    @staticmethod
+    def _valid_candidate(matrix, layout, partial):
+        if matrix.shape != layout[:2] or not np.isin(matrix, list("ABCDEFGHIJKLMNOPQRSTUVWXYZ?")).all():
+            return False
+        return float(np.mean(matrix != "?")) >= PARTIAL_MIN_KNOWN_RATIO if partial else not np.any(matrix == "?")
+
     def update(self, frame, output, timestamp, *, occlusion_mask=None, verify_identity=None):
         session_changed = output.session_id != self.session
         if session_changed:
@@ -115,9 +122,19 @@ class ARSessionGate:
                 output.state == "LOCK" and self.recovered and self.solution is not None):
             return self._reject("INVALID_STATE", redetect=True) if self.solution is not None else ARDecision(status="WAIT_TRACKING")
 
-        fresh = (output.solution_valid and output.solution is not None
-                 and output.frame_stable and output.state == "TRACK"
-                 and output.search_status in self.GOOD_SEARCH)
+        full_fresh = (output.solution_valid and output.solution is not None
+                      and output.frame_stable and output.state == "TRACK"
+                      and output.search_status in self.GOOD_SEARCH)
+        preview = getattr(output, "partial_solution", None)
+        existing_partial = self.solution is not None and self.solution.get("partial", False)
+        # A partial preview never replaces an already verified full solution.
+        partial_fresh = (not full_fresh and preview is not None
+                         and preview.get("partial", False) and output.frame_stable
+                         and output.state in {"READ", "TRACK"}
+                         and (self.solution is None or existing_partial)
+                         and output.search_status in {"NOT_STARTED", "WAITING_FOR_STABILITY"})
+        candidate = output.solution if full_fresh else preview if partial_fresh else None
+        fresh = candidate is not None
         if self.solution is None and not fresh:
             return ARDecision(status="WAIT_SOLUTION")
 
@@ -127,14 +144,14 @@ class ARSessionGate:
             if self.reference is None:
                 if occlusion_mask is not None and np.any(occlusion_mask):
                     return ARDecision(status="WAIT_CLEAN_REFERENCE")
-                matrix = np.asarray(output.solution["matrix"])
-                if matrix.shape != layout[:2] or np.any(matrix == "?"):
+                matrix = np.asarray(candidate["matrix"])
+                if not self._valid_candidate(matrix, layout, candidate.get("partial", False)):
                     return self._reject("INVALID_SOLUTION", redetect=True)
                 if np.mean(textured) < .65:
                     return ARDecision(status="WEAK_REFERENCE")
                 self.reference = current, textured
                 self.layout = layout
-                self.solution = deepcopy(output.solution)
+                self.solution = deepcopy(candidate)
             elif self.layout != layout:
                 return self._reject("GRID_LAYOUT_CHANGED", redetect=True)
 
@@ -173,10 +190,35 @@ class ARSessionGate:
             return self._reject("TRACKING_GAP", redetect=True, score=agreement)
 
         if fresh:
-            if not np.array_equal(output.solution["matrix"], self.solution["matrix"]):
-                return self._reject("MATRIX_CHANGED", redetect=True, score=agreement)
+            matrix = np.asarray(candidate["matrix"])
+            old = np.asarray(self.solution["matrix"])
+            partial = bool(candidate.get("partial", False))
+            if not self._valid_candidate(matrix, self.layout, partial):
+                return self._reject("INVALID_SOLUTION", redetect=True, score=agreement)
+            if not np.array_equal(matrix, old):
+                if not self.solution.get("partial", False):
+                    return self._reject("MATRIX_CHANGED", redetect=True, score=agreement)
+                # Filling unknown cells or revoking weak cells is not a new
+                # puzzle. The new exact paths must come from the new evidence.
+                shared = (old != "?") & (matrix != "?")
+                if shared.mean() < .80:
+                    return self._reject("MATRIX_CHANGED", redetect=True, score=agreement)
+                mismatch = float(np.mean(old[shared] != matrix[shared]))
+                if mismatch > .02 or (mismatch > 0 and agreement < .92):
+                    return self._reject("MATRIX_CHANGED", redetect=True, score=agreement)
+                self.solution = deepcopy(candidate)
+            elif self.solution.get("partial", False) != partial:
+                self.solution = deepcopy(candidate)
             self.suspended = self.contradicted = False
-            return ARDecision(self.solution, "VERIFIED", agreement)
+            return ARDecision(self.solution, "PARTIAL_VERIFIED" if partial else "VERIFIED", agreement)
+
+        # Do not keep displaying a preview if a new stable OCR observation
+        # revoked its supporting consensus. Motion-only frames can still use
+        # the existing geometric/image-identity gate below.
+        if (self.solution.get("partial", False) and output.frame_stable
+                and getattr(output, "recognition_accepted", False)):
+            self.suspended = True
+            return ARDecision(status="WAIT_FRESH_READING", identity_score=agreement)
 
         reading = getattr(output, "reading_matrix", None)
         reading_ok = reading is None
@@ -186,7 +228,7 @@ class ARSessionGate:
             current_matrix = np.asarray(reading)
             cached_matrix = np.asarray(self.solution["matrix"])
             if current_matrix.shape == cached_matrix.shape:
-                known = current_matrix != "?"
+                known = (current_matrix != "?") & (cached_matrix != "?")
                 if known.any():
                     mismatch = float(np.mean(current_matrix[known] != cached_matrix[known]))
                 if known.mean() >= .70:
@@ -212,4 +254,5 @@ class ARSessionGate:
             self.suspended = False
         if self.suspended:
             return ARDecision(status="WAIT_FRESH_READING", identity_score=agreement)
-        return ARDecision(self.solution, "TRACKING_VERIFIED", agreement)
+        status = "PARTIAL_TRACKING_VERIFIED" if self.solution.get("partial", False) else "TRACKING_VERIFIED"
+        return ARDecision(self.solution, status, agreement)

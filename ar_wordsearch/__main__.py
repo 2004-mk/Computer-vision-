@@ -64,7 +64,7 @@ def run(args):
                   "recognition_submitted","recognition_accepted","search_status","known_cells",
                   "worker_median_ms","periodic_anchor_check","drift_check","drift_corner_error_px",
                   "vote_count","consensus_known_cells","stability_count","vote_resume",
-                  "recovery_status","fast_recovery_ms","recovery_prepare_ms","overlay_build_ms"]
+                  "recovery_status","fast_recovery_ms","recovery_prepare_ms","overlay_build_ms","partial_known_cells","partial_found_words"]
         with metrics.open("w",newline="",encoding="utf-8") as file:
             writer=csv.DictWriter(file,fieldnames=fields)
             writer.writeheader()
@@ -96,6 +96,7 @@ def run(args):
                     tracking=pipeline.runtime.tracker.last_result or {}
                     reading=getattr(out,"reading_matrix",None)
                     worker_times=pipeline.runtime.async_reader.worker_times
+                    partial = out.partial_solution
                     writer.writerow(dict(frame=loop_count,width=frame.shape[1],height=frame.shape[0],
                         session=out.session_id,state=out.state,ar_status=result.status,
                         fps=round(measured,3),processing_ms=round(result.processing_ms,3),
@@ -118,7 +119,9 @@ def run(args):
                         vote_count=out.vote_count,consensus_known_cells=out.consensus_known_cells,
                         stability_count=out.stability_count,vote_resume=out.vote_resume,
                         recovery_status=result.recovery_status,fast_recovery_ms=result.recovery_ms,
-                        recovery_prepare_ms=result.recovery_prepare_ms,overlay_build_ms=result.overlay_build_ms))
+                        recovery_prepare_ms=result.recovery_prepare_ms,overlay_build_ms=result.overlay_build_ms,
+                        partial_known_cells=None if partial is None else partial["confirmed_cells"],
+                        partial_found_words=None if partial is None else partial["found_words"]))
                 if key in (ord("q"),27): break
                 if key==ord("r"):
                     pipeline.reset()

@@ -60,8 +60,12 @@ def _normalize_matches(solution, rows, cols):
         seen_words.add(word)
         found = bool(item["found"])
         status = item.get("status", "exact" if found else "not_found")
-        if status not in {"exact", "tolerant", "not_found"} or found != (status != "not_found"):
+        if status not in {"exact", "tolerant", "not_found", "pending"} or found != (status in {"exact", "tolerant"}):
             raise ValueError(f"Invalid result status: {word}")
+        if solution.get("partial", False) and status not in {"exact", "pending"}:
+            raise ValueError("Partial solutions must be exact or pending")
+        if status == "pending" and not solution.get("partial", False):
+            raise ValueError("Pending words require a partial solution")
         matches = []
         seen_paths = set()
         for match in item["matches"]:

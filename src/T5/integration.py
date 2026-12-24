@@ -257,7 +257,9 @@ class ARPipeline:
 
             if decision.solution is not None and not redetect:
                 if self.detector.reference is None:
-                    if out.solution_valid and out.frame_stable:
+                    if out.frame_stable and (out.solution_valid or (
+                            decision.solution.get("partial", False)
+                            and getattr(out, "partial_solution", None) is not None)):
                         self._stable += 1
                     else:
                         self._stable = 0

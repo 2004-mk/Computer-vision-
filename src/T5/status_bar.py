@@ -29,7 +29,7 @@ def draw_status(result, words, fps, *, mirror=False, debug=False, paused=False):
     used=8
     for word in words:
         style=colors.get(word)
-        if style is None:
+        if style is None or style.status == "pending":
             color=(190,190,190)
         elif style.status=="not_found":
             color=(95,95,255)
