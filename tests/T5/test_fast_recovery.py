@@ -35,6 +35,37 @@ class RecoveryTests(unittest.TestCase):
         self.assertIsNone(cell_agreement(a,b))
         self.assertFalse(identity_ok(a,b))
 
+    def test_reference_job_is_nonblocking_and_reset_discards_stale_result(self):
+        from threading import Event
+        from types import SimpleNamespace
+        started, release = Event(), Event()
+        r = FastRecovery()
+        def slow_prepare(frame, key):
+            started.set()
+            if not release.wait(2):
+                raise RuntimeError("Capture was not released")
+            return key, 100.
+        r._prepare = slow_prepare
+        gate = SimpleNamespace(solution={"matrix": np.full((8,8), "A")},
+                               reference=None, layout=None)
+        detector = SimpleNamespace(reference=np.zeros((4,4)), layout=None)
+        try:
+            r.request_capture(np.zeros((128,128,3), np.uint8), geometry(), gate, detector, None, 1.)
+            self.assertTrue(started.wait(1))
+            self.assertTrue(r.preparing)
+            self.assertIsNone(r.key)
+            r.arm(1.1)
+            self.assertTrue(r.active(1.2))
+            r.clear()
+            release.set()
+            r._pending[1].result(timeout=2)
+            r.poll()
+            self.assertIsNone(r.key)
+            self.assertFalse(r.active(1.3))
+        finally:
+            release.set()
+            r.close()
+
     def test_armed_cache_expires(self):
         r = FastRecovery()
         r.key = {"verified":True}
@@ -52,6 +83,8 @@ class OfflineRecovery(FastRecovery):
                         layout=gate.layout,occlusion_reference=detector.reference.copy(),
                         occlusion_layout=detector.layout,overlay=overlay,
                         image=_offline_align(frame,g))
+    def request_capture(self,frame,g,gate,detector,overlay,timestamp):
+        self.capture(frame,g,gate,detector,overlay,timestamp)
     def propose(self,frame,timestamp):
         g = geometry(10)
         return g if self.verify(frame,g) else None
@@ -106,8 +139,26 @@ class PipelineRecoveryTests(unittest.TestCase):
                  recognition_status="JOB_SUBMITTED",full_detection=True)
         r=self.step(o,other)
         self.assertFalse(r.words)
-        self.assertIsNone(self.pipeline.recovery.key)
+        # A failed ordinary detection is not proof of replacement; the
+        # bounded key may survive, but the wrong paper never receives an overlay.
+        self.assertNotEqual(r.status, "FAST_RECOVERED")
         np.testing.assert_array_equal(r.image,other)
+
+    def test_ordinary_detection_preserves_key_and_recovers_in_lock(self):
+        self.lock_and_lose()
+        self.pipeline.recovery.propose = lambda *_: None  # force ordinary T2 path
+        self.runtime.tracker.reanchor_verified_geometry = lambda *_: True
+        shifted = np.zeros((128,148,3), np.uint8)
+        shifted[:,10:138] = self.image
+        r = self.step(moving(5, session_id=2, geometry=geometry(10), state="LOCK",
+            tracking_good=False, full_detection=True, recognition_status="BLOCKED_BY_STATE_LOCK"), shifted)
+        self.assertFalse(r.words)  # detected pose only, not yet tracked
+        self.assertIsNotNone(self.pipeline.recovery.key)
+        r = self.step(moving(6, session_id=2, geometry=geometry(10), state="LOCK",
+            frame_stable=False, recognition_status="BLOCKED_BY_STATE_LOCK"), shifted)
+        self.assertEqual(r.status, "FAST_RECOVERED")
+        self.assertTrue(r.words)
+        self.assertEqual(r.overlay_builds, 1)
 
     def test_manual_reset_discards_key(self):
         self.lock_and_lose()
@@ -149,3 +200,16 @@ class PipelineRecoveryTests(unittest.TestCase):
         tracker=IntegratedT2T4Tracker()
         self.assertTrue(tracker.recover_from_geometry(moved,found))
         self.assertTrue(tracker.initialized)
+        # Ordinary redetection can choose a different warp size, with a
+        # different starting corner. Recover the old canonical layout first.
+        detected = deepcopy(found)
+        detected["warp_width"] = 450
+        detected["warp_height"] = 450
+        detected["corners"] = np.roll(corners + [32,16], 1, axis=0).astype(np.float32)
+        detected["destination_points"] = np.float32([[0,0],[449,0],[449,449],[0,449]])
+        detected["homography_matrix"] = cv.getPerspectiveTransform(detected["corners"], detected["destination_points"])
+        detected["inverse_homography_matrix"] = np.linalg.inv(detected["homography_matrix"])
+        new_g = r.canonical_geometry(moved, detected)
+        self.assertIsNotNone(new_g)
+        self.assertEqual(new_g["warp_width"], 400)
+        np.testing.assert_allclose(new_g["corners"], corners + [32,16], atol=2.)

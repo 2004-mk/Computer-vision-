@@ -6,7 +6,7 @@ def camera_backend(name):
 
 def list_cameras(backend, count=8, size=(1280, 720)):
     import cv2
-    from src.video_source import VideoSource
+    from src.T1.video_source import VideoSource
 
     devices = []
     for index in range(count):
@@ -22,7 +22,7 @@ def list_cameras(backend, count=8, size=(1280, 720)):
 
 def preview_camera(index, backend, size):
     import cv2
-    from src.video_source import VideoSource
+    from src.T1.video_source import VideoSource
 
     with VideoSource(index, camera_backend=camera_backend(backend), camera_size=size) as source:
         print(f"Camera {index}, backend {source.backend_name}. Q or Escape to exit.")

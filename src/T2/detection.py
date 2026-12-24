@@ -1,8 +1,8 @@
 import cv2
 import numpy as np
 
-from src.live_loop import prepare_detection_frame
-from src.thresholding import adaptive_gaussian_threshold
+from src.T1.live_loop import prepare_detection_frame
+from src.T1.thresholding import adaptive_gaussian_threshold
 from .geometry import (calculate_quad_dimensions, calculate_cell_boundaries, convex_quad,
                        order_corners, validate_t2_geometry)
 from .projection import projection_centers, validate_grid_structure

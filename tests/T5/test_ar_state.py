@@ -143,6 +143,31 @@ class ARStateTests(unittest.TestCase):
         self.start()
         self.assertEqual(self.gate.update(self.image, moving(1), 1.03).status, "STALE_FRAME")
 
+    def test_gap_with_independently_verified_identity(self):
+        self.start()
+        r = self.gate.update(self.image, moving(), 2., verify_identity=lambda: True)
+        self.assertEqual(r.status, "TRACKING_VERIFIED")
+        self.assertFalse(r.request_redetection)
+
+    def test_noisy_reading_can_resume_without_full_ocr(self):
+        self.start()
+        raw = np.full((8, 8), "A")
+        raw[0, :2] = "B"  # two noisy cells: not a confirmed new puzzle
+        r = self.gate.update(self.image, moving(search_status="WAITING_FOR_STABILITY",
+            reading_matrix=raw, recognition_status="RESULT_ACCEPTED"), 1.03)
+        self.assertIsNone(r.solution)
+        r = self.gate.update(self.image, moving(3), 1.06, verify_identity=lambda: True)
+        self.assertEqual(r.status, "TRACKING_VERIFIED")
+
+    def test_strong_contradiction_cannot_be_cleared_by_visual_callback(self):
+        self.start()
+        raw = np.full((8, 8), "B")
+        r = self.gate.update(self.image, moving(search_status="WAITING_FOR_STABILITY",
+            reading_matrix=raw, recognition_status="RESULT_ACCEPTED"), 1.03, verify_identity=lambda: True)
+        self.assertIsNone(r.solution)
+        self.assertIsNone(self.gate.update(self.image, moving(3), 1.06,
+            verify_identity=lambda: True).solution)
+
     def test_partial_occlusion_and_blank(self):
         self.start()
         image = self.image.copy()

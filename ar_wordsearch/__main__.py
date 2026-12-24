@@ -30,7 +30,7 @@ def parser():
 
 def run(args):
     import cv2 as cv
-    from src.video_source import VideoSource
+    from src.T1.video_source import VideoSource
     from src.T5.integration import ARPipeline
     from src.T5.status_bar import draw_status
     from .cameras import camera_backend
@@ -64,7 +64,7 @@ def run(args):
                   "recognition_submitted","recognition_accepted","search_status","known_cells",
                   "worker_median_ms","periodic_anchor_check","drift_check","drift_corner_error_px",
                   "vote_count","consensus_known_cells","stability_count","vote_resume",
-                  "recovery_status","fast_recovery_ms"]
+                  "recovery_status","fast_recovery_ms","recovery_prepare_ms","overlay_build_ms"]
         with metrics.open("w",newline="",encoding="utf-8") as file:
             writer=csv.DictWriter(file,fieldnames=fields)
             writer.writeheader()
@@ -117,7 +117,8 @@ def run(args):
                         drift_check=tracking.get("drift_check"),drift_corner_error_px=tracking.get("drift_corner_error_px"),
                         vote_count=out.vote_count,consensus_known_cells=out.consensus_known_cells,
                         stability_count=out.stability_count,vote_resume=out.vote_resume,
-                        recovery_status=result.recovery_status,fast_recovery_ms=result.recovery_ms))
+                        recovery_status=result.recovery_status,fast_recovery_ms=result.recovery_ms,
+                        recovery_prepare_ms=result.recovery_prepare_ms,overlay_build_ms=result.overlay_build_ms))
                 if key in (ord("q"),27): break
                 if key==ord("r"):
                     pipeline.reset()

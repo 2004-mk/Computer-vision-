@@ -61,7 +61,8 @@ class ARSessionGate:
     HOLD_RECOGNITION = {"Excessive Motion", "Motion Blur Detected", "Unstable Frame",
                         "WORKER_BUSY", "READ_INTERVAL", "JOB_SUBMITTED", "NO_PENDING_JOB",
                         "CURRENT_FRAME_UNSTABLE", "RESULT_ACCEPTED", "STALE_RESULT",
-                        "EXPIRED_RESULT", "RECOGNITION_FAILED", "WORKER_EXCEPTION"}
+                        "EXPIRED_RESULT", "RECOGNITION_FAILED", "WORKER_EXCEPTION",
+                        "BLOCKED_BY_STATE_LOCK"}
 
     def __init__(self, *, align=aligned_grid, min_similarity=.65, min_agreement=.80,
                  max_gap=.5):
@@ -74,6 +75,8 @@ class ARSessionGate:
     def reset(self):
         self.session = self.solution = self.reference = self.layout = None
         self.blocked = self.suspended = False
+        self.recovered = False
+        self.contradicted = False
         self.last_time = self.last_frame = None
 
     def _reject(self, status, *, redetect=False, score=None):
@@ -82,7 +85,7 @@ class ARSessionGate:
         return ARDecision(status=status, identity_score=score,
                           request_redetection=redetect)
 
-    def update(self, frame, output, timestamp, *, occlusion_mask=None):
+    def update(self, frame, output, timestamp, *, occlusion_mask=None, verify_identity=None):
         session_changed = output.session_id != self.session
         if session_changed:
             self.reset()
@@ -94,8 +97,7 @@ class ARSessionGate:
         if self.last_frame is not None and (output.frame_id <= self.last_frame
                 or timestamp <= self.last_time):
             return self._reject("STALE_FRAME", redetect=True)
-        if self.solution is not None and timestamp-self.last_time > self.max_gap:
-            return self._reject("TRACKING_GAP", redetect=True)
+        gap = self.solution is not None and self.last_time is not None and timestamp-self.last_time > self.max_gap
         self.last_time, self.last_frame = timestamp, output.frame_id
 
         if output.new_puzzle or output.search_status == "NEW_PUZZLE":
@@ -109,7 +111,8 @@ class ARSessionGate:
             if self.solution is not None:
                 return self._reject("TRACKING_LOST", redetect=True)
             return ARDecision(status="WAIT_TRACKING")
-        if output.state not in {"READ", "TRACK"}:
+        if output.state not in {"READ", "TRACK"} and not (
+                output.state == "LOCK" and self.recovered and self.solution is not None):
             return self._reject("INVALID_STATE", redetect=True) if self.solution is not None else ARDecision(status="WAIT_TRACKING")
 
         fresh = (output.solution_valid and output.solution is not None
@@ -158,24 +161,41 @@ class ARSessionGate:
         except (ValueError, KeyError, TypeError, np.linalg.LinAlgError):
             return self._reject("INVALID_GEOMETRY", redetect=True)
 
+        # A long processing interval is not a geometric failure in itself.
+        # Require the stronger, per-cell identity check before rendering again.
+        def strict_identity():
+            # A very small mask may be sensor noise, but the callback must
+            # still verify every cell (including masked cells).
+            return (verify_identity is not None
+                    and (occlusion_mask is None or np.mean(occlusion_mask != 0) <= .02)
+                    and agreement >= .92 and verify_identity())
+        if gap and not strict_identity():
+            return self._reject("TRACKING_GAP", redetect=True, score=agreement)
+
         if fresh:
             if not np.array_equal(output.solution["matrix"], self.solution["matrix"]):
                 return self._reject("MATRIX_CHANGED", redetect=True, score=agreement)
-            self.suspended = False
+            self.suspended = self.contradicted = False
             return ARDecision(self.solution, "VERIFIED", agreement)
 
         reading = getattr(output, "reading_matrix", None)
         reading_ok = reading is None
         consistent_reading = False
+        mismatch = None
         if reading is not None:
             current_matrix = np.asarray(reading)
             cached_matrix = np.asarray(self.solution["matrix"])
             if current_matrix.shape == cached_matrix.shape:
                 known = current_matrix != "?"
-                if known.mean() >= .70:
+                if known.any():
                     mismatch = float(np.mean(current_matrix[known] != cached_matrix[known]))
+                if known.mean() >= .70:
                     consistent_reading = mismatch == 0
                     reading_ok = consistent_reading or (agreement >= .92 and mismatch <= .02)
+                # A partial/noisy OCR result may not invalidate a verified pose.
+                # A substantial contradiction is never dismissed this way.
+                if (mismatch is None or mismatch <= .05) and not reading_ok and strict_identity():
+                    reading_ok = True
 
         waiting = (output.search_status == "WAITING_FOR_STABILITY"
                    and reading_ok and (consistent_reading or agreement >= .92))
@@ -183,8 +203,13 @@ class ARSessionGate:
         recognition_ok = (output.recognition_status in self.HOLD_RECOGNITION
                           or (occlusion_mask is not None and
                               output.recognition_status in {"AR Occlusion: Reading Deferred", "Excessive Occlusion"}))
+        if mismatch is not None and mismatch > .05:
+            self.contradicted = True
         if not reading_ok or not search_ok or not recognition_ok:
             self.suspended = True
+        elif self.suspended and not self.contradicted and (consistent_reading or strict_identity()):
+            # Restore after positive identity, not merely after a timer expires.
+            self.suspended = False
         if self.suspended:
             return ARDecision(status="WAIT_FRESH_READING", identity_score=agreement)
         return ARDecision(self.solution, "TRACKING_VERIFIED", agreement)

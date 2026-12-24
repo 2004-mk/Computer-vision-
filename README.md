@@ -43,9 +43,9 @@ Q/Esc exits; R resets; D toggles debug information; M mirrors the display only; 
 | T4 | State machine, reduced-resolution acquisition with full-resolution fallback, optical-flow tracking, asynchronous recognition, stable voting and solution cache |
 | T5 | Session identity verification, cached overlays, perspective projection, adaptive pose smoothing, occlusion handling, fast recovery and live status |
 
-The application entry point is `ar_wordsearch/`. The active runtime is in `src/`; T1 retains its original module paths. `notebooks/T1` through `notebooks/T5` demonstrate the shared implementations. `experiments/` contains evaluation and live validation tools. `tests/` contains focused unit and integration tests; historical patch scripts are isolated under `tests/fixtures/legacy/` and are not runtime dependencies. `data/`, `outputs/` and `reports/` preserve original inputs, measured evidence and reports.
+The application entry point is `ar_wordsearch/`. The active runtime is in `src/`; T1 through T5 are organized as packages under `src/T1` through `src/T5`. `notebooks/T1` through `notebooks/T5` demonstrate the shared implementations. `experiments/` contains evaluation and live validation tools. `tests/` contains focused unit and integration tests; historical patch scripts are isolated under `tests/fixtures/legacy/` and are not runtime dependencies. `data/`, `outputs/` and `reports/` preserve original inputs, measured evidence and reports.
 
-The refactor keeps classical computer vision. Recovering a previous puzzle requires both geometrical and image identity checks; a different or uncertain grid must be read again. It does not assume the previous solution is correct after tracking is lost.
+The refactor keeps classical computer vision. Recovering a previous puzzle requires both geometrical and image identity checks; a different or uncertain grid must be read again. It does not assume the previous solution is correct after tracking is lost. The motion-continuity follow-up checks marginal LK estimates against an independent T2 anchor and aligned appearance, prepares recovery references in the background, and restores verified overlays during reacquisition without waiting for new OCR. Live CSV fields `recovery_prepare_ms` and `overlay_build_ms` distinguish background reference preparation from overlay construction.
 
 ## Notebooks
 

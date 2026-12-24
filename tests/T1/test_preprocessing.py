@@ -4,9 +4,9 @@ import unittest
 
 import numpy as np
 
-from src.image_validation import validate_image, validate_odd_size
-from src.metrics import calculate_psnr
-from src.noise_models import add_gaussian_noise, add_salt_pepper_noise
+from src.T1.image_validation import validate_image, validate_odd_size
+from src.T1.metrics import calculate_psnr
+from src.T1.noise_models import add_gaussian_noise, add_salt_pepper_noise
 
 
 class PreprocessingTests(unittest.TestCase):
@@ -58,7 +58,7 @@ class PreprocessingTests(unittest.TestCase):
 class OpenCVPreprocessingTests(unittest.TestCase):
     def test_filters_match_opencv(self):
         import cv2
-        from src.image_filters import gaussian_filter, median_filter, bilateral_filter
+        from src.T1.image_filters import gaussian_filter, median_filter, bilateral_filter
         image = np.random.default_rng(3).integers(0, 256, (40, 50, 3), dtype=np.uint8)
         np.testing.assert_array_equal(gaussian_filter(image), cv2.GaussianBlur(image, (5, 5), 0))
         np.testing.assert_array_equal(median_filter(image), cv2.medianBlur(image, 5))
@@ -66,7 +66,7 @@ class OpenCVPreprocessingTests(unittest.TestCase):
 
     def test_thresholds(self):
         import cv2
-        from src.thresholding import otsu_threshold, adaptive_gaussian_threshold
+        from src.T1.thresholding import otsu_threshold, adaptive_gaussian_threshold
         image = np.tile(np.arange(64, dtype=np.uint8), (64, 1))
         threshold, binary = cv2.threshold(image, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
         actual, value = otsu_threshold(image)
@@ -77,7 +77,7 @@ class OpenCVPreprocessingTests(unittest.TestCase):
 
     def test_motion_blur(self):
         import cv2
-        from src.blur_models import create_motion_blur_kernel, motion_blur
+        from src.T1.blur_models import create_motion_blur_kernel, motion_blur
         kernel = create_motion_blur_kernel(15, 0)
         self.assertAlmostEqual(float(kernel.sum()), 1)
         self.assertEqual(np.count_nonzero(kernel), 15)
@@ -87,7 +87,7 @@ class OpenCVPreprocessingTests(unittest.TestCase):
             image, -1, kernel, borderType=cv2.BORDER_REFLECT101))
 
     def test_downscale_preserves_aspect_and_original(self):
-        from src.live_loop import prepare_detection_frame
+        from src.T1.live_loop import prepare_detection_frame
         image = np.zeros((720, 1280, 3), np.uint8)
         self.assertEqual(prepare_detection_frame(image).shape, (360, 640, 3))
         self.assertEqual(image.shape, (720, 1280, 3))

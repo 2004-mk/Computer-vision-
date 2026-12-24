@@ -16,7 +16,7 @@ States: SEARCH, LOCK, READ, TRACK, LOST.
 Render a solution only when state is TRACK and geometry_valid,
 tracking_good, frame_stable and solution_valid are all true.
 Use geometry homography_matrix and inverse_homography_matrix for coordinate mapping.
-Do not reuse an overlay after tracking loss or session change.
+T4 does not publish an unstable or old-session solution. T5 may reuse a cached overlay after a loss only after positive geometric and per-cell image identity verification.
 
 ## Mechanisms
 LK optical flow, RANSAC homography, quality gating, re-detection,

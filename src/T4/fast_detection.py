@@ -35,7 +35,7 @@ def lift_geometry(geometry, reduced_shape, original_shape):
 def detect_fast(frame, max_width=800):
     import cv2
     from src.T2.detection import detect_grid, refine_corners
-    from src.live_loop import prepare_detection_frame
+    from src.T1.live_loop import prepare_detection_frame
 
     reduced = prepare_detection_frame(frame, max_width) if frame.shape[1] > max_width else frame
     geometry = detect_grid(reduced, candidate_max_width=None)

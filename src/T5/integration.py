@@ -58,6 +58,8 @@ class ARFrame:
     overlay_builds: int = 0
     recovery_status: str = "NONE"
     recovery_ms: float | None = None
+    recovery_prepare_ms: float | None = None
+    overlay_build_ms: float | None = None
 
 
 class ARPipeline:
@@ -116,6 +118,8 @@ class ARPipeline:
         self.redetection_count += 1
 
     def close(self):
+        if self.recovery is not None:
+            self.recovery.close()
         self.runtime.close()
 
     def _current_mask(self, frame, geometry, session_id):
@@ -131,6 +135,8 @@ class ARPipeline:
 
     def _try_recovery(self, frame, timestamp):
         rec = self.recovery
+        if rec is not None:
+            rec.poll()
         if rec is None or not rec.active(timestamp) or self.runtime.tracker.initialized:
             return
         try:
@@ -142,29 +148,44 @@ class ARPipeline:
 
     def _restore_recovery(self, frame, out, timestamp):
         rec = self.recovery
-        if rec is None or not rec.active(timestamp) or not rec.matched:
+        if rec is None or not rec.active(timestamp) or rec.key is None:
             return False
-        if not (out.geometry_valid and out.tracking_good and out.frame_stable
-                and out.state in {"READ","TRACK"}):
+        if not out.geometry_valid or out.state not in {"LOCK", "READ", "TRACK"}:
             return False
         if out.new_puzzle or out.search_status in {"NEW_PUZZLE","CONFIRMING_NEW_PUZZLE"}:
             rec.clear()
             return False
+        if (out.solution_valid and out.solution is not None
+                and not np.array_equal(out.solution["matrix"], rec.key["solution"]["matrix"])):
+            rec.clear()
+            return False
+        if timestamp - rec.last_verify_failure < rec.retry_interval:
+            return False
         try:
+            # Traditional T2 redetection is just a new pose candidate. Keep the
+            # old reference and test the paper instead of throwing it away.
+            if not out.tracking_good:
+                canonical = rec.canonical_geometry(frame, out.geometry)
+                if canonical is not None and hasattr(self.runtime.tracker, "reanchor_verified_geometry"):
+                    rec.matched = self.runtime.tracker.reanchor_verified_geometry(frame, canonical)
+                if not rec.matched:
+                    rec.last_verify_failure = timestamp
+                return False
             if not rec.verify(frame,out.geometry):
-                rec.clear()
+                if not rec.matched:
+                    canonical = rec.canonical_geometry(frame, out.geometry)
+                    if canonical is not None and hasattr(self.runtime.tracker, "reanchor_verified_geometry"):
+                        rec.matched = self.runtime.tracker.reanchor_verified_geometry(frame, canonical)
+                rec.last_verify_failure = timestamp
                 return False
             key = rec.key
-            if (out.solution_valid and out.solution is not None
-                    and not np.array_equal(out.solution["matrix"],key["solution"]["matrix"])):
-                rec.clear()
-                return False
             self.gate.reset()
             self.gate.session = out.session_id
             self.gate.last_time = timestamp
             self.gate.solution = key["solution"]
             self.gate.reference = key["reference"]
             self.gate.layout = key["layout"]
+            self.gate.recovered = True
             self.detector.reference = key["occlusion_reference"].copy()
             self.detector.layout = key["occlusion_layout"]
             self.detector.session = out.session_id
@@ -203,15 +224,22 @@ class ARPipeline:
         if rec is not None:
             if out.new_puzzle or out.search_status in {"NEW_PUZZLE","CONFIRMING_NEW_PUZZLE"}:
                 rec.clear()
-            elif rec.active(timestamp) and out.full_detection and not getattr(out,"periodic_anchor_check",False):
-                if out.geometry_valid: rec.clear()
         restored = self._restore_recovery(frame,out,timestamp)
         recovery_status = "SEARCHING" if rec is not None and rec.active(timestamp) else "NONE"
         recovery_ms = None
         result = self._result
         visible_mask = None if result is None or not result.mask.any() else self.detector.rectified_mask(result,out.geometry,size=128)
         trusted_before = self.gate.solution is not None and not self.gate.suspended
-        decision = self.gate.update(frame,out,timestamp,occlusion_mask=visible_mask)
+        def verify_identity():
+            if rec is None or rec.key is None or rec.key["layout"] != self.gate.layout:
+                return False
+            try:
+                return rec.verify(frame, out.geometry)
+            except self._errors:
+                return False
+        decision = self.gate.update(frame,out,timestamp,occlusion_mask=visible_mask,
+                                    verify_identity=verify_identity)
+        overlay_build_ms = None
         view = frame
         rendered_words = ()
         pose = delta = None
@@ -249,7 +277,9 @@ class ARPipeline:
                         status = "POSE_RECHECK"
                     else:
                         if decision.solution is not self._solution:
+                            build_start = perf_counter()
                             self._overlay = self.builder.build(out.geometry,decision.solution,session_id=out.session_id)
+                            overlay_build_ms = (perf_counter()-build_start)*1000
                             self._solution = decision.solution
                         pose = self.smoother.update(out.geometry,timestamp,session_id=out.session_id)
                         projected = self.projector.project(self._overlay,pose,frame.shape)
@@ -279,17 +309,17 @@ class ARPipeline:
         elif restored:
             redetect = True
             if rec is not None: rec.clear()
-        if (rec is not None and rec.key is None and not redetect
+        if (rec is not None and not rec.has_reference and not redetect
                 and decision.status=="VERIFIED" and rendered_words
                 and result is not None and result.ratio <= .01 and out.frame_stable):
             try:
-                rec.capture(frame,out.geometry,self.gate,self.detector,self._overlay,timestamp)
+                rec.request_capture(frame,out.geometry,self.gate,self.detector,self._overlay,timestamp)
             except self._errors:
                 pass
         if redetect:
             view = frame
             rendered_words = ()
-            keep = (rec is not None and rec.key is not None and trusted_before
+            keep = (rec is not None and rec.has_reference and trusted_before
                     and status in {"TRACKING_LOST","TRACKING_GAP","IDENTITY_UNCERTAIN",
                                    "EXCESSIVE_OCCLUSION","POSE_RECHECK"})
             if keep: rec.arm(timestamp)
@@ -300,4 +330,4 @@ class ARPipeline:
                        None if result is None else result.ratio,delta,
                        None if pose is None else pose["corners"],
                        (perf_counter()-start)*1000,redetect,self.builder.build_count,
-                       recovery_status,recovery_ms)
+                       recovery_status,recovery_ms,None if rec is None else rec.prepare_ms,overlay_build_ms)

@@ -302,16 +302,37 @@ class IntegratedT2T4Tracker:
             result.update(inlier_count=count, inlier_ratio=ratio, reprojection_error=error)
             good, reason = evaluate_tracking_quality(H, result["tracked_count"], count, ratio,
                                                      error, old, data["corners"])
+            # A marginal RANSAC ratio alone must not discard an otherwise
+            # plausible pose. Confirm it independently with T2 AND appearance.
             if not good:
-                return self.register_failure(result, reason, started)
-            data = update_t2_tracking_geometry(data, H)
+                if (reason != "Low Inlier Ratio" or ratio < .60 or count < 60
+                        or error > 1.5 or not spatial_distribution_ok(old, data["corners"])):
+                    return self.register_failure(result, reason, started)
+                candidate = update_t2_tracking_geometry(data, H)
+                result["full_detection"] = True
+                corrected, drift = self.correct_drift(candidate, self._detect(frame, allow_full=False))
+                result["drift_corner_error_px"] = drift
+                result["drift_check"] = "MARGINAL_REJECTED"
+                if (corrected is None or not spatial_distribution_ok(new, corrected["corners"])
+                        or not self._appearance_matches(data, corrected, gray)):
+                    return self.register_failure(result, reason, started)
+                data = corrected
+                result["drift_check"] = "MARGINAL_CONFIRMED"
+                self.successful_detections += 1
+            else:
+                data = update_t2_tracking_geometry(data, H)
             data.update(prev_gray=gray, prev_points=new.reshape(-1, 1, 2).astype(np.float32))
             metrics, visible = self._metrics(data, gray)
             if visible < INTEGRATED_MIN_VISIBLE_RATIO:
                 return self.register_failure(result, "Grid Outside Frame", started)
             blur = calculate_blur_score(gray, data["corners"])
             motion = calculate_point_motion(old, new)
-            if (count < INTEGRATED_REFRESH_THRESHOLD and
+            if result["drift_check"] == "MARGINAL_CONFIRMED":
+                # Seed fresh features immediately after an independently checked pose.
+                if self._refresh(data, gray):
+                    result["feature_refreshed"] = True
+                    self.feature_refresh_count += 1
+            elif (count < INTEGRATED_REFRESH_THRESHOLD and
                     self.total_frames - self.last_refresh_frame >= INTEGRATED_REFRESH_INTERVAL):
                 if self._refresh(data, gray, minimum=count + 1):
                     result["feature_refreshed"] = True
@@ -345,6 +366,21 @@ class IntegratedT2T4Tracker:
             return self.finalize_result(result, started)
         except (ValueError, KeyError, cv2.error, np.linalg.LinAlgError):
             return self.register_failure(result, "Invalid Updated Geometry", started)
+
+    @staticmethod
+    def _appearance_matches(previous, current, gray):
+        from .recognition_stability import identity_agreement
+
+        def aligned(image, geometry):
+            w, h = geometry["warp_width"], geometry["warp_height"]
+            H = np.diag([127 / (w - 1), 127 / (h - 1), 1.]) @ geometry["homography_matrix"]
+            return cv2.warpPerspective(image, H, (128, 128))
+        return identity_agreement(aligned(previous["prev_gray"], previous),
+                                  aligned(gray, current)) >= .92
+
+    def reanchor_verified_geometry(self, frame, geometry):
+        """Replace a newly detected pose with an identity-verified canonical layout."""
+        return self._seed(frame, geometry)
 
     def _metrics(self, data, gray):
         metrics = measure_grid_geometry(data["corners"], data["grid_rows"],

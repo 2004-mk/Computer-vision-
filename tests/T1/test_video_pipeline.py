@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def load_module(name, fake_cv, modules=None):
-    spec = importlib.util.spec_from_file_location(f"src.{name}_test", ROOT / "src" / f"{name}.py")
+    spec = importlib.util.spec_from_file_location(f"src.T1.{name}_test", ROOT / "src" / "T1" / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
     with patch.dict(sys.modules, {"cv2": fake_cv, **(modules or {})}):
         spec.loader.exec_module(module)
@@ -98,7 +98,7 @@ class VideoPipelineTests(unittest.TestCase):
 
     def test_capture_metadata_and_duplicate_scenario(self):
         capture = load_module("live_testing_capture", self.cv, {
-            "src.video_source": self.video, "src.live_loop": self.loop})
+            "src.T1.video_source": self.video, "src.T1.live_loop": self.loop})
         self.capture.read.return_value = (True, self.frame)
         self.cv.waitKey.side_effect = [ord("1"), ord("1"), ord("q")]
         with tempfile.TemporaryDirectory() as folder:
@@ -117,7 +117,7 @@ class VideoPipelineTests(unittest.TestCase):
 class RealSourceTests(unittest.TestCase):
     def test_image_directory_reads_real_pixels(self):
         import cv2
-        from src.video_source import VideoSource
+        from src.T1.video_source import VideoSource
         with tempfile.TemporaryDirectory() as folder:
             image = np.full((20, 30, 3), 120, np.uint8)
             self.assertTrue(cv2.imwrite(str(Path(folder) / "test.png"), image))

@@ -56,7 +56,7 @@ def save_snapshot(folder, frame, result, pipeline, index):
 
 def capture(args):
     import cv2 as cv
-    from src.video_source import VideoSource
+    from src.T1.video_source import VideoSource
     from ar_wordsearch.cameras import camera_backend
     from src.T5.integration import ARPipeline
     from src.T5.status_bar import draw_status

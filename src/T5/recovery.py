@@ -1,4 +1,6 @@
 from copy import deepcopy
+from concurrent.futures import ThreadPoolExecutor
+from time import perf_counter
 import numpy as np
 
 from .projection import project_points
@@ -45,22 +47,39 @@ class FastRecovery:
     def __init__(self, *, lifetime=4., retry_interval=.15):
         self.lifetime, self.retry_interval = lifetime,retry_interval
         self._orb = None
+        self._executor = None
+        self._pending = None
+        self._generation = 0
+        self.prepare_ms = None
         self.clear()
         self.attempts = self.successes = 0
 
     def clear(self):
+        self._generation += 1
+        if self._pending is not None:
+            self._pending[1].cancel()
         self.key = None
         self.lost_at = None
         self.matched = False
         self.last_attempt = -1e9
+        self.last_verify_failure = -1e9
+
+    @property
+    def preparing(self):
+        return self._pending is not None and self._pending[0] == self._generation
+
+    @property
+    def has_reference(self):
+        return self.key is not None or self.preparing
 
     def arm(self, timestamp):
-        if self.key is not None and self.lost_at is None:
+        if self.has_reference and self.lost_at is None:
             self.lost_at = timestamp
             self.matched = False
+            self.last_verify_failure = -1e9
 
     def active(self, timestamp):
-        if self.lost_at is None or self.key is None:
+        if self.lost_at is None or not self.has_reference:
             return False
         if not 0 <= timestamp-self.lost_at <= self.lifetime:
             self.clear()
@@ -105,29 +124,93 @@ class FastRecovery:
         xy = (np.array([point.pt for point in points], np.float32) + .5) * scale - .5
         return xy.astype(np.float32), descriptors
 
-    def capture(self,frame,g,gate,detector,overlay,timestamp):
+    @staticmethod
+    def _snapshot(g, gate, detector, overlay):
+        return dict(geometry={k:deepcopy(g[k]) for k in KEYS},
+                    solution=deepcopy(gate.solution), reference=deepcopy(gate.reference),
+                    layout=gate.layout, occlusion_reference=detector.reference.copy(),
+                    occlusion_layout=detector.layout, overlay=overlay)
+
+    def _prepare(self, frame, key):
+        started = perf_counter()
+        g = key["geometry"]
+        cells = self._cells(frame, g)
+        if not identity_ok(cells, cells):
+            return None, (perf_counter()-started)*1000
+        # The cell reference is valuable even if ORB finds too few points:
+        # ordinary T2 redetection can still verify the same paper.
+        points, descriptors = self._features(frame, g["corners"])
+        if descriptors is None or len(points) < 40:
+            descriptors = None
+        key.update(points=points, descriptors=descriptors, cells=cells)
+        return key, (perf_counter()-started)*1000
+
+    def capture(self, frame, g, gate, detector, overlay, timestamp):
+        """Synchronous helper for offline evaluation; live code uses request_capture."""
         if timestamp-self.last_attempt < .5:
             return
-        self.last_attempt = timestamp
-        points, descriptors = self._features(frame, g['corners'])
-        if descriptors is None or len(points)<40:
+        self.key, self.prepare_ms = self._prepare(frame, self._snapshot(g, gate, detector, overlay))
+        self.last_attempt = -1e9 if self.key is not None else timestamp
+
+    def request_capture(self, frame, g, gate, detector, overlay, timestamp):
+        self.poll()
+        if self.key is not None or self._pending is not None or timestamp-self.last_attempt < .5:
             return
-        cells = self._cells(frame,g)
-        if not identity_ok(cells,cells): return
-        self.key = dict(geometry={k:deepcopy(g[k]) for k in KEYS},
-                        points=points,
-                        descriptors=descriptors,cells=cells,
-                        solution=deepcopy(gate.solution),reference=deepcopy(gate.reference),
-                        layout=gate.layout,occlusion_reference=detector.reference.copy(),
-                        occlusion_layout=detector.layout,overlay=overlay)
-        self.last_attempt = -1e9
+        self.last_attempt = timestamp
+        if self._executor is None:
+            self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="ar-recovery")
+        snapshot = self._snapshot(g, gate, detector, overlay)
+        self._pending = (self._generation, self._executor.submit(self._prepare, frame.copy(), snapshot))
+
+    def poll(self):
+        if self._pending is None or not self._pending[1].done():
+            return
+        generation, future = self._pending
+        self._pending = None
+        if generation != self._generation:
+            return  # A user reset or confirmed replacement invalidated this job.
+        try:
+            self.key, self.prepare_ms = future.result()
+        except Exception:
+            self.key = None  # Recovery is optional; OCR and tracking still run.
+        if self.key is not None:
+            self.last_attempt = -1e9
+
+    def close(self):
+        self.clear()
+        if self._executor is not None:
+            self._executor.shutdown(wait=True, cancel_futures=True)
+
+    def canonical_geometry(self, frame, detected):
+        """Reproject the saved cell layout onto newly detected corners, then
+        verify every cell. Different T2 warp sizes/order must not erase a solution."""
+        if self.key is None:
+            return None
+        if self.verify(frame, detected):
+            return detected
+        import cv2 as cv
+        original = self.key["geometry"]
+        if sorted((original["grid_rows"], original["grid_columns"])) != sorted(
+                (detected["grid_rows"], detected["grid_columns"])):
+            return None
+        corners = np.asarray(detected["corners"], np.float32).reshape(4, 2)
+        old = np.asarray(original["corners"], np.float32)
+        if not cv.isContourConvex(corners) or cv.contourArea(old, oriented=True) * cv.contourArea(corners, oriented=True) <= 0:
+            return None
+        for offset in range(4):
+            observed = np.ascontiguousarray(np.roll(corners, offset, axis=0))
+            motion = cv.getPerspectiveTransform(old, observed)
+            g = geometry_after_motion(original, motion)
+            if self.verify(frame, g):
+                return g
+        return None
 
     def verify(self,frame,geometry):
         return self.key is not None and _layout(geometry)==self.key["layout"] and identity_ok(
             self.key["cells"], self._cells(frame,geometry))
 
     def propose(self,frame,timestamp):
-        if not self.active(timestamp) or timestamp-self.last_attempt < self.retry_interval:
+        if not self.active(timestamp) or self.key is None or self.key.get("descriptors") is None or timestamp-self.last_attempt < self.retry_interval:
             return None
         self.last_attempt = timestamp
         self.attempts += 1

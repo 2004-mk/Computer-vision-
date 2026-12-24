@@ -359,7 +359,7 @@ class T4StatefulRuntime:
         output.session_id = self.session_id
         state_allowed = self.state_controller.recognition_allowed()
         if not allowed or not state_allowed:
-            preserve = state_allowed and output.tracking_good and (not output.full_detection) and (reason in {
+            preserve = state_allowed and output.tracking_good and (not output.full_detection or output.periodic_anchor_check) and (reason in {
                 'Excessive Motion',
                 'Motion Blur Detected',
                 'Unstable Frame',
