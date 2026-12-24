@@ -40,7 +40,7 @@ Board Games and Music remain reserved for the held-out evaluation.
 Run the comparison again from the repository root.
 
 ```bash
-python -m src.T3.evaluate_tolerant_search
+python -m experiments.T3.evaluate_tolerant_search
 ```
 
 [Notebook](../../notebooks/T3/02_Word_Search_and_Orientation.ipynb) · [Evaluation CSV](tolerant_search_evaluation.csv) · [FLOWER example](tolerant_search_example.png)

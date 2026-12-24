@@ -35,13 +35,13 @@ Regenerate the crops and maps from the repository root with Python, NumPy and
 OpenCV installed:
 
 ```bash
-python -m src.T3.prepare_fixtures
+python -m experiments.T3.prepare_fixtures
 ```
 
 For a different cell resolution, use a separate output directory:
 
 ```bash
-python -m src.T3.prepare_fixtures --cell-size 32 --output-dir /tmp/t3-cells-32
+python -m experiments.T3.prepare_fixtures --cell-size 32 --output-dir /tmp/t3-cells-32
 ```
 
 ## Letter templates

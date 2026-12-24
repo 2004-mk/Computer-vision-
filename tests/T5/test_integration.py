@@ -161,8 +161,7 @@ class IntegrationPatchTests(unittest.TestCase):
     def test_guarded_patch_and_idempotence(self):
         sys.path.insert(0,str(ROOT/"notebooks/T5"))
         from apply_t5_integration_patch import apply_integration_patch
-        backup=ROOT/"src/T4/runtime.py.t5-original"
-        source=(backup if backup.exists() else ROOT/"src/T4/runtime.py").read_bytes()
+        source = (ROOT / "tests/fixtures/legacy/t4_runtime_before_patches.txt").read_bytes()
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"runtime.py";p.write_bytes(source)
             self.assertIn("enabled",apply_integration_patch(p))

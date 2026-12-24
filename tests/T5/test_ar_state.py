@@ -207,8 +207,7 @@ class PatchTests(unittest.TestCase):
         spec = importlib.util.spec_from_file_location("patch", ROOT/"notebooks/T5/apply_t5_tracking_patch.py")
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        backup = ROOT/"src/T4/runtime.py.t5-original"
-        source = (backup if backup.exists() else ROOT/"src/T4/runtime.py").read_bytes()
+        source = (ROOT / "tests/fixtures/legacy/t4_runtime_before_patches.txt").read_bytes()
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp)/"runtime.py"
             path.write_bytes(source)

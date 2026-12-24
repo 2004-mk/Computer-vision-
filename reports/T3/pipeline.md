@@ -45,7 +45,7 @@ The evaluation covers post-warp crops. Camera-wide behavior and video
 throughput are evaluated with the integrated application.
 
 ```bash
-python -m src.T3.evaluate_pipeline
+python -m experiments.T3.evaluate_pipeline
 python -m unittest discover -s tests/T3 -v
 ```
 

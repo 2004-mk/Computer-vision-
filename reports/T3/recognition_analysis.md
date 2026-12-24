@@ -53,5 +53,5 @@ template preparation. Scores from NCC and Chamfer use different scales.
 Run the comparison again from the repository root with Matplotlib installed.
 
 ```bash
-python -m src.T3.evaluate_recognition
+python -m experiments.T3.evaluate_recognition
 ```

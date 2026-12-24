@@ -45,7 +45,7 @@ The 17 MB source notebook is stored losslessly in `notebook_parts/`.
 Reconstruct it from the repository root with standard Python.
 
 ```bash
-python -m src.T3.restore_t2_notebook
+python -m experiments.T2.restore_t2_notebook
 ```
 
 Open `notebooks/T2/T1_Video_Pipeline.ipynb` in Jupyter. Its 98 cells,

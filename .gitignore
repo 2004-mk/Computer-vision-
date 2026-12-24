@@ -1,8 +1,14 @@
-
 .idea/
-.venv/
+.venv*/
 venv/
 __pycache__/
-*.pyc
+*.py[cod]
 .ipynb_checkpoints/
 .env
+/backups/
+*.py.t5-*
+/T5_*_Backup_And_Update.py
+/T5_*_Stability_Fix*
+/notebooks/T5.zip
+/src/T5.zip
+/tests/T5.zip

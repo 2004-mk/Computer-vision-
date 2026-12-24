@@ -1,0 +1,61 @@
+# AR Word Search Solver
+
+A classical computer vision application for detecting a printed letter grid, reading it, finding requested words and drawing solutions on live video.
+
+## Install
+
+From the repository root, in an activated Python virtual environment:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+For experiments and Jupyter notebooks:
+
+```bash
+python -m pip install -r experiments/requirements.txt
+```
+
+## Run
+
+```bash
+python -m ar_wordsearch --source 0 --words data/T3/fixtures/computer_vision/words.txt
+```
+
+Use a camera index, video file or image directory as the source. Press Q or Escape to exit, Space to pause, S for a snapshot, R to reset, D for debug information and M to mirror the display.
+
+## Project layout
+
+| Path | Purpose |
+| --- | --- |
+| `ar_wordsearch/` | Application entry point |
+| `src/` | T1 video input and processing; T2–T5 runtime components |
+| `experiments/` | Offline evaluation, fixture generation, notebook recovery and live validation |
+| `notebooks/` | Course experiments and historical demonstrations |
+| `tests/` | Unit and integration tests; legacy patch fixtures |
+| `data/` | Input images, templates, word lists and recorded test fixtures |
+| `outputs/`, `reports/` | Captured evidence, metrics and reports |
+
+The current production pipeline still uses `src/T4/runtime.py` and `src/T4/t2_original.py`. T1's existing laboratory helpers remain available at their original paths until the T1 rewrite. Do not execute historical update or patch scripts against the current runtime.
+
+## Run tests
+
+```bash
+python -m unittest discover -s tests/T3 -v
+python -m unittest discover -s tests/T4 -v
+python -m unittest discover -s tests/T5 -v
+```
+
+## Experiments
+
+```bash
+python -m experiments.T2.restore_t2_notebook
+python -m experiments.T3.evaluate_recognition
+python -m experiments.T3.evaluate_pipeline
+python -m experiments.T3.evaluate_tolerant_search
+python -m experiments.T5.validate_live --help
+```
+
+Existing research data and measured results are preserved. Historical repair packages, generated Python caches and IDE state are not part of this refactor branch. The original implementation and repair history remain available on `task-CV`.
+
+See [AI_LOG.md](AI_LOG.md) for the AI-assistance record.
