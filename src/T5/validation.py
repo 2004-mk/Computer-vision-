@@ -1,4 +1,3 @@
-"""T5.8: independent ground truth and honest aggregation of measured live trials."""
 import csv
 import json
 from pathlib import Path
@@ -21,7 +20,6 @@ SCENARIOS = {
 
 
 def corner_error(predicted, annotated):
-    """Match the two quadrilaterals by cyclic/reversed order, never fit a transform."""
     p,a = np.asarray(predicted,float),np.asarray(annotated,float)
     if p.shape!=(4,2) or a.shape!=(4,2) or not np.isfinite(p).all() or not np.isfinite(a).all():
         raise ValueError("Four finite 2D corners required")
@@ -39,7 +37,6 @@ def corner_error(predicted, annotated):
 
 
 def occlusion_leakage(raw, masked, unmasked, ground_truth, tolerance=2):
-    """Measure changed pixels in independently annotated occluder, where AR would draw."""
     raw,masked,unmasked=map(np.asarray,(raw,masked,unmasked))
     gt=np.asarray(ground_truth,bool)
     if raw.shape!=masked.shape or raw.shape!=unmasked.shape or raw.ndim!=3 or raw.shape[2]!=3 or gt.shape!=raw.shape[:2]:
@@ -54,7 +51,6 @@ def occlusion_leakage(raw, masked, unmasked, ground_truth, tolerance=2):
 
 
 def minimum_cell_side(annotated, rows, cols):
-    """Approximate smallest projected cell side using independent grid corners."""
     from .pose_smoothing import _homography
     from .projection import project_points
     if not (8<=rows<=16 and 8<=cols<=16):
@@ -86,7 +82,6 @@ def summarize_trial(folder):
     reported=float(np.median(fps)) if len(fps) else None
     duration=float(rows[-1]["elapsed_s"])
     exact_res=all((int(r["width"]),int(r["height"]))==(1280,720) for r in rows)
-    # Minimum duration is OUR validation recommendation, not an official threshold.
     enough=duration>=5 and len(rows)>=30 and len(fps)>=29
     active=nums("ar_active")
     overlay_ratio=float(active.mean())

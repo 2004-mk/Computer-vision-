@@ -1,4 +1,3 @@
-"""T5.8 live trials, evidence snapshots, and blind independent annotation."""
 import argparse
 import csv
 import json
@@ -41,8 +40,6 @@ def save_snapshot(folder, frame, result, pipeline, index):
         meta["render_corners"]=np.asarray(result.render_corners).tolist()
     images={"raw.png":frame,"masked_ar.png":result.image}
     if active(result) and pipeline.gate.solution is not None:
-        # Diagnostic counterfactual only. Reconstruct the SAME rendered pose,
-        # without the occlusion mask and without touching the live overlay cache.
         corners=np.asarray(result.render_corners,np.float32)
         target=np.asarray(geometry["destination_points"],np.float32)
         H=cv.getPerspectiveTransform(corners,target)
@@ -60,6 +57,7 @@ def save_snapshot(folder, frame, result, pipeline, index):
 def capture(args):
     import cv2 as cv
     from src.video_source import VideoSource
+    from ar_wordsearch.cameras import camera_backend
     from src.T5.integration import ARPipeline
     from src.T5.status_bar import draw_status
 
@@ -69,14 +67,14 @@ def capture(args):
     stamp=datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     folder=Path(args.output)/f"{stamp}_{args.scenario}"
     folder.mkdir(parents=True)
-    source=VideoSource(args.source,camera_backend=cv.CAP_ANY,camera_size=(1280,720))
+    source=VideoSource(args.source,camera_backend=camera_backend(args.camera_backend),camera_size=(args.width,args.height))
     pipe=None
     started=None
     previous=None
     measured_fps=[]
     index=0
     meta=dict(scenario=args.scenario,source="live_camera",camera_index=args.source,
-              requested_resolution=[1280,720],requested_seconds=args.seconds,
+              requested_resolution=[args.width,args.height],camera_backend=source.backend_name,requested_seconds=args.seconds,
               words=list(words),normalize_lighting=args.normalize_lighting,
               started_with_ar=False,overlay_builds_before=0,word_searches_before=0)
     write_json(folder/"trial.json",meta)
@@ -154,7 +152,6 @@ def capture(args):
 
 
 def pick_points(image,title,count=None):
-    """Mark on the raw image only; never show predicted locations."""
     import cv2 as cv
     height,width=image.shape[:2]
     scale=min(1.,1100/width,700/height)
@@ -222,7 +219,6 @@ def annotate(folder, scenario=None):
                 data["occluder_polygon"]=polygon.tolist()
                 cv.imwrite(str(dest/"annotated_occluder.png"),mask)
         write_json(target,data)
-        # Predictions displayed only AFTER annotation is written.
         comparison=image.copy()
         for p,q in zip(np.asarray(capture_meta["render_corners"]),render["matched_annotation"]):
             a=tuple(np.rint(q).astype(int));b=tuple(np.rint(p).astype(int))
@@ -239,6 +235,9 @@ def annotate(folder, scenario=None):
 def main():
     p=argparse.ArgumentParser(description="T5.8 live acceptance (independent evidence)")
     p.add_argument("--source",type=int,default=0)
+    p.add_argument("--camera-backend",choices=("auto","dshow","msmf"),default="auto")
+    p.add_argument("--width",type=int,default=1280)
+    p.add_argument("--height",type=int,default=720)
     p.add_argument("--words",default="data/T3/fixtures/computer_vision/words.txt")
     p.add_argument("--scenario",choices=SCENARIOS,default="stationary")
     p.add_argument("--seconds",type=float,default=20)

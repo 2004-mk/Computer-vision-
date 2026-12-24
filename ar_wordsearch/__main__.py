@@ -1,4 +1,3 @@
-"""Run: python -m ar_wordsearch --source 0 --words words.txt"""
 import argparse
 import csv
 from collections import deque
@@ -13,7 +12,13 @@ from src.T3.word_search import load_words
 def parser():
     p = argparse.ArgumentParser(description="Live AR Word Search (T1–T5)")
     p.add_argument("--source", default="0", help="Camera index, video file, or image folder")
-    p.add_argument("--words", required=True, help="Text file with one requested word per line")
+    p.add_argument("--words", help="Text file with one requested word per line")
+    p.add_argument("--camera-backend", choices=("auto", "dshow", "msmf"), default="auto")
+    p.add_argument("--width", type=int, default=1280)
+    p.add_argument("--height", type=int, default=720)
+    p.add_argument("--list-cameras", action="store_true", help="Probe camera indices without starting recognition")
+    p.add_argument("--camera-count", type=int, default=8, help="Number of indices to probe")
+    p.add_argument("--preview-camera", type=int, help="Preview a camera index without recognition")
     p.add_argument("--mirror", action="store_true", help="Mirror camera display only")
     p.add_argument("--debug", action="store_true")
     p.add_argument("--normalize-lighting", action="store_true")
@@ -28,6 +33,7 @@ def run(args):
     from src.video_source import VideoSource
     from src.T5.integration import ARPipeline
     from src.T5.status_bar import draw_status
+    from .cameras import camera_backend
 
     words = load_words(args.words)
     if not words:
@@ -43,12 +49,13 @@ def run(args):
     paused = False
     frame = result = None
     loop_count = 0
-    source_obj = VideoSource(source,camera_backend=cv.CAP_ANY,camera_size=(1280,720))
+    source_obj = VideoSource(source,camera_backend=camera_backend(args.camera_backend),camera_size=(args.width,args.height))
     pipeline = None
     try:
         pipeline = ARPipeline(words,normalize_lighting=args.normalize_lighting)
         print("Q/ESC: exit | R: reset | D: debug | M: mirror | SPACE: pause | S: snapshot")
         print("Metrics:", metrics)
+        print("Capture backend:", source_obj.backend_name)
         fields = ["frame","width","height","session","state","ar_status","fps",
                   "processing_ms","t4_ms","full_detection","tracking_good","tracked_count",
                   "inlier_ratio","lk_reprojection_px","ncc_agreement","occlusion_ratio",
@@ -122,7 +129,6 @@ def run(args):
                 if key==32:
                     paused=not paused
                     if not paused:
-                        # Time gap invalidation: never reuse a pose across pause.
                         pipeline.reset()
                         fps_window.clear()
                 if key==ord("s"):
@@ -146,7 +152,25 @@ def main():
     args=parser().parse_args()
     if args.max_frames<0:
         raise SystemExit("--max-frames must be nonnegative")
+    if min(args.width, args.height, args.camera_count) <= 0:
+        raise SystemExit("Camera width, height and count must be positive")
     try:
+        if args.list_cameras:
+            from .cameras import list_cameras
+
+            choices = list_cameras(args.camera_backend, args.camera_count, (args.width, args.height))
+            for index, backend, width, height in choices:
+                print(f"Index {index}: {backend}, {width}x{height}")
+            if not choices:
+                print("No readable cameras. Check Camo Studio and camera permissions.")
+            return
+        if args.preview_camera is not None:
+            from .cameras import preview_camera
+
+            preview_camera(args.preview_camera, args.camera_backend, (args.width, args.height))
+            return
+        if not args.words:
+            raise ValueError("--words is required when running the solver")
         run(args)
     except (ValueError,RuntimeError,FileNotFoundError) as error:
         raise SystemExit(str(error)) from error

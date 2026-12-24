@@ -1,8 +1,3 @@
-"""Short-lived recovery of a previously verified live grid.
-
-No stale camera pose is rendered. ORB/RANSAC proposes a new pose; cell-wise
-appearance and T4 tracking initialization must independently approve it.
-"""
 from copy import deepcopy
 import numpy as np
 
@@ -16,7 +11,6 @@ KEYS = ("corners", "homography_matrix", "inverse_homography_matrix",
 
 
 def geometry_after_motion(geometry, motion):
-    """motion: old camera coordinates -> current camera coordinates."""
     g = {k:deepcopy(geometry[k]) for k in KEYS}
     inverse = np.asarray(motion, float) @ g["inverse_homography_matrix"]
     g["inverse_homography_matrix"] = inverse
@@ -28,7 +22,6 @@ def geometry_after_motion(geometry, motion):
 
 
 def cell_agreement(reference, current):
-    """Strict per-cell normalized correlation, not an average across the grid."""
     a, b = np.asarray(reference,float), np.asarray(current,float)
     if a.shape != b.shape or a.ndim != 3 or not a.size:
         return None
@@ -51,6 +44,7 @@ def identity_ok(reference,current):
 class FastRecovery:
     def __init__(self, *, lifetime=4., retry_interval=.15):
         self.lifetime, self.retry_interval = lifetime,retry_interval
+        self._orb = None
         self.clear()
         self.attempts = self.successes = 0
 
@@ -88,23 +82,40 @@ class FastRecovery:
                 cells.append(cv.resize(cell,(24,24),interpolation=cv.INTER_AREA))
         return np.stack(cells)
 
-    def capture(self,frame,g,gate,detector,overlay,timestamp):
-        """One clean, solved keyframe, in RAM only; do not update through drift."""
+    def _features(self, frame, corners=None):
         import cv2 as cv
+
+        height, width = frame.shape[:2]
+        reduced_width = min(width, 960)
+        reduced_height = max(1, round(height * reduced_width / width))
+        gray = cv.cvtColor(frame, cv.COLOR_BGR2GRAY)
+        if reduced_width != width:
+            gray = cv.resize(gray, (reduced_width, reduced_height), interpolation=cv.INTER_AREA)
+        scale = np.array([width / reduced_width, height / reduced_height])
+        mask = None
+        if corners is not None:
+            mask = np.zeros_like(gray)
+            reduced_corners = (np.asarray(corners) + .5) / scale - .5
+            cv.fillConvexPoly(mask, np.rint(reduced_corners).astype(np.int32), 255)
+        if self._orb is None:
+            self._orb = cv.ORB_create(nfeatures=1600, edgeThreshold=15, fastThreshold=12)
+        points, descriptors = self._orb.detectAndCompute(gray, mask)
+        if descriptors is None:
+            return np.empty((0, 2), np.float32), None
+        xy = (np.array([point.pt for point in points], np.float32) + .5) * scale - .5
+        return xy.astype(np.float32), descriptors
+
+    def capture(self,frame,g,gate,detector,overlay,timestamp):
         if timestamp-self.last_attempt < .5:
             return
         self.last_attempt = timestamp
-        gray = cv.cvtColor(frame,cv.COLOR_BGR2GRAY)
-        mask = np.zeros_like(gray)
-        cv.fillConvexPoly(mask,np.rint(g["corners"]).astype(np.int32),255)
-        orb = cv.ORB_create(nfeatures=1200,edgeThreshold=15,fastThreshold=12)
-        points,descriptors = orb.detectAndCompute(gray,mask)
+        points, descriptors = self._features(frame, g['corners'])
         if descriptors is None or len(points)<40:
             return
         cells = self._cells(frame,g)
         if not identity_ok(cells,cells): return
         self.key = dict(geometry={k:deepcopy(g[k]) for k in KEYS},
-                        points=np.array([p.pt for p in points],np.float32),
+                        points=points,
                         descriptors=descriptors,cells=cells,
                         solution=deepcopy(gate.solution),reference=deepcopy(gate.reference),
                         layout=gate.layout,occlusion_reference=detector.reference.copy(),
@@ -123,9 +134,7 @@ class FastRecovery:
         import cv2 as cv
         from src.T4.runtime import spatial_distribution_ok
         key = self.key
-        gray = cv.cvtColor(frame,cv.COLOR_BGR2GRAY)
-        orb = cv.ORB_create(nfeatures=1600,edgeThreshold=15,fastThreshold=12)
-        points,desc = orb.detectAndCompute(gray,None)
+        points, desc = self._features(frame)
         if desc is None or len(desc)<2:
             return None
         bf = cv.BFMatcher(cv.NORM_HAMMING)
@@ -136,7 +145,7 @@ class FastRecovery:
         matches = [(a,b) for a,b in forward.items() if back.get(b)==a]
         if len(matches)<20: return None
         src = np.array([key["points"][a] for a,b in matches],np.float32)
-        dst = np.array([points[b].pt for a,b in matches],np.float32)
+        dst = np.array([points[b] for a,b in matches],np.float32)
         H,inliers = cv.findHomography(src,dst,cv.RANSAC,2.5)
         if H is None or inliers is None: return None
         keep = inliers.ravel().astype(bool)
@@ -145,7 +154,7 @@ class FastRecovery:
         if np.mean(np.linalg.norm(project_points(H,src[keep])-dst[keep],axis=1))>2.: return None
         g = geometry_after_motion(key["geometry"],H)
         corners = np.ascontiguousarray(g["corners"],np.float32)
-        h,w = gray.shape
+        h,w = frame.shape[:2]
         if (not cv.isContourConvex(corners) or
             cv.contourArea(corners,oriented=True)*cv.contourArea(key["geometry"]["corners"].astype(np.float32),oriented=True)<=0 or
             np.any(corners<1) or np.any(corners[:,0]>=w-1) or np.any(corners[:,1]>=h-1)):

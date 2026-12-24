@@ -1,16 +1,9 @@
-"""T5.2: pose-independent, cached, premultiplied BGRA highlights.
-
-Accepted input is the T4 solution dictionary and current T2/T4 geometry.
-No camera positions, homography, recognition, or search are calculated here.
-Canvas values are float32 in [0, 1], with BGR already multiplied by alpha.
-"""
 from dataclasses import dataclass
 from operator import index
 
 import numpy as np
 
 
-# BGR, deterministic by position in the solution word list.
 PALETTE = (
     (25, 190, 245), (190, 140, 25), (85, 180, 35), (185, 70, 235),
     (40, 100, 240), (220, 100, 85), (160, 205, 20), (35, 155, 250),
@@ -100,7 +93,6 @@ def _normalize_matches(solution, rows, cols):
 
 
 def _capsule(mask, start, end, radius):
-    """Antialiased rounded segment using distance to a clamped line segment."""
     ax, ay = start
     bx, by = end
     h, w = mask.shape
@@ -121,7 +113,6 @@ def _capsule(mask, start, end, radius):
 
 
 class AROverlayBuilder:
-    """One cached canvas per verified solution/session and rectified geometry."""
 
     def __init__(self, alpha=0.35, thickness_ratio=0.60, palette=PALETTE):
         if not (0 < alpha < 1 and 0 < thickness_ratio <= 1):
@@ -139,16 +130,10 @@ class AROverlayBuilder:
         self.clear()
 
     def clear(self):
-        """Invalidate on loss, reset, or unverified puzzle replacement."""
         self._key = None
         self._result = None
 
     def build(self, geometry, solution, *, session_id):
-        """Accept only a verified solution for the current session.
-
-        Frame-dependent fields such as homography/corners are intentionally not
-        in the cache key. The caller must enforce current solution validity.
-        """
         try:
             if session_id is None:
                 raise ValueError("A verified session ID is required")
@@ -180,15 +165,11 @@ class AROverlayBuilder:
                 mask = np.zeros((height, width), dtype=np.float32)
                 for path in paths:
                     points = [(xc[c], yc[r]) for r, c in path]
-                    # Join actual centers instead of assuming perfectly uniform
-                    # spacing, so diagonal paths also cover intermediate cells.
                     segments = zip(points, points[1:]) if len(points) > 1 else [(points[0], points[0])]
                     for start, end in segments:
                         _capsule(mask, start, end, diameter / 2)
                 a = mask * (self.alpha * (0.65 if status == "tolerant" else 1.0))
                 color01 = np.asarray(color, dtype=np.float32) / 255
-                # Premultiplied source-over composition. Masks are unioned per
-                # word to prevent self-overlap from increasing alpha.
                 canvas[..., :3] *= (1 - a[..., None])
                 canvas[..., :3] += a[..., None] * color01
                 canvas[..., 3] *= (1 - a)
@@ -204,7 +185,6 @@ class AROverlayBuilder:
 
 
 def composite_preview(frame_bgr, overlay):
-    """Offline rectified-grid preview, not AR projection."""
     canvas = overlay.bgra if isinstance(overlay, OverlayResult) else overlay
     frame = np.asarray(frame_bgr)
     if frame.dtype != np.uint8 or frame.ndim != 3 or frame.shape[2] != 3:

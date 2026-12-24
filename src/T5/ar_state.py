@@ -1,4 +1,3 @@
-"""T5.5: keep AR semantics separate from T4's recognition stability gate."""
 from copy import deepcopy
 from dataclasses import dataclass
 
@@ -8,7 +7,6 @@ from .projection import project_points
 
 
 def aligned_grid(frame, geometry):
-    """Classical perspective rectification of the CURRENT raw camera frame."""
     import cv2 as cv
     w, h = geometry["warp_width"], geometry["warp_height"]
     scale = np.diag([127 / (w - 1), 127 / (h - 1), 1.])
@@ -31,7 +29,6 @@ def _tiles(image):
 
 
 def _layout(geometry):
-    # In tracking, these canonical T2 coordinates should remain unchanged.
     values = tuple(np.asarray(geometry[key], float).ravel() for key in
                    ("destination_points", "row_centers", "column_centers",
                     "row_boundaries", "column_boundaries"))
@@ -59,13 +56,6 @@ class ARDecision:
 
 
 class ARSessionGate:
-    """One trusted solution and fixed visual reference per continuous session.
-
-    A current image must match the reference even during motion. The reference
-    is NOT updated from moving frames, to avoid accumulating identity drift.
-    A redetection request must be serviced by the caller before accepting
-    another solution from the rejected session.
-    """
     GOOD_SEARCH = {"NOT_STARTED", "SEARCH_COMPLETED", "CACHE_REUSED",
                    "SEARCH_SKIPPED", "RETAINED_VERIFIED_SOLUTION"}
     HOLD_RECOGNITION = {"Excessive Motion", "Motion Blur Detected", "Unstable Frame",
@@ -114,8 +104,6 @@ class ARSessionGate:
             return self._reject("PUZZLE_CHANGED", redetect=True)
         if output.search_status == "CONFIRMING_NEW_PUZZLE":
             return self._reject("PUZZLE_CHANGED", redetect=True)
-        # A periodic T4 anchor check preserves the current session and canonical
-        # coordinates. A full reacquisition, on the other hand, invalidates the pose.
         reacquired = output.full_detection and not getattr(output, "periodic_anchor_check", False)
         if not output.geometry_valid or not output.tracking_good or reacquired:
             if self.solution is not None:
@@ -148,7 +136,6 @@ class ARSessionGate:
                 return self._reject("GRID_LAYOUT_CHANGED", redetect=True)
 
             template, valid = self.reference
-            # Tile-wise zero-mean normalized cross-correlation (NCC).
             if occlusion_mask is None:
                 matches = textured & (np.sum(template * current, axis=1) >= self.min_similarity)
                 agreement = float(np.mean(matches[valid]))
@@ -177,9 +164,6 @@ class ARSessionGate:
             self.suspended = False
             return ARDecision(self.solution, "VERIFIED", agreement)
 
-        # An unfinished consensus is not evidence that the paper changed.
-        # With strong current image identity, tolerate a small raw reading error
-        # (at most 2% of known cells, never a conflicting confirmed solution).
         reading = getattr(output, "reading_matrix", None)
         reading_ok = reading is None
         consistent_reading = False
@@ -199,7 +183,6 @@ class ARSessionGate:
         recognition_ok = (output.recognition_status in self.HOLD_RECOGNITION
                           or (occlusion_mask is not None and
                               output.recognition_status in {"AR Occlusion: Reading Deferred", "Excessive Occlusion"}))
-        # Confirmed contradictions still suspend until a fresh verified solution.
         if not reading_ok or not search_ok or not recognition_ok:
             self.suspended = True
         if self.suspended:

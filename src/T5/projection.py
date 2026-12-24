@@ -1,9 +1,3 @@
-"""T5.3: dynamic planar projection of a premultiplied BGRA overlay.
-
-Production backend: OpenCV warpPerspective. The optional NumPy backend is an
-independent bilinear reference used for offline numerical verification.
-No pose is cached and no separate recognition/search is performed in this stage.
-"""
 from dataclasses import dataclass
 
 import numpy as np
@@ -12,7 +6,7 @@ import numpy as np
 @dataclass(frozen=True)
 class ProjectedOverlay:
     bgra: np.ndarray
-    roi: tuple[int, int, int, int]  # x0, y0, x1, y1 (exclusive)
+    roi: tuple[int, int, int, int]
 
 
 def _matrix(value):
@@ -29,7 +23,6 @@ def _matrix(value):
 
 
 def project_points(matrix, points):
-    """Map XY points by a source-to-destination homography, not affine."""
     m = _matrix(matrix)
     points = np.asarray(points, dtype=np.float64)
     if points.ndim != 2 or points.shape[1] != 2 or not np.isfinite(points).all():
@@ -57,7 +50,6 @@ def _canvas(overlay):
 def _roi_for_canvas(matrix, canvas_shape, frame_shape, use_roi):
     h, w = canvas_shape[:2]
     fh, fw = frame_shape[:2]
-    # Include the 1-pixel support of bilinear interpolation at source borders.
     corners = np.array([[-1,-1],[w,-1],[w,h],[-1,h]], dtype=np.float64)
     den = np.column_stack((corners, np.ones(4))) @ matrix[2]
     if np.min(np.abs(den)) <= 1e-12 or not (np.all(den > 0) or np.all(den < 0)):
@@ -73,7 +65,6 @@ def _roi_for_canvas(matrix, canvas_shape, frame_shape, use_roi):
 
 
 def _warp_numpy(source, matrix, width, height):
-    """Independent inverse sampling. Transparent zero border, bilinear."""
     inverse = np.linalg.inv(matrix)
     y, x = np.indices((height,width), dtype=np.float64)
     den = inverse[2,0]*x + inverse[2,1]*y + inverse[2,2]
@@ -101,10 +92,15 @@ class ARProjector:
             raise ValueError("Unknown projection backend")
         self.backend = backend
         self.use_roi = bool(use_roi)
+        self._validated_canvas = None
 
     def project(self, overlay, geometry, frame_shape):
-        """Use current inverse homography (Warp -> Camera) for each Frame."""
-        canvas = _canvas(overlay)
+        source = getattr(overlay, "bgra", overlay)
+        if source is self._validated_canvas and not source.flags.writeable:
+            canvas = source
+        else:
+            canvas = _canvas(overlay)
+            self._validated_canvas = canvas if not canvas.flags.writeable else None
         fh, fw = int(frame_shape[0]), int(frame_shape[1])
         if min(fh,fw) <= 0:
             raise ValueError("Invalid frame shape")
@@ -118,7 +114,6 @@ class ARProjector:
         x0,y0,x1,y1 = _roi_for_canvas(inverse, canvas.shape, (fh,fw), self.use_roi)
         if x1<=x0 or y1<=y0:
             return ProjectedOverlay(np.zeros((0,0,4),np.float32),(x0,y0,x0,y0))
-        # Transform Camera coordinates into the ROI-local coordinate system.
         translate = np.array([[1.,0.,-x0],[0.,1.,-y0],[0.,0.,1.]])
         local = translate @ inverse
         if self.backend == "opencv":
@@ -132,7 +127,6 @@ class ARProjector:
 
     @staticmethod
     def composite(frame, projected):
-        """Blend an ROI onto a copy of the original BGR camera Frame."""
         frame = np.asarray(frame)
         if frame.dtype != np.uint8 or frame.ndim != 3 or frame.shape[2] != 3:
             raise ValueError("Expected uint8 BGR frame")
@@ -146,7 +140,6 @@ class ARProjector:
             return result
         canvas = projected.bgra
         roi = frame[y0:y1,x0:x1].astype(np.float32)/255
-        # BGR is already premultiplied, so do not multiply by alpha again.
         rgb = roi*(1-canvas[...,3:4])+canvas[...,:3]
         result[y0:y1,x0:x1] = np.rint(np.clip(rgb,0,1)*255).astype(np.uint8)
         return result

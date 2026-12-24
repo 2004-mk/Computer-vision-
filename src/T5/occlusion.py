@@ -1,4 +1,3 @@
-"""T5.6: aligned foreground, skin evidence, morphology, and ROI masking."""
 from dataclasses import dataclass
 import numpy as np
 from .projection import ProjectedOverlay, _warp_numpy, project_points
@@ -8,7 +7,6 @@ def _warp(image, H, size, backend):
     if backend == "opencv":
         import cv2 as cv
         return cv.warpPerspective(image, H, size, flags=cv.INTER_LINEAR)
-    # Numerical reference only; live mode uses OpenCV.
     source = np.asarray(image, np.float32)
     channels = 1 if source.ndim == 2 else source.shape[2]
     packed = np.zeros((*source.shape[:2], 4), np.float32)
@@ -35,7 +33,7 @@ def _aligned(frame, geometry, size, backend):
         raise ValueError("Invalid camera pose")
     if np.max(np.linalg.norm(project_points(geometry["homography_matrix"], corners)-dest, axis=1)) > 2:
         raise ValueError("Invalid grid pose")
-    image = _warp(frame.astype(np.float32), H, (size,size), backend)
+    image = _warp(frame, H, (size,size), backend).astype(np.float32, copy=False)
     valid = _warp(np.ones(frame.shape[:2], np.float32), H, (size,size), backend) > .99
     return image, valid
 
@@ -51,8 +49,6 @@ def _blur(image, backend):
 
 
 def _morph(mask, backend):
-    # Closing repairs small gaps, dilation protects edges. Avoid aggressive
-    # erosion: a thin pen can be only a couple of pixels wide.
     if backend == "opencv":
         import cv2 as cv
         kernel = np.ones((3,3), np.uint8)
@@ -78,11 +74,6 @@ class OcclusionResult:
 
 
 class OcclusionDetector:
-    """Reference is acquired from a confirmed unobstructed LIVE frame.
-
-    Never update the reference from a potentially occluded frame. Reset on a
-    new session or loss; a clean reference is required before detecting.
-    """
     def __init__(self, size=256, threshold=32, skin_threshold=20, *, backend="opencv"):
         if size < 64 or not 0 < skin_threshold <= threshold or backend not in ("opencv","numpy"):
             raise ValueError("Invalid occlusion configuration")
@@ -91,9 +82,10 @@ class OcclusionDetector:
 
     def reset(self):
         self.reference = self.session = self.layout = None
+        self._tone_reference = self._tone_groups = None
+        self._clear_mask = None
 
     def capture(self, frame, geometry, *, session_id):
-        # Caller must confirm a clean, stable grid. No pretrained skin model.
         self.reset()
         image,valid = _aligned(frame,geometry,self.size,self.backend)
         if session_id is None or valid.mean() < .98:
@@ -115,13 +107,17 @@ class OcclusionDetector:
         if not valid.any():
             mask = np.ones(valid.shape,bool)
             return OcclusionResult(mask,np.zeros(valid.shape,np.float32),np.zeros_like(mask),1.)
-        # Robust two-level tone correction (dark ink and light paper).
-        # Medians of corresponding pixels tolerate a limited foreground area.
-        intensity = self.reference.mean(axis=2)
-        lo,hi = np.percentile(intensity[valid],[15,70])
-        dark,light = valid & (intensity<=lo), valid & (intensity>=hi)
-        rlo,rhi = np.median(self.reference[dark],axis=0),np.median(self.reference[light],axis=0)
-        clo,chi = np.median(current[dark],axis=0),np.median(current[light],axis=0)
+        if valid.all() and self._tone_reference is self.reference:
+            dark, light, rlo, rhi = self._tone_groups
+        else:
+            intensity = self.reference.mean(axis=2)
+            lo, hi = np.percentile(intensity[valid], [15, 70])
+            dark, light = valid & (intensity <= lo), valid & (intensity >= hi)
+            rlo, rhi = np.median(self.reference[dark], axis=0), np.median(self.reference[light], axis=0)
+            if valid.all():
+                self._tone_reference = self.reference
+                self._tone_groups = dark, light, rlo, rhi
+        clo, chi = np.median(current[dark], axis=0), np.median(current[light], axis=0)
         span = rhi-rlo
         gain = np.clip((chi-clo)/np.maximum(span,1),.4,2.)
         gain = np.where(span>=30,gain,1.)
@@ -137,13 +133,16 @@ class OcclusionDetector:
         return OcclusionResult(mask,difference,skin,float(mask.mean()))
 
     def rectified_mask(self, result, geometry, *, size=None):
-        """Mask for T4 cell visibility; 0=visible, 255=occluded."""
         w,h = (int(geometry["warp_width"]),int(geometry["warp_height"])) if size is None else (size,size)
+        if not result.mask.any():
+            if self._clear_mask is None or self._clear_mask.shape != (h, w):
+                self._clear_mask = np.zeros((h, w), np.uint8)
+                self._clear_mask.setflags(write=False)
+            return self._clear_mask
         H = np.diag([(w-1)/(self.size-1),(h-1)/(self.size-1),1.])
         return (_warp(result.mask.astype(np.float32),H,(w,h),self.backend)>.1).astype(np.uint8)*255
 
     def mask_projection(self, result, projected, raw_geometry):
-        """Suppress premultiplied BGRA in camera coordinates, NOT smoothed pose."""
         x0,y0,x1,y1 = projected.roi
         if x1<=x0 or y1<=y0:
             return projected
@@ -151,5 +150,5 @@ class OcclusionDetector:
         H = T @ raw_geometry["inverse_homography_matrix"] @ np.linalg.inv(_scale(raw_geometry,self.size))
         occluded = _warp(result.mask.astype(np.float32), H, (x1-x0,y1-y0),self.backend) > .1
         pixels = projected.bgra.copy()
-        pixels[occluded] = 0  # both premultiplied BGR and alpha
+        pixels[occluded] = 0
         return ProjectedOverlay(pixels,projected.roi)

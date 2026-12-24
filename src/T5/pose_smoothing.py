@@ -1,4 +1,3 @@
-"""T5.4: adaptive temporal filtering of four tracked corners, for rendering only."""
 import numpy as np
 
 
@@ -22,7 +21,6 @@ def _homography(source, destination, backend):
     if backend == "opencv":
         import cv2
         return cv2.getPerspectiveTransform(source.astype(np.float32), destination.astype(np.float32))
-    # Offline NumPy reference: normalized DLT; production uses the Lab 2 OpenCV method.
     def normalize(p):
         mean = p.mean(axis=0)
         scale = np.sqrt(2) / np.mean(np.linalg.norm(p-mean, axis=1))
@@ -52,11 +50,6 @@ def _checked_homography(H, source, destination):
 
 
 class PoseSmoother:
-    """One Euro filter with common speed-adaptive cutoff for four corners.
-
-    Call only on a trusted pose. Use reset() immediately on loss/reset or an
-    unverified puzzle replacement. Does not mutate T4's raw geometry.
-    """
 
     def __init__(self, min_cutoff=1.5, beta=0.035, derivative_cutoff=1.0,
                  max_gap=0.5, backend="opencv"):
@@ -74,7 +67,6 @@ class PoseSmoother:
         self._velocity = np.zeros((4,2),dtype=np.float64)
 
     def update(self, geometry, timestamp, *, session_id):
-        """Return a separate rendering geometry for the current Frame."""
         try:
             if session_id is None or not np.isfinite(timestamp):
                 raise ValueError("Valid session ID and monotonic timestamp required")
@@ -96,7 +88,6 @@ class PoseSmoother:
                 filtered = self._filtered+a*(raw-self._filtered)
                 try:
                     _corners(filtered)
-                    # Preserve the input winding direction.
                     def winding(p):
                         return np.sign(np.linalg.det(np.stack((p[1]-p[0],p[2]-p[1]))))
                     if winding(filtered) != winding(raw):
@@ -104,7 +95,6 @@ class PoseSmoother:
                 except ValueError:
                     self.reset()
                     filtered = raw.copy()
-            # Keep raw T4 geometry intact. Only rebuild rendering H from filtered corners.
             H = _checked_homography(_homography(filtered,destination,self.backend),filtered,destination)
             inverse = _checked_homography(np.linalg.inv(H),destination,filtered)
             self._key,self._time,self._raw,self._filtered = key,float(timestamp),raw.copy(),filtered.copy()

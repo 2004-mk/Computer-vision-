@@ -204,7 +204,7 @@ class ARStateTests(unittest.TestCase):
 
 class PatchTests(unittest.TestCase):
     def test_patch_exact_and_idempotent(self):
-        spec = importlib.util.spec_from_file_location("patch", ROOT/"notebooks/T5/apply_t5_tracking_patch.py")
+        spec = importlib.util.spec_from_file_location("patch", ROOT/"tests/fixtures/legacy/apply_t5_tracking_patch.py")
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         source = (ROOT / "tests/fixtures/legacy/t4_runtime_before_patches.txt").read_bytes()

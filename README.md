@@ -1,79 +1,71 @@
 # AR Word Search Solver
 
-A classical computer vision application for detecting a printed letter grid, reading it, finding requested words and drawing solutions on live video.
+A classical computer vision application that detects a printed letter grid, reads its letters, finds requested words and draws the solutions on live video.
 
-## Install
+## Start on Windows with Camo Studio
 
-From the repository root, in an activated Python virtual environment:
+Install Git, Python 3.12 (64-bit), Camo Studio on Windows and Camo Camera on the phone. Connect the phone with USB or the supported wireless connection, select the phone in Studio, and confirm the live preview. Leave Studio running. Use a landscape camera image, with the entire printed grid visible.
 
-```bash
-python -m pip install -r requirements.txt
+In PowerShell:
+
+```powershell
+git clone --branch task-CV-refactor --single-branch https://github.com/malaz-3301/CV-1.git
+cd CV-1
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m ar_wordsearch --list-cameras --camera-backend dshow
 ```
 
-For experiments and Jupyter notebooks:
+Preview a candidate index before recognition; replace 1 with the number that displays the Camo feed:
 
-```bash
-python -m pip install -r experiments/requirements.txt
+```powershell
+.\.venv\Scripts\python.exe -m ar_wordsearch --preview-camera 1 --camera-backend dshow
 ```
 
-## Run
+Close the preview with Q or Esc, then run the solver:
 
-```bash
-python -m ar_wordsearch --source 0 --words data/T3/fixtures/computer_vision/words.txt
+```powershell
+.\.venv\Scripts\python.exe -m ar_wordsearch --source 1 --camera-backend dshow --width 1280 --height 720 --words data/T3/fixtures/computer_vision/words.txt
 ```
 
-Use a camera index, video file or image directory as the source. Press Q or Escape to exit, Space to pause, S for a snapshot, R to reset, D for debug information and M to mirror the display.
+If DirectShow cannot open Camo, repeat discovery and preview with `--camera-backend auto` or `msmf`. Camera indices may differ across backends. Check Windows desktop camera permissions and close other applications using the feed. A different printed puzzle requires its own plain text file with one A–Z target word per line. Start with a clear, well-lit, focused grid.
 
-## Project layout
+Q/Esc exits; R resets; D toggles debug information; M mirrors the display only; Space pauses; S saves a raw snapshot. The application writes measured frame statistics to `outputs/t5/live_*.csv`. It also accepts a recorded video file or a directory of still images with `--source`.
 
-| Path | Purpose |
+## Pipeline
+
+| Stage | Implementation |
 | --- | --- |
-| `ar_wordsearch/` | Application entry point |
-| `src/` | T1 video input and processing; T2–T5 runtime components |
-| `experiments/` | Offline evaluation, fixture generation, notebook recovery and live validation |
-| `notebooks/` | Course experiments and historical demonstrations |
-| `tests/` | Unit and integration tests; legacy patch fixtures |
-| `data/` | Input images, templates, word lists and recorded test fixtures |
-| `outputs/`, `reports/` | Captured evidence, metrics and reports |
+| T1 | Video source, frame validation, lighting/noise/filtering and capture utilities |
+| T2 | Grid detection, geometric correction, cell segmentation and neighbors |
+| T3 | Template-based letter recognition and eight-direction word search |
+| T4 | State machine, reduced-resolution acquisition with full-resolution fallback, optical-flow tracking, asynchronous recognition, stable voting and solution cache |
+| T5 | Session identity verification, cached overlays, perspective projection, adaptive pose smoothing, occlusion handling, fast recovery and live status |
 
-T2 grid detection, projection profiles and geometry live in `src/T2/`, used directly by the T4 production runtime. T1 video input and preprocessing retain their original module paths for the existing course notebooks. The camera backend defaults to OpenCV's automatic selection; an explicit backend can still be supplied. Do not execute historical update or patch scripts against the current runtime.
+The application entry point is `ar_wordsearch/`. The active runtime is in `src/`; T1 retains its original module paths. `notebooks/T1` through `notebooks/T5` demonstrate the shared implementations. `experiments/` contains evaluation and live validation tools. `tests/` contains focused unit and integration tests; historical patch scripts are isolated under `tests/fixtures/legacy/` and are not runtime dependencies. `data/`, `outputs/` and `reports/` preserve original inputs, measured evidence and reports.
 
-## T1 notebook
+The refactor keeps classical computer vision. Recovering a previous puzzle requires both geometrical and image identity checks; a different or uncertain grid must be read again. It does not assume the previous solution is correct after tracking is lost.
 
-Open [notebooks/T1/T1_Video_Pipeline.ipynb](notebooks/T1/T1_Video_Pipeline.ipynb) and run its offline experiments. Optional camera capture and native GUI are disabled by default. 
+## Notebooks
 
-## T2 notebook
-
-Open [notebooks/T2/T2_Grid_Detection.ipynb](notebooks/T2/T2_Grid_Detection.ipynb) to inspect candidate quadrilaterals, grid rectification, projection profiles, cell maps and recorded-scenario evaluation. New exports are written to `outputs/t2/refactor/`. The original combined T1/T2 notebook and its saved results can be reconstructed from `data/T2/notebook_parts/`; see [the T2 data guide](data/T2/README.md).
-
-## T3 notebooks
-
-Open [Letter Recognition](notebooks/T3/01_Letter_Recognition.ipynb) and [Word Search and Orientation](notebooks/T3/02_Word_Search_and_Orientation.ipynb). The shared T3 reader uses batched Chamfer scoring and reuses the isolated glyph across quarter-turn trials. Run the optional full comparisons to generate fresh metrics separately from the historical reports.
-
-## T4 notebook
-
-Open [Tracking and Robustness](notebooks/T4/T4_Final_Selected_Tests.ipynb). The runtime is divided into tracking, geometry, recognition, asynchronous reading, stability, session management, search and state modules. It tries grid acquisition on an image at most 800 pixels wide, lifts the geometry to camera coordinates and uses full-resolution fallback on alternating missed attempts. An unusable optical-flow result drops the old pose; the next frame can reacquire. Periodic anchor checks retain canonical cell coordinates. The notebook records separate geometry-recovery and solution-recovery timing and supports optional live capture. The actual live FPS and accuracy have to be measured with the project's OpenCV environment.
-
-## Run tests
-
-```bash
-python -m unittest discover -s tests/T1 -v
-python -m unittest discover -s tests/T2 -v
-python -m unittest discover -s tests/T3 -v
-python -m unittest discover -s tests/T4 -v
-python -m unittest discover -s tests/T5 -v
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r experiments/requirements.txt
+.\.venv\Scripts\python.exe -m jupyter notebook
 ```
 
-## Experiments
+Open the respective task notebook. The T5 offline notebooks use saved calibration and ground truth only for isolated rendering experiments; the integrated and live notebooks run the actual recognition pipeline. The live notebook requires opt-in to access the camera.
 
-```bash
-python -m experiments.T2.restore_t2_notebook
-python -m experiments.T3.evaluate_recognition
-python -m experiments.T3.evaluate_pipeline
-python -m experiments.T3.evaluate_tolerant_search
-python -m experiments.T5.validate_live --help
+## Focused tests and live validation
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests/T1 -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests/T3 -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests/T4 -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests/T5 -v
+.\.venv\Scripts\python.exe -m experiments.T5.validate_live --source 1 --camera-backend dshow --scenario loss_recovery --seconds 20
 ```
 
-Existing research data and measured results are preserved. Historical repair packages, generated Python caches and IDE state are not part of this refactor branch. The original implementation and repair history remain available on `task-CV`.
+Use `--help` for all scenarios and for independent annotations and summaries. Existing benchmark results describe the original experiments, not measured performance of this refactor. The 15 FPS target and reacquisition latency need validation on the actual Camo feed.
 
-See [AI_LOG.md](AI_LOG.md) for the AI-assistance record.
+See [AI_LOG.md](AI_LOG.md) for the AI-assistance record. The original implementation remains on `task-CV`.

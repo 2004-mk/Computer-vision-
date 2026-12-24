@@ -159,7 +159,7 @@ class IntegrationTests(unittest.TestCase):
 
 class IntegrationPatchTests(unittest.TestCase):
     def test_guarded_patch_and_idempotence(self):
-        sys.path.insert(0,str(ROOT/"notebooks/T5"))
+        sys.path.insert(0,str(ROOT/"tests/fixtures/legacy"))
         from apply_t5_integration_patch import apply_integration_patch
         source = (ROOT / "tests/fixtures/legacy/t4_runtime_before_patches.txt").read_bytes()
         with tempfile.TemporaryDirectory() as d:

@@ -1,4 +1,3 @@
-"""T5.7: T4 owns tracking/recognition; T5 owns cached AR and display state."""
 from dataclasses import dataclass
 from time import perf_counter
 from colorsys import hsv_to_rgb
@@ -32,7 +31,6 @@ def _offline_align(frame, geometry):
 
 
 def filter_occluded_points(points, geometry, mask):
-    """Previous points now belong to the CURRENT raw frame, not smoothed pose."""
     if points is None or not len(points):
         return points
     p = project_points(geometry["homography_matrix"],np.asarray(points).reshape(-1,2))
@@ -70,10 +68,6 @@ class ARPipeline:
         if runtime is None:
             from src.T4 import T4StatefulRuntime
             runtime = T4StatefulRuntime(self.words)
-            from inspect import signature
-            if "occlusion_provider" not in signature(runtime.update).parameters:
-                runtime.close()
-                raise RuntimeError("Run the T5.7 integration patch in the notebook first.")
         self.runtime = runtime
         self.backend = backend
         self._errors = (ValueError, KeyError, TypeError, np.linalg.LinAlgError)
@@ -102,7 +96,6 @@ class ARPipeline:
         self._reference_error = False
 
     def reset(self, *, keep_recovery=False):
-        """Explicit reset discards the keyframe; automatic tracking loss may retain it."""
         if self.recovery is not None and not keep_recovery:
             self.recovery.clear()
         self.runtime.handle_tracking_loss()
@@ -117,6 +110,8 @@ class ARPipeline:
         tracker.tracking_data = None
         tracker.consecutive_failures = 0
         tracker.last_detection_frame = -1000
+        if hasattr(tracker, 'search_misses'):
+            tracker.search_misses = 0
         self._clear()
         self.redetection_count += 1
 
@@ -124,14 +119,11 @@ class ARPipeline:
         self.runtime.close()
 
     def _current_mask(self, frame, geometry, session_id):
-        """Called inside T4 after current-frame tracking, before recognition."""
         if self.detector.reference is None or self.detector.session != session_id:
             return None, False
         try:
             self._result = self.detector.detect(frame,geometry,session_id=session_id)
             mask = self.detector.rectified_mask(self._result,geometry)
-            # Known foreground: no expensive reading until clear. Tiny masks
-            # still flow to T4's existing cell-visibility protection.
             return mask, self._result.ratio >= .02
         except self._errors:
             self._reference_error = True
@@ -149,7 +141,6 @@ class ARPipeline:
             rec.matched = False
 
     def _restore_recovery(self, frame, out, timestamp):
-        """Rebind canonical solution to a new session only after current T4 geometry passes."""
         rec = self.recovery
         if rec is None or not rec.active(timestamp) or not rec.matched:
             return False
@@ -179,7 +170,6 @@ class ARPipeline:
             self.detector.session = out.session_id
             self._result = self.detector.detect(frame,out.geometry,session_id=out.session_id)
             if self._result.ratio > .02:
-                # The strict shortcut requires a fully visible, matching sheet.
                 self.gate.reset()
                 self.detector.reset()
                 self._result = None
@@ -214,17 +204,15 @@ class ARPipeline:
             if out.new_puzzle or out.search_status in {"NEW_PUZZLE","CONFIRMING_NEW_PUZZLE"}:
                 rec.clear()
             elif rec.active(timestamp) and out.full_detection and not getattr(out,"periodic_anchor_check",False):
-                # The normal detector chose a new canonical coordinate system.
-                # Never attach the old cached overlay to it.
                 if out.geometry_valid: rec.clear()
         restored = self._restore_recovery(frame,out,timestamp)
         recovery_status = "SEARCHING" if rec is not None and rec.active(timestamp) else "NONE"
         recovery_ms = None
         result = self._result
-        visible_mask = None if result is None else self.detector.rectified_mask(result,out.geometry,size=128)
+        visible_mask = None if result is None or not result.mask.any() else self.detector.rectified_mask(result,out.geometry,size=128)
         trusted_before = self.gate.solution is not None and not self.gate.suspended
         decision = self.gate.update(frame,out,timestamp,occlusion_mask=visible_mask)
-        view = frame.copy()
+        view = frame
         rendered_words = ()
         pose = delta = None
         status = decision.status
@@ -235,15 +223,12 @@ class ARPipeline:
                 self.detector.reset()
                 self._stable = 0
             elif result is not None:
-                # Also exclude current occluder pixels from NEXT frame's LK features.
                 data = self.runtime.tracker.tracking_data
                 if data is not None:
                     data["prev_points"] = filter_occluded_points(data["prev_points"],out.geometry,result.mask)
 
             if decision.solution is not None and not redetect:
                 if self.detector.reference is None:
-                    # No fixed reference picture. Bootstrap only after 3
-                    # consecutive stable, solved and fully visible live frames.
                     if out.solution_valid and out.frame_stable:
                         self._stable += 1
                     else:
@@ -268,7 +253,8 @@ class ARPipeline:
                             self._solution = decision.solution
                         pose = self.smoother.update(out.geometry,timestamp,session_id=out.session_id)
                         projected = self.projector.project(self._overlay,pose,frame.shape)
-                        projected = self.detector.mask_projection(result,projected,out.geometry)
+                        if result.mask.any():
+                            projected = self.detector.mask_projection(result,projected,out.geometry)
                         view = self.projector.composite(frame,projected)
                         rendered_words = self._overlay.words
                         delta = float(np.mean(np.linalg.norm(pose["corners"]-out.geometry["corners"],axis=1)))
@@ -291,7 +277,6 @@ class ARPipeline:
             rec.matched = False
             status = "FAST_RECOVERED"
         elif restored:
-            # Failed normal AR validation: do not keep a rebound solution.
             redetect = True
             if rec is not None: rec.clear()
         if (rec is not None and rec.key is None and not redetect
@@ -302,7 +287,7 @@ class ARPipeline:
             except self._errors:
                 pass
         if redetect:
-            view = frame.copy()
+            view = frame
             rendered_words = ()
             keep = (rec is not None and rec.key is not None and trusted_before
                     and status in {"TRACKING_LOST","TRACKING_GAP","IDENTITY_UNCERTAIN",
@@ -311,7 +296,7 @@ class ARPipeline:
             self.reset(keep_recovery=keep)
             pose = None
             delta = None
-        return ARFrame(view,out,status,rendered_words,decision.identity_score,
+        return ARFrame(view.copy() if view is frame else view,out,status,rendered_words,decision.identity_score,
                        None if result is None else result.ratio,delta,
                        None if pose is None else pose["corners"],
                        (perf_counter()-start)*1000,redetect,self.builder.build_count,

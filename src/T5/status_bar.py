@@ -1,4 +1,3 @@
-"""In-frame status bar; mirror only the composed picture, not text or tracking."""
 import numpy as np
 
 
