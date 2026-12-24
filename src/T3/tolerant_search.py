@@ -1,5 +1,3 @@
-"""Recover a word from low-confidence alternatives after exact search."""
-
 from collections import defaultdict
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
@@ -15,7 +13,6 @@ CandidateRows = Sequence[Sequence[Sequence[Candidate]]]
 
 @dataclass(frozen=True)
 class TolerancePolicy:
-    """Thresholds for the Otsu and Chamfer candidate scores."""
 
     max_primary_score: float = 0.76
     min_alternative_score: float = 0.58
@@ -103,7 +100,6 @@ def _recover_word(
             if substitution is not None:
                 changes.append(substitution)
 
-        # A majority of letters must still match in the primary reading.
         has_exact_majority = 2 * len(changes) < len(word)
         if not has_exact_majority or not 1 <= len(changes) <= policy.max_substitutions:
             continue
@@ -120,11 +116,6 @@ def search_tolerant(
     *,
     policy: TolerancePolicy = TolerancePolicy(),
 ) -> tuple[SearchResult, ...]:
-    """Keep exact results, then try one unambiguous recovery per absent word.
-
-    Most letters must still match literally. A recovery keeps the supplied
-    coordinates and includes the primary and replacement scores for review.
-    """
     primary = [
         [ranked[0].letter if ranked else None for ranked in row]
         for row in candidates

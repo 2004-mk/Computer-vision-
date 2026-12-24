@@ -1,10 +1,7 @@
-"""Render and store the four-font bank used by T3 template matching."""
-
 import argparse
 from pathlib import Path
 from string import ascii_uppercase
 
-import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
@@ -21,7 +18,7 @@ BANK_FILENAME = "letter_templates.npz"
 
 
 def normalize_glyph(foreground: np.ndarray) -> np.ndarray:
-    """Center a light-on-dark glyph and resize it without stretching it."""
+    import cv2
     x, y, width, height = cv2.boundingRect(foreground)
     if width == 0 or height == 0:
         raise ValueError("Cannot normalize an empty glyph")
@@ -42,6 +39,7 @@ def normalize_glyph(foreground: np.ndarray) -> np.ndarray:
 
 
 def render_letter(font: ImageFont.FreeTypeFont, letter: str) -> np.ndarray:
+    import cv2
     left, top, right, bottom = font.getbbox(letter)
     canvas = Image.new("L", (right - left + 4, bottom - top + 4))
     ImageDraw.Draw(canvas).text((2 - left, 2 - top), letter, font=font, fill=255)
@@ -95,7 +93,7 @@ def save_contact_sheet(bank: np.ndarray, output: Path, font_dir: Path) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Build T3 letter templates')
     parser.add_argument("--font-dir", type=Path, default=Path("data/T3/fonts"))
     parser.add_argument("--output-dir", type=Path, default=Path("data/T3/templates"))
     args = parser.parse_args()

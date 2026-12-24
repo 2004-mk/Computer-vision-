@@ -60,10 +60,7 @@ and OpenCV installed, regenerate the bank and its PNG preview from the repositor
 python -m src.T3.templates
 ```
 
-The letter-recognition notebook generates the same four-font bank and demonstrates
-the connected-components and normalized-correlation baseline on the development
-fixtures. Matching takes the maximum score over the four templates for each
-letter before returning three distinct letters.
+The rewritten [letter-recognition notebook](../../notebooks/T3/01_Letter_Recognition.ipynb) loads the bank, optionally regenerates it, and compares the baseline against batched symmetric Chamfer. Matching takes the maximum score across the four fonts and returns three distinct letters. The Otsu reader isolates each glyph once for four orientation trials; the winning trial contains the ranked candidates in input coordinates. New measurements are separate from the historical reports.
 
 ## Run T3 as a unit
 

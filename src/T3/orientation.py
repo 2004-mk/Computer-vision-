@@ -1,13 +1,9 @@
-"""Determine the upright quarter-turn correction for a rectified cell grid."""
-
-from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
-import cv2
 import numpy as np
 
-from .recognition import Candidate
-from .word_search import Neighbors, WordResult, search_exact
+from .recognition import Candidate, LetterReader
+from .word_search import WordResult, search_exact
 
 
 CellCandidates = tuple[Candidate, ...]
@@ -21,7 +17,7 @@ class OrientationTrial:
     words: tuple[WordResult, ...]
 
     @property
-    def exact_word_count(self) -> int:
+    def exact_word_count(self):
         return sum(result.found for result in self.words)
 
 
@@ -31,62 +27,51 @@ class OrientationResult:
     winner: OrientationTrial | None
 
 
-def rotate_cell_grid(cells: np.ndarray, turns_ccw: int) -> np.ndarray:
-    """Rotate the grid layout and the pixels of each cell by quarter turns."""
-    rotated = np.rot90(cells, turns_ccw, axes=(0, 1))
-    return np.rot90(rotated, turns_ccw, axes=(2, 3))
+def rotate_cell_grid(cells, turns_ccw):
+    return np.rot90(np.rot90(cells, turns_ccw, axes=(0, 1)), turns_ccw, axes=(2, 3))
 
 
-def _grayscale_grid(cells: np.ndarray) -> np.ndarray:
+def _grayscale_grid(cells):
     if cells.ndim not in (4, 5) or cells.dtype != np.uint8 or not cells.size:
         raise ValueError("Expected a non-empty uint8 grid of grayscale, BGR or BGRA cells")
     if cells.ndim == 4:
         return cells
+    import cv2
 
     rows, cols, height, width, channels = cells.shape
     color_codes = {3: cv2.COLOR_BGR2GRAY, 4: cv2.COLOR_BGRA2GRAY}
     if channels not in color_codes:
         raise ValueError("Expected BGR or BGRA channels in the cell grid")
     strip = np.ascontiguousarray(cells).reshape(rows * cols * height, width, channels)
-    grayscale = cv2.cvtColor(strip, color_codes[channels])
-    return grayscale.reshape(rows, cols, height, width)
+    return cv2.cvtColor(strip, color_codes[channels]).reshape(rows, cols, height, width)
 
 
-def detect_orientation(
-    cell_images: np.ndarray,
-    words: Iterable[str],
-    neighbors: Neighbors,
-    read_cell: Callable[[np.ndarray], CellCandidates],
-) -> OrientationResult:
-    """Rank the four corrections by distinct exact words.
+def candidate_grid(ranked, rows, cols):
+    return tuple(tuple(ranked[r * cols:(r + 1) * cols]) for r in range(rows))
 
-    Trial candidates and word paths use the received grid's coordinates.
-    A tied positive count or zero exact words leaves the winner unresolved.
-    """
+
+def detect_orientation(cell_images, words, neighbors, read_cell, *, cancelled=None):
     cells = _grayscale_grid(cell_images)
     rows, cols = cells.shape[:2]
-    input_indices = np.arange(rows * cols).reshape(rows, cols)
+    flat = cells.reshape(-1, *cells.shape[2:])
     queries = (words,) if isinstance(words, str) else tuple(words)
+    reader = getattr(read_cell, "__self__", None)
+    batched = isinstance(reader, LetterReader)
+    foregrounds = reader.foregrounds(flat, cancelled) if batched and reader.threshold == "otsu" else None
     trials = []
     for turns in range(4):
-        rotated = rotate_cell_grid(cells, turns)
-        rotated_indices = np.rot90(input_indices, turns).ravel()
-        rotated_cells = rotated.reshape(-1, *rotated.shape[2:])
-        ranks_in_input_order: list[CellCandidates] = [()] * (rows * cols)
-        for index, cell in zip(rotated_indices, rotated_cells, strict=True):
-            ranks_in_input_order[index] = read_cell(np.ascontiguousarray(cell))
-
-        # Restore the input order before searching. Rotating a grid keeps
-        # all eight straight-line directions, so the input graph is valid.
-        candidates = tuple(
-            tuple(ranks_in_input_order[start:start + cols])
-            for start in range(0, rows * cols, cols)
-        )
+        if cancelled is not None and cancelled():
+            raise RuntimeError("Recognition cancelled")
+        if foregrounds is not None:
+            rotated = [None if glyph is None else np.rot90(glyph, turns) for glyph in foregrounds]
+            ranked = reader.read_foregrounds(rotated, cancelled)
+        else:
+            rotated = np.rot90(flat, turns, axes=(1, 2))
+            ranked = (reader.read_many(rotated, cancelled) if batched
+                      else tuple(read_cell(np.ascontiguousarray(cell)) for cell in rotated))
+        candidates = candidate_grid(ranked, rows, cols)
         letters = tuple(tuple(top[0].letter if top else None for top in row) for row in candidates)
-        found = search_exact(letters, queries, neighbors)
-        trials.append(OrientationTrial(turns * 90, candidates, found))
-
+        trials.append(OrientationTrial(turns * 90, candidates, search_exact(letters, queries, neighbors)))
     best_count = max(trial.exact_word_count for trial in trials)
     best = [trial for trial in trials if trial.exact_word_count == best_count]
-    winner = best[0] if best_count and len(best) == 1 else None
-    return OrientationResult(tuple(trials), winner)
+    return OrientationResult(tuple(trials), best[0] if best_count and len(best) == 1 else None)

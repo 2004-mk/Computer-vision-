@@ -1,5 +1,3 @@
-"""Exact straight-line word search over a grid and its neighbor map."""
-
 from collections import defaultdict
 from collections.abc import Collection, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
@@ -45,7 +43,6 @@ def _normalize_words(words: Iterable[str]) -> tuple[str, ...]:
 
 
 def load_words(path: str | Path) -> tuple[str, ...]:
-    """Read one word per line, preserving the first occurrence of each word."""
     return _normalize_words(Path(path).read_text(encoding="utf-8-sig").splitlines())
 
 
@@ -107,12 +104,6 @@ def _distinct_matches(
 
 
 def search_exact(grid: LetterGrid, words: Iterable[str], neighbors: Neighbors) -> tuple[WordResult, ...]:
-    """Return all distinct matches for each word, including empty results.
-
-    Coordinates are zero-based (row, column). Directions are fixed (dr, dc)
-    steps. A one-letter match has direction (0, 0). An unread cell is None
-    or an empty string. Reverse views of the same path count once per word.
-    """
     letters = _normalize_grid(grid)
     starts = defaultdict(list)
     for row, line in enumerate(letters):

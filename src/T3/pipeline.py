@@ -1,5 +1,3 @@
-"""T3 entry point for rectified crops and the neighbor map supplied by T2."""
-
 from collections.abc import Callable
 from dataclasses import dataclass
 from functools import lru_cache
@@ -41,12 +39,6 @@ def solve_grid(
     *,
     read_cell: Callable[[np.ndarray], CellCandidates] | None = None,
 ) -> GridSolution:
-    """Solve T3 with the fixed Otsu/Chamfer and tolerant-search settings.
-
-    Word paths use zero-based input-grid coordinates. If orientation cannot
-    be resolved from exact words, the result contains the four trials and
-    no final word decisions.
-    """
     images = np.asarray(cell_images)
     if images.shape[:2] != (rows, cols) or rows <= 0 or cols <= 0:
         raise ValueError(f"Cell images do not match the stated grid size {rows} × {cols}")

@@ -1,5 +1,3 @@
-"""Load stand-alone inputs for T3 experiments."""
-
 import json
 from dataclasses import dataclass
 from pathlib import Path
@@ -20,7 +18,6 @@ class Fixture:
 
 
 def load_neighbor_map(path: str | Path) -> tuple[int, int, NeighborMap]:
-    """Load the zero-based JSON neighbor map and its grid dimensions."""
     metadata = json.loads(Path(path).read_text(encoding="utf-8"))
     rows, cols = metadata["rows"], metadata["cols"]
     neighbors = {

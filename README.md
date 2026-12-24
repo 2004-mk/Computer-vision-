@@ -46,6 +46,10 @@ Open [notebooks/T1/T1_Video_Pipeline.ipynb](notebooks/T1/T1_Video_Pipeline.ipynb
 
 Open [notebooks/T2/T2_Grid_Detection.ipynb](notebooks/T2/T2_Grid_Detection.ipynb) to inspect candidate quadrilaterals, grid rectification, projection profiles, cell maps and recorded-scenario evaluation. New exports are written to `outputs/t2/refactor/`. The original combined T1/T2 notebook and its saved results can be reconstructed from `data/T2/notebook_parts/`; see [the T2 data guide](data/T2/README.md).
 
+## T3 notebooks
+
+Open [Letter Recognition](notebooks/T3/01_Letter_Recognition.ipynb) and [Word Search and Orientation](notebooks/T3/02_Word_Search_and_Orientation.ipynb). The shared T3 reader uses batched Chamfer scoring and reuses the isolated glyph across quarter-turn trials. Run the optional full comparisons to generate fresh metrics separately from the historical reports.
+
 ## Run tests
 
 ```bash
