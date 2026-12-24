@@ -1,5 +1,3 @@
-"""Evaluate the frozen T3 pipeline on the two held-out sheets."""
-
 import argparse
 import csv
 import json
@@ -47,7 +45,6 @@ def _measure(solution: GridSolution, letters: np.ndarray, reference: tuple[WordR
 
 
 def evaluate_holdout(data: Path):
-    """Yield the measurements and renderable input for each held-out case."""
     annotations = json.loads((data / "sheets.json").read_text(encoding="utf-8"))
     for sheet, metadata in annotations.items():
         if metadata["split"] != "holdout":
@@ -80,7 +77,7 @@ def evaluate_holdout(data: Path):
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Evaluate the frozen T3 pipeline on the two held-out sheets.')
     parser.add_argument("--data-dir", type=Path, default=Path("data/T3"))
     parser.add_argument("--output", type=Path, default=Path("reports/T3/pipeline_holdout_evaluation.csv"))
     args = parser.parse_args()

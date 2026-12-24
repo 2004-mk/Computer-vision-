@@ -1,14 +1,10 @@
+from .state import TrackingState
 
-"""Public T4 runtime interface."""
+__all__ = ["T4StatefulRuntime", "T4IntegratedOutput", "TrackingState"]
 
-from .runtime import (
-    T4StatefulRuntime,
-    T4IntegratedOutput,
-    TrackingState
-)
 
-__all__ = [
-    "T4StatefulRuntime",
-    "T4IntegratedOutput",
-    "TrackingState"
-]
+def __getattr__(name):
+    if name in {"T4StatefulRuntime", "T4IntegratedOutput"}:
+        from . import runtime
+        return getattr(runtime, name)
+    raise AttributeError(name)

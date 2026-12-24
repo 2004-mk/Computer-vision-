@@ -50,6 +50,10 @@ Open [notebooks/T2/T2_Grid_Detection.ipynb](notebooks/T2/T2_Grid_Detection.ipynb
 
 Open [Letter Recognition](notebooks/T3/01_Letter_Recognition.ipynb) and [Word Search and Orientation](notebooks/T3/02_Word_Search_and_Orientation.ipynb). The shared T3 reader uses batched Chamfer scoring and reuses the isolated glyph across quarter-turn trials. Run the optional full comparisons to generate fresh metrics separately from the historical reports.
 
+## T4 notebook
+
+Open [Tracking and Robustness](notebooks/T4/T4_Final_Selected_Tests.ipynb). The runtime is divided into tracking, geometry, recognition, asynchronous reading, stability, session management, search and state modules. It tries grid acquisition on an image at most 800 pixels wide, lifts the geometry to camera coordinates and uses full-resolution fallback on alternating missed attempts. An unusable optical-flow result drops the old pose; the next frame can reacquire. Periodic anchor checks retain canonical cell coordinates. The notebook records separate geometry-recovery and solution-recovery timing and supports optional live capture. The actual live FPS and accuracy have to be measured with the project's OpenCV environment.
+
 ## Run tests
 
 ```bash

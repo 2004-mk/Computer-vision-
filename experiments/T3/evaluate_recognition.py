@@ -1,5 +1,3 @@
-"""Reproduce the T3 reader comparison on the development fixtures."""
-
 import argparse
 import csv
 import json
@@ -183,7 +181,7 @@ def save_metrics(results: dict, output: Path) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Reproduce the T3 reader comparison on the development fixtures.')
     parser.add_argument("--data-dir", type=Path, default=Path("data/T3"))
     parser.add_argument("--output-dir", type=Path, default=Path("reports/T3"))
     args = parser.parse_args()

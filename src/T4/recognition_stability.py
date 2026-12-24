@@ -1,11 +1,9 @@
-"""Conservative voting and a short, visually verified pause in reading."""
 from collections import Counter
 from math import ceil
 import numpy as np
 
 
 def cell_consensus(votes, min_frames=5, confidence=.8):
-    """Unknowns abstain, but at least four actual matching observations are needed."""
     known = [str(v) for v in votes if v != "?"]
     if len(votes) < min_frames or not known:
         return "?", 0.
@@ -16,7 +14,6 @@ def cell_consensus(votes, min_frames=5, confidence=.8):
 
 
 def grid_signature(frame, geometry):
-    """Current camera grid, rectified into an intensity-normalized descriptor."""
     import cv2
     w, h = geometry["warp_width"], geometry["warp_height"]
     scale = np.diag([127 / (w-1), 127 / (h-1), 1.])
@@ -42,7 +39,6 @@ def identity_agreement(reference, current):
 
 
 class ShortGapVotes:
-    """Never accept a blurred frame. Only preserve old votes during a short gap."""
     def __init__(self, max_gap=1.5, min_agreement=.92):
         self.max_gap, self.min_agreement = max_gap, min_agreement
         self.reset()
@@ -63,7 +59,6 @@ class ShortGapVotes:
         return True
 
     def resume(self, signature, now, session):
-        """True=retain, False=discard, None=no pause was pending."""
         if self.paused_at is None:
             return None
         keep = (session == self.session and

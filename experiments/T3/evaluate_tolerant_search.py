@@ -1,5 +1,3 @@
-"""Reproduce the tolerant-search calibration on upright development crops."""
-
 import argparse
 import csv
 import json
@@ -9,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from src.T3.fixtures import NeighborMap, load_fixture
-from src.T3.orientation import CandidateGrid
+from src.T3.orientation import CandidateGrid, candidate_grid
 from .prepare_fixtures import sample_crops
 from src.T3.recognition import LetterReader
 from src.T3.templates import BANK_FILENAME, load_template_bank
@@ -56,7 +54,7 @@ def load_trials(data: Path) -> list[Trial]:
             raise ValueError(f"{sheet}: a hard negative is present in the reference grid")
         for sampled_size in (48, 18, 14):
             crops = sample_crops(fixture.cell_images, sampled_size)
-            candidates = tuple(tuple(reader.read(crop) for crop in row) for row in crops)
+            candidates = candidate_grid(reader.read_many(crops.reshape(-1, *crops.shape[2:])), *crops.shape[:2])
             trials.append(Trial(sheet, sampled_size, crops, candidates, fixture.neighbors, reference))
     return trials
 
@@ -88,7 +86,7 @@ def evaluate_trial(trial: Trial, policy: TolerancePolicy) -> tuple[dict, tuple[S
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Reproduce the tolerant-search calibration on upright development crops.')
     parser.add_argument("--data-dir", type=Path, default=Path("data/T3"))
     parser.add_argument("--output", type=Path, default=Path("reports/T3/tolerant_search_evaluation.csv"))
     args = parser.parse_args()

@@ -1,5 +1,3 @@
-"""Build T3 fixtures from manually annotated photos of printed puzzles."""
-
 import argparse
 import json
 from pathlib import Path
@@ -11,7 +9,6 @@ from src.T3.fixtures import build_neighbor_map
 
 
 def sample_crops(crops: np.ndarray, sampled_size: int) -> np.ndarray:
-    """Simulate lower resolution and restore the original crop dimensions."""
     rows, cols, height, width = crops.shape
     if height == width == sampled_size:
         return crops
@@ -35,7 +32,6 @@ def crop_cells(
     if image is None:
         raise ValueError(f"Cannot decode {source}")
 
-    # Corners are annotated on the upright photo in TL, TR, BR, BL order.
     upright = np.ascontiguousarray(np.rot90(image, turns))
     width, height = cols * cell_size, rows * cell_size
     target = np.float32([[0, 0], [width - 1, 0], [width - 1, height - 1], [0, height - 1]])
@@ -77,7 +73,7 @@ def prepare_fixtures(data_dir: Path, output_dir: Path, cell_size: int) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Build T3 fixtures from manually annotated photos of printed puzzles.')
     parser.add_argument("--data-dir", type=Path, default=Path("data/T3"))
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--cell-size", type=int, default=48)
